@@ -1,0 +1,223 @@
+// Photo credits from Wikimedia Commons: [photographer, licence, licence link, photo page].
+// The licences require these, so keep them with the photos.
+export const CREDITS: Record<string, [string, string, string, string]> = {
+  jerk: [
+    "stu_spivack",
+    "CC BY-SA 2.0",
+    "https://creativecommons.org/licenses/by-sa/2.0",
+    "https://commons.wikimedia.org/wiki/File:Jerk_chicken_plate.jpg",
+  ],
+  ackee: [
+    "gailf548",
+    "CC BY 2.0",
+    "https://creativecommons.org/licenses/by/2.0",
+    "https://commons.wikimedia.org/wiki/File:Ackee_and_Saltfish.jpg",
+  ],
+  macaroni: [
+    "Upjav",
+    "CC0",
+    "https://creativecommons.org/publicdomain/zero/1.0/",
+    "https://commons.wikimedia.org/wiki/File:Bajan_macaroni_pie.jpg",
+  ],
+  mofongo: [
+    "Arnold Gatilao",
+    "CC BY 2.0",
+    "https://creativecommons.org/licenses/by/2.0",
+    "https://commons.wikimedia.org/wiki/File:Mofongo_de_chicharr%C3%B3n_de_cerdo.jpg",
+  ],
+  ropa: [
+    "USDA",
+    "public domain",
+    "",
+    "https://commons.wikimedia.org/wiki/File:MyPlate_gov_Cultural_Food_(20241025-USDA-FNS-UNK-0069).jpg",
+  ],
+  joumou: [
+    "USDA",
+    "public domain",
+    "",
+    "https://commons.wikimedia.org/wiki/File:MyPlate_gov_Cultural_Food_(20241025-USDA-FNS-UNK-0078).jpg",
+  ],
+  moros: [
+    "ERomeroA",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0",
+    "https://commons.wikimedia.org/wiki/File:Arroz_Congr%C3%AD.jpg",
+  ],
+  doubles: [
+    "GeoTrinity",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0",
+    "https://commons.wikimedia.org/wiki/File:Doubles-GT.jpg",
+  ],
+  oildown: [
+    "US Embassy, St. George’s",
+    "public domain",
+    "",
+    "https://commons.wikimedia.org/wiki/File:Cooking_oil_down_03.jpg",
+  ],
+  chilaquiles: [
+    "Luisalvaz",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0",
+    "https://commons.wikimedia.org/wiki/File:Chilaquiles_en_Escuela_libre_la_morgue_-galer%C3%ADa-_05.jpg",
+  ],
+  pozole: [
+    "Meutia Chaerani / Indradi Soemardjan",
+    "CC BY 2.5",
+    "https://creativecommons.org/licenses/by/2.5",
+    "https://commons.wikimedia.org/wiki/File:Pozole_(cropped).jpg",
+  ],
+  enchiladas: [
+    "Dahyana Yasada R. R.",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0",
+    "https://commons.wikimedia.org/wiki/File:Enchiladas_con_salsa_roja.jpg",
+  ],
+  esquites: [
+    "Jj saezdeo",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0",
+    "https://commons.wikimedia.org/wiki/File:Esquites_at_Coyoacan_neighborhood_in_Mexico_City.jpg",
+  ],
+  jollof: [
+    "Charles Haynes",
+    "CC BY-SA 2.0",
+    "https://creativecommons.org/licenses/by-sa/2.0",
+    "https://commons.wikimedia.org/wiki/File:Ghanaian_Jollof_Rice.jpg",
+  ],
+  maafe: [
+    "Sebleouf",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0",
+    "https://commons.wikimedia.org/wiki/File:Maf%C3%A9_au_b%C5%93uf_dans_un_restaurant_africain_%C3%A0_Lyon_(2019).jpg",
+  ],
+  waakye: [
+    "Xibitgh",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0",
+    "https://commons.wikimedia.org/wiki/File:Waakye101.jpg",
+  ],
+  palak: [
+    "DreamyFlutura11",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0",
+    "https://commons.wikimedia.org/wiki/File:Palak_Paneer_(Cottage_cheese_in_spinach_gravy).jpg",
+  ],
+  mapo: [
+    "ZhengZhou",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0",
+    "https://commons.wikimedia.org/wiki/File:Chen_Mapo_Tofu.jpg",
+  ],
+  gyoza: [
+    "David Pursehouse",
+    "CC BY 2.0",
+    "https://creativecommons.org/licenses/by/2.0",
+    "https://commons.wikimedia.org/wiki/File:Gyouza_(2731408211).jpg",
+  ],
+  oyakodon: [
+    "Ocdp",
+    "CC0",
+    "https://creativecommons.org/publicdomain/zero/1.0/",
+    "https://commons.wikimedia.org/wiki/File:Oyakodon_001.jpg",
+  ],
+  falafel: [
+    "やましこ",
+    "CC BY-SA 2.0",
+    "https://creativecommons.org/licenses/by-sa/2.0",
+    "https://commons.wikimedia.org/wiki/File:Falafel_(49728839526).jpg",
+  ],
+  pastor: [
+    "William Neuheisel",
+    "CC BY 2.0",
+    "https://creativecommons.org/licenses/by/2.0",
+    "https://commons.wikimedia.org/wiki/File:01_Tacos_al_Pastor.jpg",
+  ],
+  guacamole: [
+    "domdomegg",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0",
+    "https://commons.wikimedia.org/wiki/File:Doritos_and_Guacamole_in_a_wooden_bowl.JPG",
+  ],
+  bibimbap: [
+    "ProjectManhattan",
+    "CC BY-SA 3.0",
+    "https://creativecommons.org/licenses/by-sa/3.0",
+    "https://commons.wikimedia.org/wiki/File:Bibimbap_2.jpg",
+  ],
+  chana: [
+    "Simon Law",
+    "CC BY-SA 2.0",
+    "https://creativecommons.org/licenses/by-sa/2.0",
+    "https://commons.wikimedia.org/wiki/File:Chana_masala.jpg",
+  ],
+  hummus: [
+    "Benoît Prieur",
+    "CC0",
+    "https://creativecommons.org/publicdomain/zero/1.0/",
+    "https://commons.wikimedia.org/wiki/File:Carousel_Restaurant_Hollywood_July_2022_Hummus.JPG",
+  ],
+  callaloo: [
+    "GeoTrinity (Wikimedia Commons)",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0",
+    "https://commons.wikimedia.org/wiki/File:Callaloo-GT.jpg",
+  ],
+  tostones: [
+    "No machine-readable author provided. Dozenist assumed (based on copyright claims",
+    "CC BY-SA 3.0",
+    "https://creativecommons.org/licenses/by-sa/3.0/",
+    "https://commons.wikimedia.org/wiki/File:Fryingplantains10-28-06.jpg",
+  ],
+  kheer: [
+    "Kitchen Gunjan Ki",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0",
+    "https://commons.wikimedia.org/wiki/File:Kheer27.jpg",
+  ],
+  puffpuff: [
+    "Halima Waziri",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0",
+    "https://commons.wikimedia.org/wiki/File:Puff_puff_with_black_tea.jpg",
+  ],
+  griot: [
+    "Lëa-Kim Châteauneuf",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0",
+    "https://commons.wikimedia.org/wiki/File:Griot_ha%C3%AFtien.jpg",
+  ],
+  conch: [
+    "Bob B. Brown",
+    "CC BY 2.0",
+    "https://creativecommons.org/licenses/by/2.0",
+    "https://commons.wikimedia.org/wiki/File:Conch_fritters_Mango_Festival_2011.jpg",
+  ],
+  tresleches: [
+    "Struppig taucher",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0",
+    "https://commons.wikimedia.org/wiki/File:Tres_leches_cake,_Germany.jpg",
+  ],
+  gandules: [
+    "Jose Kevo",
+    "CC BY-SA 2.0",
+    "https://creativecommons.org/licenses/by-sa/2.0",
+    "https://commons.wikimedia.org/wiki/File:Arroz_con_gandules.jpg",
+  ],
+  colombo: [
+    "Arnaud 25",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0",
+    "https://commons.wikimedia.org/wiki/File:Colombo_de_poisson.jpg",
+  ],
+  conchas: [
+    "Koffermejia",
+    "CC0",
+    "https://creativecommons.org/publicdomain/zero/1.0/",
+    "https://commons.wikimedia.org/wiki/File:Conchas_en_la_panaderia.jpg",
+  ],
+};
+// Sample cookbook. Ingredients: [quantity, unit, name, singular name]. Quantity null = to taste.
+// Steps: [title, instruction, minutes for a timer (0 = none), ingredient indexes used, {index: share of the ingredient used here}]
+// from: where the dish comes from (optional);
