@@ -82,7 +82,10 @@
 
 /* Saved: the plate slides under the edge of its glass */
 .svh{background:none;color:var(--ink)}.svh .wrap{padding-block:52px 6px}
-.svb{padding-top:30px;gap:34px 40px}
+.svb{padding-top:30px}.svc{gap:34px 40px}
+.svt{display:flex;align-items:center;justify-content:space-between;margin-top:24px}.svt .count{font-weight:700}.svt .seg{border:1px solid var(--edge);background:var(--glass);box-shadow:none}
+.wrap>.rows:has(.svgo){margin-block:22px 90px}.rows .svgo .btn{min-height:44px;margin-top:10px}
+@media(min-width:801px){.rows .card:has(.svgo)>div:nth-child(2){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 26px;align-items:center}.rows .svgo{grid-column:2;grid-row:1/span 3;flex-direction:column}.rows .svgo .btn{margin:0}}
 .sv{border:0;padding:0;grid-template-columns:220px minmax(0,1fr);gap:0}.sv .pl{width:220px;height:220px;font-size:14px}
 .sv .tx{position:relative;margin-left:-58px;padding:24px 26px 26px 30px;background:linear-gradient(270deg,var(--gloss),#0000 60%),color-mix(in srgb,var(--sheet) 58%,#0000)}.sv .fav{top:16px;right:16px;z-index:2}
 .sv h2{font-size:calc(34px*var(--k))}
@@ -157,11 +160,20 @@ dialog{background:color-mix(in srgb,var(--sheet) 88%,#0000);border:1px solid var
 @media(max-width:560px){.sv{grid-template-columns:118px minmax(0,1fr);align-items:center}.sv .pl{width:118px;height:118px}.sv .tx{margin-left:-30px;padding:18px 18px 20px 20px}.sv .fav{top:10px;right:10px}}
 @media(prefers-reduced-transparency:reduce){:root{--g1:96%;--g2:98%;--blur:none;--blur2:none}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--g1:92%;--g2:94%}}
-/* While the photo travels to the recipe page, the panel and header stay in front of it */
-/* Only during the change: a named header can't blur the page behind it */
-.vt .rt{view-transition-name:panel}.vt #top{view-transition-name:bar}
-::view-transition-group(bar){z-index:3}::view-transition-group(panel){z-index:2}
-::view-transition-old(panel),::view-transition-new(panel),::view-transition-old(bar),::view-transition-new(bar){animation-duration:.2s}
+/* Moving between pages: the old page steps back, the new one rises, a dish's photo travels to its own page, and the bars hold still */
+::view-transition{pointer-events:none}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
+::view-transition-old(.page){animation:pageout .16s ease-in both}::view-transition-new(.page){animation:pagein .46s cubic-bezier(.2,.8,.2,1) .08s both}
+/* The page passes in front of the travelling photo, as its text panel does once it has landed */
+::view-transition-group(.page){animation:none;z-index:3}
+::view-transition-group(.bar){animation:none;z-index:5}::view-transition-old(.bar){display:none}::view-transition-new(.bar){animation:none}
+::view-transition-group(.dish){animation-duration:.5s;animation-timing-function:cubic-bezier(.3,.8,.2,1);z-index:2}
+::view-transition-old(.dish),::view-transition-new(.dish){height:100%;width:100%;object-fit:cover;overflow:hidden;border-radius:26px;animation-duration:.3s}
+.repaint::view-transition-old(root),.repaint::view-transition-new(root){animation-duration:.5s}
+@keyframes pageout{to{opacity:0;transform:translateY(-10px)}}@keyframes pagein{from{opacity:0;transform:translateY(30px)}}
+@media(prefers-reduced-motion:reduce){::view-transition-new(.page),::view-transition-old(.page){animation-name:pagefade}::view-transition-group(*){animation:none!important}}@keyframes pagefade{from{opacity:0}}
+/* Tabs and choices that swap in place */
+#info .pane{animation:panein .38s cubic-bezier(.2,.8,.2,1)}@keyframes panein{from{opacity:0;transform:translateX(16px)}}
 
 
 .pb[data-f=almendra]{font:700 20px/1 'Almendra',serif}

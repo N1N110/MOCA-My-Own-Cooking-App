@@ -13,7 +13,7 @@ import { useBodyClass } from "@/lib/use-body-class";
 import { useTitle } from "@/lib/use-title";
 import { Ask, toast } from "../feedback";
 import { Icon } from "../icon";
-import { FavoriteButton, Ingredients, Photo, ServingStepper, useServings } from "../recipe-bits";
+import { FavoriteButton, Ingredients, Photo, ServingStepper, Travels, useServings } from "../recipe-bits";
 import { PickCollections } from "./collections";
 import { Method } from "./method";
 import { MissingRecipe } from "./missing-recipe";
@@ -101,7 +101,9 @@ function Details({ recipe: r }: { recipe: Recipe }) {
             </button>
           </div>
         </div>
-        <Photo recipe={r} big alt={r.title} />
+        <Travels recipe={r}>
+          <Photo recipe={r} big alt={r.title} />
+        </Travels>
         {r.art ? (
           <span className="artn">Illustration</span>
         ) : (

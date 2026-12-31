@@ -3,30 +3,40 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
+import { useFlow } from "@/lib/flow";
 import { newest } from "@/lib/recipes";
 import { yieldText } from "@/lib/scale";
-import { setCollections, useMoca } from "@/lib/store";
+import { setCollections, update, useMoca } from "@/lib/store";
 import type { Collection, Recipe } from "@/lib/types";
 import { Ask, toast } from "../feedback";
+import { FromAddress } from "../from-address";
 import { Icon } from "../icon";
-import { Empty, FavoriteButton, Level, Plate, TotalTime, useServings } from "../recipe-bits";
+import { Empty, FavoriteButton, Level, Plate, RecipeRow, TotalTime, useServings } from "../recipe-bits";
 import { NameCollection } from "./collections";
 
 const dishes = (n: number) => `${n} ${n === 1 ? "dish" : "dishes"}`;
 const open = (id: string) => window.history.replaceState(null, "", id ? `/saved?c=${id}` : "/saved");
 
+const FromUrl = () => <SavedPage id={useSearchParams().get("c") ?? ""} />;
+
 export function SavedFromUrl() {
-  return <SavedPage id={useSearchParams().get("c") ?? ""} />;
+  return (
+    <FromAddress plain={<SavedPage id="" />}>
+      <FromUrl />
+    </FromAddress>
+  );
 }
 
-export function SavedPage({ id }: { id: string }) {
-  const { recipes, favorites, collections } = useMoca();
+function SavedPage({ id }: { id: string }) {
+  const { recipes, favorites, collections, savedView } = useMoca();
   const [asking, setAsking] = useState<"new" | "rename" | "delete" | null>(null);
   const inside = (c: Collection) => c.ids.flatMap((x) => recipes.find((r) => r.id === x) ?? []);
   const c = collections.find((x) => x.id === id);
   const favs = newest(recipes).filter((r) => favorites.includes(r.id));
   const list = c ? inside(c) : favs;
   const close = () => setAsking(null);
+  const rows = savedView === "list" && list.length > 0;
+  const shown = useFlow<HTMLDivElement>(`${savedView} ${c?.id} ${list.map((r) => r.id).join()}`);
 
   function takeOut(from: Collection, r: Recipe) {
     const at = from.ids.indexOf(r.id);
@@ -80,12 +90,34 @@ export function SavedPage({ id }: { id: string }) {
               </div>
             </div>
           )}
+          {list.length > 0 && (
+            <div className="svt">
+              <span className="count" role="status">
+                {dishes(list.length)}
+              </span>
+              <span className="seg" role="group" aria-label="Layout">
+                <button
+                  aria-pressed={!rows}
+                  aria-label="Cards"
+                  onClick={() => update({ savedView: "cards" })}
+                >
+                  <Icon name="grid" />
+                </button>
+                <button aria-pressed={rows} aria-label="List" onClick={() => update({ savedView: "list" })}>
+                  <Icon name="list" />
+                </button>
+              </span>
+            </div>
+          )}
         </div>
       </section>
-      <div className="wrap svb">
-        {list.map((r) => (
-          <SavedRow key={r.id} recipe={r} collection={c} onTakeOut={c && (() => takeOut(c, r))} />
-        ))}
+      <div className={rows ? "wrap" : "wrap svb"} key={rows ? "list" : "cards"}>
+        <div className={rows ? "rows" : "svc"} ref={shown}>
+          {list.map((r) => {
+            const Row = rows ? SavedLine : SavedRow;
+            return <Row key={r.id} recipe={r} collection={c} onTakeOut={c && (() => takeOut(c, r))} />;
+          })}
+        </div>
         {!list.length &&
           (c ? (
             <Empty
@@ -124,15 +156,36 @@ export function SavedPage({ id }: { id: string }) {
   );
 }
 
-function SavedRow({
-  recipe: r,
-  collection,
-  onTakeOut,
-}: {
-  recipe: Recipe;
-  collection?: Collection;
-  onTakeOut?: () => void;
-}) {
+type Saved = { recipe: Recipe; collection?: Collection; onTakeOut?: () => void };
+
+function Actions({ recipe: r, collection, onTakeOut }: Saved) {
+  return (
+    <div className="svgo">
+      <Link className="btn" href={`/recipes/${r.id}/cook`}>
+        <Icon name="play" />
+        Start cooking
+      </Link>
+      {onTakeOut && (
+        <button
+          className="link"
+          onClick={onTakeOut}
+          aria-label={`Take ${r.title} out of ${collection?.name}`}
+        >
+          Take out
+        </button>
+      )}
+    </div>
+  );
+}
+
+const SavedLine = (saved: Saved) => (
+  <RecipeRow recipe={saved.recipe}>
+    <Actions {...saved} />
+  </RecipeRow>
+);
+
+function SavedRow(saved: Saved) {
+  const { recipe: r } = saved;
   const { n } = useServings(r);
   return (
     <article className="sv">
@@ -147,21 +200,7 @@ function SavedRow({
           <span>{yieldText(n, r.unit)}</span>
         </div>
         <p>{r.desc}</p>
-        <div className="svgo">
-          <Link className="btn" href={`/recipes/${r.id}/cook`}>
-            <Icon name="play" />
-            Start cooking
-          </Link>
-          {onTakeOut && (
-            <button
-              className="link"
-              onClick={onTakeOut}
-              aria-label={`Take ${r.title} out of ${collection?.name}`}
-            >
-              Take out
-            </button>
-          )}
-        </div>
+        <Actions {...saved} />
       </div>
       <FavoriteButton recipe={r} />
     </article>

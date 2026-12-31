@@ -48,6 +48,7 @@ export type Saved = {
   palette: string;
   mode: "light" | "dark" | "system";
   view: "grid" | "list";
+  savedView: "cards" | "list";
   browseBy: "cuisine" | "meal";
   draft: { key: string; data: Draft } | null;
 };
@@ -75,6 +76,7 @@ const INITIAL: Saved = {
   palette: "ember",
   mode: "system",
   view: "grid",
+  savedView: "cards",
   browseBy: "cuisine",
   draft: null,
 };

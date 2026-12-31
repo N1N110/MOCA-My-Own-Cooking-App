@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { setCookStep, useMoca } from "@/lib/store";
 import {
   chime,
@@ -19,15 +19,25 @@ import type { Timer } from "@/lib/types";
 import { Ask, toast } from "./feedback";
 import { Icon } from "./icon";
 
-/** The current time, refreshed four times a second while something is running. */
+/**
+ * The current time, refreshed four times a second while something is running.
+ * Read at the moment it is drawn, because a time left over from before the timer started would show more than was set.
+ */
 export function useNow(running: boolean) {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    if (!running) return;
-    const id = setInterval(() => setNow(Date.now()), 250);
-    return () => clearInterval(id);
-  }, [running]);
-  return now;
+  const tick = useCallback(
+    (f: () => void) => {
+      if (!running) return () => {};
+      const id = setInterval(f, 250);
+      return () => clearInterval(id);
+    },
+    [running],
+  );
+  // Rounded up to the tick, so the answer holds still while React draws and never shows a second too many.
+  return useSyncExternalStore(
+    tick,
+    () => Math.ceil(Date.now() / 250) * 250,
+    () => 0,
+  );
 }
 
 /** Lives in the layout, so timers finish on whichever page you are on. */

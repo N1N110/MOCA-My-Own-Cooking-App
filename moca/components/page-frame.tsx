@@ -1,12 +1,11 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useLayoutEffect } from "react";
+import { useEffect, useRef } from "react";
+import { useBrowserLayoutEffect } from "@/lib/flow";
 import { usePointerLight } from "@/lib/pointer";
 import { photoUrl } from "@/lib/recipes";
 import { useMoca } from "@/lib/store";
-
-const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 /** What the glass sits on: palette shapes everywhere, tinted by the dish itself on recipe pages and in Cook Mode. */
 export function Scene() {
@@ -257,6 +256,17 @@ export function Scene() {
 export function PageEffects() {
   const path = usePathname();
   usePointerLight();
+  // The browser's own Back and Forward skip page transitions, so they get a short fade instead.
+  const back = useRef(false);
+  useEffect(() => {
+    const gone = () => (back.current = true);
+    addEventListener("popstate", gone);
+    return () => removeEventListener("popstate", gone);
+  }, []);
+  useBrowserLayoutEffect(() => {
+    if (back.current) document.getElementById("app")?.animate({ opacity: [0, 1] }, 260);
+    back.current = false;
+  }, [path]);
   useBrowserLayoutEffect(() => window.mocaPage?.(path), [path]);
 
   useEffect(() => {

@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
+import { ViewTransition } from "react";
 import { Toaster } from "@/components/feedback";
 import { IconSprite } from "@/components/icon-sprite";
 import { PageEffects, Scene } from "@/components/page-frame";
+import { PageTransition } from "@/components/page-transition";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader, TabBar } from "@/components/site-header";
 import { TimerDock, TimerWatch } from "@/components/timers";
@@ -43,13 +45,17 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Skip to content
         </a>
         <Scene />
-        <SiteHeader />
+        <ViewTransition name="bar" default="bar">
+          <SiteHeader />
+        </ViewTransition>
         <main id="app" tabIndex={-1}>
-          {children}
+          <PageTransition>{children}</PageTransition>
         </main>
         <SiteFooter />
         <TimerDock />
-        <TabBar />
+        <ViewTransition name="tabs" default="bar">
+          <TabBar />
+        </ViewTransition>
         <Toaster />
         <PageEffects />
         <TimerWatch />

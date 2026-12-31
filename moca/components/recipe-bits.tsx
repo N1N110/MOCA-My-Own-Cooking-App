@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useState, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useState, ViewTransition, type CSSProperties, type ReactNode } from "react";
 import { PLATES } from "@/lib/plates";
 import { cuisineName, duration, photoUrl, total } from "@/lib/recipes";
 import { amount, nameFor, times, yieldText } from "@/lib/scale";
@@ -43,6 +43,10 @@ export function Photo({ recipe: r, big, alt = "" }: { recipe: Recipe; big?: bool
         onLoad={() => setDone(src)}
         onError={() => setFailed(src)}
       />
+      <svg className="cut" viewBox="0 0 100 100" aria-hidden="true">
+        <use href="#fork" />
+        <use href="#knife" />
+      </svg>
     </span>
   );
 }
@@ -160,12 +164,25 @@ export function Ingredients({ list, k, focusable }: { list: Ingredient[]; k: num
   );
 }
 
+/** Carries a dish's photo from its card to its own page. Use it once per dish on a page. */
+export const Travels = ({ recipe, children }: { recipe: Recipe; children: ReactNode }) => (
+  <ViewTransition name={`dish-${recipe.id}`} share="dish" default="none">
+    {children}
+  </ViewTransition>
+);
+
 /** A photo with a frosted caption. */
-export function RecipeTile({ recipe: r }: { recipe: Recipe }) {
+export function RecipeTile({ recipe: r, travels }: { recipe: Recipe; travels?: boolean }) {
   const origin = r.from || cuisineName(r);
   return (
     <article className="card gc">
-      <Photo recipe={r} big />
+      {travels ? (
+        <Travels recipe={r}>
+          <Photo recipe={r} big />
+        </Travels>
+      ) : (
+        <Photo recipe={r} big />
+      )}
       <div className="cap">
         {origin && <p className="org">{origin}</p>}
         <h3>
@@ -181,7 +198,8 @@ export function RecipeTile({ recipe: r }: { recipe: Recipe }) {
   );
 }
 
-export function RecipeRow({ recipe: r }: { recipe: Recipe }) {
+/** One line of a list. Children go under the details, for whatever a page lets you do with the dish. */
+export function RecipeRow({ recipe: r, children }: { recipe: Recipe; children?: ReactNode }) {
   return (
     <article className="card">
       <div>
@@ -200,6 +218,7 @@ export function RecipeRow({ recipe: r }: { recipe: Recipe }) {
           <Level n={r.level} />
           <span>{yieldText(r.serves, r.unit)}</span>
         </div>
+        {children}
       </div>
       <FavoriteButton recipe={r} />
     </article>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { FromAddress } from "@/components/from-address";
 import { CuisineFromUrl, CuisinePage } from "@/components/cuisines/cuisine-page";
 import { CUISINES } from "@/lib/cuisines";
 import { cuisineById } from "@/lib/recipes";
@@ -20,8 +20,8 @@ export default async function Page({ params }: Props) {
   const { id } = await params;
   if (!cuisineById(id)) notFound();
   return (
-    <Suspense fallback={<CuisinePage id={id} />}>
+    <FromAddress plain={<CuisinePage id={id} />}>
       <CuisineFromUrl id={id} />
-    </Suspense>
+    </FromAddress>
   );
 }

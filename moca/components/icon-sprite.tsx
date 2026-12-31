@@ -70,6 +70,13 @@ export function IconSprite() {
         <symbol id="i-moon" viewBox="0 0 24 24">
           <path d="M19.5 14.2A8 8 0 0 1 9.800 4.500a8 8 0 1 0 9.700 9.700Z" />
         </symbol>
+        <symbol id="fork" viewBox="0 0 100 100">
+          <path d="M39 12v20M46 12v20M54 12v20M61 12v20" fill="none" strokeWidth="4.500" />
+          <path d="M36.700 30h26.600c0 12-4 17-9.300 19.500L55.500 86a5.500 5.500 0 0 1-11 0L46 49.500C40.700 47 36.700 42 36.700 30Z" />
+        </symbol>
+        <symbol id="knife" viewBox="0 0 100 100">
+          <path d="M46 10c12 6 15 24 13 43l-4 1 1 32a5.500 5.500 0 0 1-11 0Z" />
+        </symbol>
         <symbol id="i-system" viewBox="0 0 24 24">
           <path d="M3.500 5h17v11h-17ZM12 16v3.500M8 19.500h8" />
         </symbol>

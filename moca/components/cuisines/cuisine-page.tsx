@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { useFlow } from "@/lib/flow";
 import { useState } from "react";
 import { coverOf, cuisineById, inCuisine, liveCuisines, newest, placesIn, trioOf } from "@/lib/recipes";
 import { useMoca } from "@/lib/store";
@@ -115,6 +116,7 @@ function Dishes({ list, byMeal, start }: { list: Recipe[]; byMeal: boolean; star
   const options: string[] = meals ? CATS.filter((x) => list.some((r) => r.cat === x)) : places;
   const on = options.includes(picked) ? picked : "";
   const fits = (r: Recipe, v: string) => !v || (meals ? r.cat : r.from) === v;
+  const tiles = useFlow<HTMLDivElement>(on);
   return (
     <div id="cpg">
       <div className="cchips" role="group" aria-label="Narrow it down">
@@ -125,11 +127,11 @@ function Dishes({ list, byMeal, start }: { list: Recipe[]; byMeal: boolean; star
           </button>
         ))}
       </div>
-      <div className="tiles">
+      <div className="tiles" ref={tiles}>
         {list
           .filter((r) => fits(r, on))
           .map((r) => (
-            <RecipeTile key={r.id} recipe={r} />
+            <RecipeTile key={r.id} recipe={r} travels />
           ))}
       </div>
     </div>

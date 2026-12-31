@@ -227,7 +227,7 @@ function DishInfo({ recipe: r, tint: colour }: { recipe: Recipe; tint: string })
           </button>
         ))}
       </div>
-      <div className="pane" id="pane" role="tabpanel" aria-labelledby={`tab-${tab}`}>
+      <div className="pane" id="pane" key={tab} role="tabpanel" aria-labelledby={`tab-${tab}`}>
         {tab === "overview" ? (
           <>
             <div className="badge">

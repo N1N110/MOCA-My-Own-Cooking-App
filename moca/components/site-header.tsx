@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { PALETTES } from "@/lib/palettes";
 import { update, useMoca, useReady } from "@/lib/store";
+import { calm } from "@/lib/motion";
 import { useAccount } from "@/lib/account";
 import { Icon } from "./icon";
 import { Logo } from "./logo";
@@ -86,7 +87,18 @@ function Modes() {
     () => matchMedia("(prefers-color-scheme:dark)").matches,
     () => false,
   );
-  useEffect(() => window.mocaPaint?.(palette, mode), [palette, mode, systemDark]);
+  const drawn = useRef("");
+  useEffect(() => {
+    const paint = () => window.mocaPaint?.(palette, mode);
+    const look = `${palette} ${mode} ${systemDark}`;
+    // Colors melt into each other when someone changes them, but not when the page first opens.
+    if (ready && drawn.current && drawn.current !== look && document.startViewTransition && !calm()) {
+      const root = document.documentElement;
+      root.classList.add("repaint");
+      document.startViewTransition(paint).finished.finally(() => root.classList.remove("repaint"));
+    } else paint();
+    if (ready) drawn.current = look;
+  }, [palette, mode, systemDark, ready]);
   return (
     <div className="modes" role="group" aria-label="Appearance">
       {MODES.map(([m, icon, label]) => (

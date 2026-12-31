@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { useBrowserLayoutEffect, useFlow } from "@/lib/flow";
 import { rememberLibrary } from "@/lib/last-library";
 import {
   coverOf,
@@ -17,6 +18,7 @@ import {
 } from "@/lib/recipes";
 import { update, useMoca } from "@/lib/store";
 import { CATS, type Recipe } from "@/lib/types";
+import { FromAddress } from "../from-address";
 import { Icon } from "../icon";
 import { Empty, Plate, RecipeRow, RecipeTile } from "../recipe-bits";
 
@@ -55,11 +57,17 @@ function address(f: Filters) {
 }
 
 /** Search and filters live in the address, so a refresh or a shared link brings back the same view. */
+const FromUrl = () => <Library search={useSearchParams().toString()} />;
+
 export function LibraryFromUrl() {
-  return <Library search={useSearchParams().toString()} />;
+  return (
+    <FromAddress plain={<Library search="" />}>
+      <FromUrl />
+    </FromAddress>
+  );
 }
 
-export function Library({ search }: { search: string }) {
+function Library({ search }: { search: string }) {
   const { recipes, browseBy, view } = useMoca();
   const [f, setF] = useState(() => read(search));
   function set(change: Partial<Filters>) {
@@ -76,7 +84,8 @@ export function Library({ search }: { search: string }) {
 
   const box = useRef<HTMLInputElement>(null);
   const wantFind = new URLSearchParams(search).has("find");
-  useEffect(() => {
+  // Before the page is drawn, because ordinary effects wait until the page transition has finished.
+  useBrowserLayoutEffect(() => {
     if (!wantFind) return;
     box.current?.focus();
     window.history.replaceState(null, "", "/recipes");
@@ -117,6 +126,12 @@ export function Library({ search }: { search: string }) {
   const all = byCuisine ? "" : "All";
   const choose = (v: string) => set(byCuisine ? { cui: v, from: "" } : { cat: v });
 
+  const found = out.map((r) => r.id).join();
+  const results = useFlow<HTMLDivElement>(`${view} ${found}`);
+  const side = useFlow<HTMLDivElement>(String(byCuisine));
+  const body = useFlow<HTMLDivElement>(`${f.cui} ${f.from}`);
+  const chips = useFlow<HTMLDivElement>(f.cui);
+
   const places = f.cui ? placesIn(recipes.filter(inCui)) : [];
   const filtered = here !== address({ ...NONE, sort: f.sort });
   return (
@@ -147,7 +162,13 @@ export function Library({ search }: { search: string }) {
                 By meal
               </button>
             </div>
-            <div className="side" id="side" role="group" aria-label={byCuisine ? "Cuisine" : "Meal"}>
+            <div
+              className="side"
+              id="side"
+              ref={side}
+              role="group"
+              aria-label={byCuisine ? "Cuisine" : "Meal"}
+            >
               <button aria-pressed={chosen === all} onClick={() => choose(all)}>
                 <span className="pl all">
                   <Icon name="grid" />
@@ -172,10 +193,10 @@ export function Library({ search }: { search: string }) {
           </div>
         </div>
       </section>
-      <div className="wrap lb">
+      <div className="wrap lb" ref={body}>
         <div id="plc">
           {(places.length > 1 || f.from) && (
-            <div className="cchips" role="group" aria-label="Place">
+            <div className="cchips" role="group" aria-label="Place" ref={chips}>
               {["", ...(places.length ? places : [f.from])].map((v) => (
                 <button key={v} className="chip" aria-pressed={f.from === v} onClick={() => set({ from: v })}>
                   {v || (f.cui === "caribbean" ? "All islands" : "All")}
@@ -254,15 +275,15 @@ export function Library({ search }: { search: string }) {
         <div id="res">
           {out.length ? (
             view === "list" ? (
-              <div className="rows">
+              <div className="rows" key="list" ref={results}>
                 {out.map((r) => (
                   <RecipeRow key={r.id} recipe={r} />
                 ))}
               </div>
             ) : (
-              <div className="tiles">
+              <div className="tiles" key="grid" ref={results}>
                 {out.map((r) => (
-                  <RecipeTile key={r.id} recipe={r} />
+                  <RecipeTile key={r.id} recipe={r} travels />
                 ))}
               </div>
             )
