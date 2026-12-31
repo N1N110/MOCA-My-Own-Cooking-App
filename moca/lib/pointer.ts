@@ -33,7 +33,14 @@ export function usePointerLight() {
       s.setProperty("--tx", (u * 2 - 1).toFixed(3));
       s.setProperty("--ty", (v * 2 - 1).toFixed(3));
     };
+    // Hovers are on for a mouse or a pen and off for a finger, whatever the browser says the device is.
+    const root = document.documentElement;
+    const hand = (e: PointerEvent) => {
+      if ((e.pointerType === "touch") !== root.hasAttribute("data-touch"))
+        root.toggleAttribute("data-touch", e.pointerType === "touch");
+    };
     const move = (e: PointerEvent) => {
+      hand(e);
       if (e.pointerType === "touch") return;
       const next = (e.target as Element | null)?.closest?.<HTMLElement>(FOLLOWS) ?? null;
       if (next !== on) {
@@ -47,11 +54,13 @@ export function usePointerLight() {
     const remeasure = () => (box = null);
 
     addEventListener("pointermove", move, { passive: true });
+    addEventListener("pointerdown", hand, { passive: true, capture: true });
     addEventListener("scroll", remeasure, { passive: true, capture: true });
     addEventListener("resize", remeasure);
     return () => {
       cancelAnimationFrame(frame);
       removeEventListener("pointermove", move);
+      removeEventListener("pointerdown", hand, { capture: true });
       removeEventListener("scroll", remeasure, { capture: true });
       removeEventListener("resize", remeasure);
     };

@@ -346,16 +346,10 @@ textarea.in{resize:vertical;line-height:1.45}.in:focus{outline:3px solid var(--a
 .btn,.link{position:relative;overflow:hidden;isolation:isolate}
 .ph>img{transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s}
 .card .ph,.lead .ph,.mini .ph,.three .ph{transition:box-shadow .35s,transform .45s}
-@media(hover:hover){
+.rail2 svg:nth-child(odd):hover:where(:root:not([data-touch]) *){transform:rotate(5deg)}.rail2 svg:nth-child(even):hover:where(:root:not([data-touch]) *){transform:rotate(-5deg)}
 
-
-.rail2 svg:nth-child(odd):hover{transform:rotate(5deg)}.rail2 svg:nth-child(even):hover{transform:rotate(-5deg)}
-}
-
-@media(hover:hover){
-.bowl:hover .pl{transform:rotate(-8deg) scale(1.03)}.side button:hover .pl{transform:scale(1.06)}
-.bowl:hover h3 a{text-decoration:underline;text-decoration-color:var(--act2);text-decoration-thickness:2px;text-underline-offset:5px}
-}
+.bowl:hover:where(:root:not([data-touch]) *) .pl{transform:rotate(-8deg) scale(1.03)}.side button:hover:where(:root:not([data-touch]) *) .pl{transform:scale(1.06)}
+.bowl:hover:where(:root:not([data-touch]) *) h3 a{text-decoration:underline;text-decoration-color:var(--act2);text-decoration-thickness:2px;text-underline-offset:5px}
 
 /* Scroll motion, landing page only, again in each palette's manner */
 .rv{opacity:0;transform:var(--from,translateY(38px))}
