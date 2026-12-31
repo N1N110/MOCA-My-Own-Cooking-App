@@ -31,8 +31,6 @@
 }
 
 @media(min-width:1700px){.rh>.ph{height:calc(600px*var(--big))}}
-/* An open palette list stays in front of a running timer */
-body:has(.palpop:not([hidden])) #dock{z-index:13}
 
 /* ---------- Tablets ---------- */
 /* Cuisines keep their full names and scroll sideways when they don't all fit */
@@ -42,7 +40,7 @@ body:has(.palpop:not([hidden])) #dock{z-index:13}
 @media(min-width:801px) and (max-width:1100px){.rh>.ph{height:auto;min-height:560px}.body{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}.panel,.body .sheet{padding:24px 22px 26px}.panel .ings li b{flex-basis:74px}}
 @media(max-width:860px){.fd .drop{aspect-ratio:2/1}}
 @media(min-width:761px) and (max-width:860px){
- #top nav{flex:none;gap:0;margin-right:2px}#top nav a{padding:0 8px;font-size:16.5px}#top .wrap{gap:3px;padding-inline:20px 10px}#top .modes{margin-inline:2px}
+ #top nav{flex:none;gap:0;margin-right:2px}#top nav a{padding:0 8px;font-size:16.5px}#top .wrap{gap:3px;padding-inline:20px 10px}
 }
 
 /* ---------- Phones ---------- */
@@ -55,13 +53,32 @@ body:has(.palpop:not([hidden])) #dock{z-index:13}
 }
 @media(max-width:380px){
  .crumb .link{flex:none;padding:0 14px}.acts{gap:6px}.acts .link svg{display:none}
- .seg2 button{font-size:16px}
- #top .wrap{gap:0;padding-inline:14px 4px}#top .ib{flex:0 0 38px;width:38px}#top .modes{margin-inline:2px 0;padding-inline:2px}.modes button{width:29px}.modes button[aria-pressed=true]{background:radial-gradient(circle 14.5px,var(--pick) 96%,#0000)}
  .cuis a:not(:first-child,:nth-child(2)) .h{font-size:calc(22px*var(--k))}.cuis a:not(:first-child) .cap{padding-inline:10px}.ttl .go{gap:6px 16px}.ttl .go .btn{padding-inline:12px}
  .cxr{grid-template-columns:86px minmax(0,1fr);gap:14px;padding:16px 14px}.cxr h2{font-size:calc(29px*var(--k));overflow-wrap:anywhere}
  .tiles .gc .ph{aspect-ratio:5/8}.three a{font-size:14px}
  .ct .l{gap:6px}.ct .l>div{font-size:16px}.cb .pair .btn.ghost{flex:0 0 88px;padding-inline:8px}.cb .pair .btn.green{padding-inline:16px 12px}
- .gl label{grid-template-columns:26px 62px minmax(0,1fr)}.palpop{right:-152px}.pb{padding:0 10px;gap:8px}
+ .gl label{grid-template-columns:26px 62px minmax(0,1fr)}
+}
+
+/* ---------- Phones: the header, the footer, Recipes and sign in ---------- */
+@media(max-width:760px){
+ /* Logo and search on top. Everything else has a place in the bottom bar or on Profile */
+ #top .me{display:none}#top .wrap{justify-content:space-between}
+ /* The footer says goodbye and nothing more: its links are on Profile */
+ #foot :is(.rail2,.bar7,nav,.logo,.fb){display:none}#foot{margin-top:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--ink)}#foot .ft{justify-content:center;padding-block:10px 22px}#foot .sign{font-size:calc(26px*var(--k));text-align:center}
+ .lt{display:flex;align-items:center;justify-content:space-between;gap:14px}
+}
+@media(min-width:761px){.lt .btn{display:none}}
+/* Sign in is one card. The panel with the dish slides from top to bottom and uncovers the other form */
+@media(max-width:800px),(max-height:500px) and (max-width:960px){
+ .au{--p:128px;display:block;padding:78px 16px 28px}.aut{padding:16px 22px}.au .aut :is(.logo,.link){color:var(--ink)!important}.au .aut .logo-w{--fork:var(--act2)!important}
+ .aub{position:relative;display:grid;max-width:440px;margin-inline:auto;overflow:hidden;border:1px solid var(--edge);border-radius:30px;background:linear-gradient(135deg,var(--gloss),#0000 30%),color-mix(in srgb,var(--sheet) 80%,#0000);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--lift)}
+ .as,.asi,.asu{grid-area:1/1;padding:24px 22px;align-content:start;place-content:start stretch}.asi{padding-top:calc(var(--p) + 26px)}.asu{padding-bottom:calc(var(--p) + 26px)}
+ .as[inert]{visibility:hidden;transition:opacity .35s,transform var(--t) var(--ez),visibility 0s .5s}.asi[inert]{transform:translateY(90px)}.asu[inert]{transform:translateY(-90px)}
+ .as h1{font-size:calc(38px*var(--k));margin-bottom:4px}.as form>p:not(.pre){margin-bottom:14px}.as .btn{min-height:50px}.as .pre{font-size:14.5px;line-height:1.35;padding:11px 14px}
+ .ov,.au[data-k=signup] .ov{inset:auto;top:8px;left:8px;width:calc(100% - 16px);height:var(--p);border-radius:23px;transform:none;transition:top var(--t) var(--ez);box-shadow:none}.au[data-k=signup] .ov{top:calc(100% - var(--p) - 8px)}
+ .roll{left:62px;top:50%;width:92px;transition:left var(--t) var(--ez)}.au[data-k=signup] .roll{left:calc(100% - 62px)}.roll .pl{font-size:8px}
+ .say2{inset:0;padding:0 16px 0 124px;align-content:center;justify-items:start;text-align:left}.s-signup{padding:0 124px 0 18px}.say2 p{display:none}.say2 h2{font-size:calc(29px*var(--k));margin-bottom:9px}.say2 .btn{min-height:44px;padding-inline:18px;font-size:16px;white-space:nowrap}
 }
 
 /* ---------- Phones held sideways: height is what's scarce ---------- */
@@ -78,3 +95,15 @@ body:has(.palpop:not([hidden])) #dock{z-index:13}
  .cb .pair{max-width:none}.cb .pair .btn{min-height:50px;font-size:17px}.cb .pair .btn.ghost{flex:0 0 104px}#cnext span{display:flex;align-items:baseline;gap:10px}#cnext b{white-space:nowrap;flex:none}.oth .tmr{width:196px;min-height:50px}
 }
 @media(max-height:480px) and (max-width:760px) and (orientation:landscape){.oth:has(.tmr)~.pair #cnext small{display:none}.oth{max-width:46vw}}
+
+/* ---------- Profile ---------- */
+.me-p h1{margin-bottom:22px}.mg .btn.ghost{margin-top:18px}.mg h3{font-size:calc(24px*var(--k));margin-bottom:10px}.mg .opt{align-items:center;margin-top:16px}
+.look{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:24px 40px}.look p{margin-top:10px;font-size:calc(16px*var(--big))}
+.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:8px}.themes .pb{min-height:58px;background:color-mix(in srgb,var(--sheet) 60%,#0000);box-shadow:inset 0 0 0 1px var(--edge)}.themes .pb[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--act2)}
+.more{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px 18px;padding-block:14px!important}.more a{display:flex;align-items:center;justify-content:space-between;min-height:50px;font-weight:700;text-decoration:none}.more a:hover{text-decoration:underline;text-decoration-color:var(--act2);text-underline-offset:5px}.more .i{width:18px;height:18px}
+@media(max-width:900px){.look{grid-template-columns:minmax(0,1fr)}.more{grid-template-columns:minmax(0,1fr);gap:0}.more a+a{border-top:1px solid var(--line)}}
+@media(max-width:480px){.modes{display:flex}.modes button{flex:1;padding:0 8px}.me-p{padding-block:30px 40px}}
+@media(max-width:360px){
+ .roll{left:50px;width:76px}.au[data-k=signup] .roll{left:calc(100% - 50px)}.say2{padding-left:98px}.s-signup{padding:0 98px 0 16px}.say2 .btn{padding-inline:14px;font-size:15px}.say2 h2{font-size:24px}
+ .lt .btn{padding-inline:14px;font-size:15px}.modes button{font-size:15px;gap:5px;padding:0 4px}.themes .pb{padding-inline:10px;gap:9px;font-size:15px}
+}

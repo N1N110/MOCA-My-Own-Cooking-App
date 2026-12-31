@@ -94,8 +94,11 @@ const HELP: [string, [string, ReactNode][]][] = [
       [
         "How do I change the colours?",
         <p key="a">
-          Use the palette button at the top of the page to pick a theme, and the sun and moon beside it for
-          light and dark.
+          Open{" "}
+          <Link className="link" href="/account">
+            your profile
+          </Link>{" "}
+          to pick a theme and choose light, dark or the same as your device.
         </p>,
       ],
       [

@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useAccount } from "@/lib/account";
 import { Logo } from "./logo";
 
 const TOOLS = [
@@ -78,9 +77,8 @@ const LINKS: [string, [string, string][]][] = [
   ],
 ];
 
-// Themes live in the header only.
+// Themes live on the Profile page. Phones get the short version: the rest is under Profile there.
 export function SiteFooter() {
-  const account = useAccount();
   return (
     <footer id="foot" className="dark">
       <div className="bar7" />
@@ -111,9 +109,7 @@ export function SiteFooter() {
                 ))}
                 {group === "Your kitchen" && (
                   <li>
-                    <Link href={account ? "/account" : "/auth/login"}>
-                      {account ? "Your account" : "Sign in"}
-                    </Link>
+                    <Link href="/account">Your profile</Link>
                   </li>
                 )}
               </ul>

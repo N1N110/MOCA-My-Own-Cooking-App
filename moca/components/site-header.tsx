@@ -2,119 +2,12 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { PALETTES } from "@/lib/palettes";
-import { update, useMoca, useReady } from "@/lib/store";
-import { calm } from "@/lib/motion";
 import { useAccount } from "@/lib/account";
 import { Icon } from "./icon";
 import { Logo } from "./logo";
 
 const section = (path: string) =>
   path === "/" ? "/" : path === "/recipes/new" ? "/recipes/new" : `/${path.split("/")[1]}`;
-
-function Palettes() {
-  const { palette } = useMoca();
-  const [open, setOpen] = useState(false);
-  const box = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!open) return;
-    const away = (e: PointerEvent) => {
-      if (!box.current?.contains(e.target as Node)) setOpen(false);
-    };
-    const escape = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      setOpen(false);
-      box.current?.querySelector("button")?.focus();
-    };
-    document.addEventListener("pointerdown", away);
-    document.addEventListener("keydown", escape);
-    return () => {
-      document.removeEventListener("pointerdown", away);
-      document.removeEventListener("keydown", escape);
-    };
-  }, [open]);
-  return (
-    <div className="pm" ref={box}>
-      <button
-        className="ib"
-        onClick={() => setOpen(!open)}
-        aria-expanded={open}
-        aria-controls="palpop"
-        aria-label="Colour palette"
-      >
-        <Icon name="palette" />
-      </button>
-      <div className="palpop" id="palpop" role="group" aria-label="Colour palette" hidden={!open}>
-        {PALETTES.map((p) => (
-          <button
-            key={p.id}
-            className="pb"
-            data-f={p.face}
-            aria-pressed={palette === p.id}
-            onClick={() => update({ palette: p.id })}
-          >
-            <span className="sw" aria-hidden="true">
-              {p.dots.map((c) => (
-                <i key={c} style={{ background: c }} />
-              ))}
-            </span>
-            <span>{p.name}</span>
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-const watchDark = (f: () => void) => {
-  const m = matchMedia("(prefers-color-scheme:dark)");
-  m.addEventListener("change", f);
-  return () => m.removeEventListener("change", f);
-};
-
-const MODES = [
-  ["light", "sun", "Light mode"],
-  ["dark", "moon", "Dark mode"],
-  ["system", "system", "System mode, same as your device"],
-] as const;
-
-function Modes() {
-  const { mode, palette } = useMoca();
-  const ready = useReady();
-  const systemDark = useSyncExternalStore(
-    watchDark,
-    () => matchMedia("(prefers-color-scheme:dark)").matches,
-    () => false,
-  );
-  const drawn = useRef("");
-  useEffect(() => {
-    const paint = () => window.mocaPaint?.(palette, mode);
-    const look = `${palette} ${mode} ${systemDark}`;
-    // Colors melt into each other when someone changes them, but not when the page first opens.
-    if (ready && drawn.current && drawn.current !== look && document.startViewTransition && !calm()) {
-      const root = document.documentElement;
-      root.classList.add("repaint");
-      document.startViewTransition(paint).finished.finally(() => root.classList.remove("repaint"));
-    } else paint();
-    if (ready) drawn.current = look;
-  }, [palette, mode, systemDark, ready]);
-  return (
-    <div className="modes" role="group" aria-label="Appearance">
-      {MODES.map(([m, icon, label]) => (
-        <button
-          key={m}
-          onClick={() => update({ mode: m })}
-          aria-pressed={ready && mode === m}
-          aria-label={label}
-          title={label}
-        >
-          <Icon name={icon} />
-        </button>
-      ))}
-    </div>
-  );
-}
 
 export function SiteHeader() {
   const path = usePathname();
@@ -150,13 +43,11 @@ export function SiteHeader() {
         <button className="ib" onClick={find} aria-label="Search recipes">
           <Icon name="search" />
         </button>
-        <Palettes />
-        <Modes />
         <Link
           className="ib me"
-          href={account ? "/account" : "/auth/login"}
-          aria-label={account ? "Your account" : "Sign in"}
-          aria-current={at === "/account" || at === "/auth" ? "page" : undefined}
+          href="/account"
+          aria-label="Your profile"
+          aria-current={at === "/account" ? "page" : undefined}
         >
           {account ? <b>{account.name[0]?.toUpperCase()}</b> : <Icon name="user" />}
         </Link>
@@ -179,7 +70,7 @@ export function TabBar() {
         ["/cuisines", "Cuisines", "globe"],
         ["/recipes", "Recipes", "book"],
         ["/saved", "Saved", "heart"],
-        ["/recipes/new", "New", "plus"],
+        ["/account", "Profile", "user"],
       ].map(([href, label, icon]) => (
         <Link
           key={href}

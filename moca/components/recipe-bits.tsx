@@ -12,6 +12,9 @@ import { Icon } from "./icon";
 
 /* The small pieces that several pages share. */
 
+/** What can come up over a dish on hover. Each theme shows its own, chosen in app/hover.css. */
+const TOOLS = ["fork", "knife", "spoon", "woodspoon", "whisk", "cloche"];
+
 export function Photo({ recipe: r, big, alt = "" }: { recipe: Recipe; big?: boolean; alt?: string }) {
   const src = photoUrl(r, big);
   const [done, setDone] = useState("");
@@ -44,8 +47,9 @@ export function Photo({ recipe: r, big, alt = "" }: { recipe: Recipe; big?: bool
         onError={() => setFailed(src)}
       />
       <svg className="cut" viewBox="0 0 100 100" aria-hidden="true">
-        <use href="#fork" />
-        <use href="#knife" />
+        {TOOLS.map((t) => (
+          <use key={t} className={t} href={`#${t}`} />
+        ))}
       </svg>
     </span>
   );

@@ -74,6 +74,33 @@ export function IconSprite() {
           <path d="M39 12v20M46 12v20M54 12v20M61 12v20" fill="none" strokeWidth="4.500" />
           <path d="M36.700 30h26.600c0 12-4 17-9.300 19.500L55.500 86a5.500 5.500 0 0 1-11 0L46 49.500C40.700 47 36.700 42 36.700 30Z" />
         </symbol>
+        <symbol id="spoon" viewBox="0 0 100 100">
+          <path d="M50 8c8 0 13.500 8 13.500 18S57.500 43 53.500 46L55.500 86a5.500 5.500 0 0 1-11 0L46.500 46C42.500 43 36.500 36 36.500 26S42 8 50 8Z" />
+        </symbol>
+        <symbol id="woodspoon" viewBox="0 0 100 100">
+          <path d="M50 52c9 0 15 7.500 15 18s-6.500 20-15 20-15-9.500-15-20 6-18 15-18Z" />
+          <path d="M46.500 6a3.500 3.500 0 0 1 7 0L54.500 60h-9Z" />
+          <path
+            d="M50 60c5 0 8 4.500 8 10.500S54.500 82 50 82"
+            fill="none"
+            stroke="#0003"
+            strokeWidth="2.500"
+          />
+        </symbol>
+        <symbol id="whisk" viewBox="0 0 100 100">
+          <path d="M45.500 8a4.500 4.500 0 0 1 9 0L53.500 42h-7Z" />
+          <path
+            d="M50 40C28 54 28 92 50 94 72 92 72 54 50 40ZM50 40c-11 16-11 50 0 54 11-4 11-38 0-54ZM50 40v54"
+            fill="none"
+            strokeWidth="2.600"
+          />
+        </symbol>
+        <symbol id="cloche" viewBox="0 0 100 100">
+          <circle cx="50" cy="27" r="4.500" />
+          <path d="M14 66a36 34 0 0 1 72 0Z" />
+          <path d="M9 69.500h82" fill="none" strokeWidth="5" />
+          <path d="M25 58a27 24 0 0 1 14-18" fill="none" stroke="#0004" strokeWidth="3" />
+        </symbol>
         <symbol id="knife" viewBox="0 0 100 100">
           <path d="M46 10c12 6 15 24 13 43l-4 1 1 32a5.500 5.500 0 0 1-11 0Z" />
         </symbol>

@@ -50,44 +50,37 @@ export function AuthPage() {
           Keep browsing
         </Link>
       </div>
-      <div className="seg2" role="group" aria-label="Sign in or create an account">
-        <i />
-        <button aria-pressed={side === "signin"} onClick={() => go("signin")}>
-          Sign in
-        </button>
-        <button aria-pressed={side === "signup"} onClick={() => go("signup")}>
-          Create account
-        </button>
+      <div className="aub">
+        <section className="as asi" inert={side !== "signin"}>
+          {resetting ? (
+            <ResetForm onBack={() => go("signin")} />
+          ) : (
+            <SignInForm onForgot={() => go("signin", true)} />
+          )}
+        </section>
+        <section className="as asu" inert={side !== "signup"}>
+          <SignUpForm onHaveAccount={() => go("signin")} />
+        </section>
+        <aside className="ov dark">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {dish && <img className="ovb" src={photoUrl(dish, true)} alt="" />}
+          <div className="roll">{dish && <Plate recipe={dish} />}</div>
+          <div className="say2 s-signin" inert={side !== "signin"}>
+            <h2>New here?</h2>
+            <p>Make a cookbook that’s yours, and keep every recipe private to you.</p>
+            <button className="btn ghost" onClick={() => go("signup")}>
+              Create an account
+            </button>
+          </div>
+          <div className="say2 s-signup" inert={side !== "signup"}>
+            <h2>Cooked here before?</h2>
+            <p>Sign in and your recipes will be where you left them.</p>
+            <button className="btn ghost" onClick={() => go("signin")}>
+              Sign in
+            </button>
+          </div>
+        </aside>
       </div>
-      <section className="as asi" inert={side !== "signin"}>
-        {resetting ? (
-          <ResetForm onBack={() => go("signin")} />
-        ) : (
-          <SignInForm onForgot={() => go("signin", true)} />
-        )}
-      </section>
-      <section className="as asu" inert={side !== "signup"}>
-        <SignUpForm onHaveAccount={() => go("signin")} />
-      </section>
-      <aside className="ov dark">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        {dish && <img className="ovb" src={photoUrl(dish, true)} alt="" />}
-        <div className="roll">{dish && <Plate recipe={dish} />}</div>
-        <div className="say2 s-signin" inert={side !== "signin"}>
-          <h2>New here?</h2>
-          <p>Make a cookbook that’s yours, and keep every recipe private to you.</p>
-          <button className="btn ghost" onClick={() => go("signup")}>
-            Create an account
-          </button>
-        </div>
-        <div className="say2 s-signup" inert={side !== "signup"}>
-          <h2>Cooked here before?</h2>
-          <p>Sign in and your recipes will be where you left them.</p>
-          <button className="btn ghost" onClick={() => go("signin")}>
-            Sign in
-          </button>
-        </div>
-      </aside>
     </div>
   );
 }

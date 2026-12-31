@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { ViewTransition } from "react";
 import { Toaster } from "@/components/feedback";
+import { Painter } from "@/components/appearance";
 import { IconSprite } from "@/components/icon-sprite";
 import { PageEffects, Scene } from "@/components/page-frame";
 import { PageTransition } from "@/components/page-transition";
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <ViewTransition name="tabs" default="bar">
           <TabBar />
         </ViewTransition>
+        <Painter />
         <Toaster />
         <PageEffects />
         <TimerWatch />

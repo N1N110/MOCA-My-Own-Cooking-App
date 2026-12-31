@@ -6,9 +6,20 @@ import type { FormEvent } from "react";
 import { useAccount } from "@/lib/account";
 import { useMoca } from "@/lib/store";
 import { createClient } from "@/lib/supabase/client";
+import { ModePicker, ThemePicker } from "../appearance";
 import { toast } from "../feedback";
+import { Icon } from "../icon";
 import { Field } from "./fields";
 
+const MORE = [
+  ["Help", "/help"],
+  ["About MOCA", "/about"],
+  ["Privacy", "/privacy"],
+  ["Terms", "/terms"],
+  ["Photo credits", "/credits"],
+];
+
+/** Who you are, what you have, and how MOCA looks. The look works without signing in. */
 export function AccountPage() {
   const account = useAccount();
   const { recipes, favorites, collections } = useMoca();
@@ -33,7 +44,7 @@ export function AccountPage() {
   ];
   return (
     <div className="wrap me-p">
-      <h1>Your account</h1>
+      <h1>{account ? `Hi, ${account.name}` : "Your profile"}</h1>
       <div className="mg">
         <section className="sheet">
           {account ? (
@@ -53,10 +64,15 @@ export function AccountPage() {
           ) : (
             <>
               <h2>You’re not signed in</h2>
-              <p>What you add is kept in this browser.</p>
-              <Link className="btn" href="/auth/login">
-                Sign in
-              </Link>
+              <p>What you add and choose is kept in this browser.</p>
+              <div className="opt">
+                <Link className="btn" href="/auth/login">
+                  Sign in
+                </Link>
+                <Link className="link" href="/auth/sign-up">
+                  Create account
+                </Link>
+              </div>
             </>
           )}
         </section>
@@ -74,7 +90,33 @@ export function AccountPage() {
               </div>
             ))}
           </dl>
+          <Link className="btn ghost" href="/recipes/new">
+            <Icon name="plus" />
+            Add a recipe
+          </Link>
         </section>
+        <section className="sheet wide" id="look">
+          <h2>How MOCA looks</h2>
+          <div className="look">
+            <div>
+              <h3>Appearance</h3>
+              <ModePicker />
+              <p>System follows your phone or computer.</p>
+            </div>
+            <div>
+              <h3>Theme</h3>
+              <ThemePicker />
+            </div>
+          </div>
+        </section>
+        <nav className="sheet wide more" aria-label="More about MOCA">
+          {MORE.map(([label, href]) => (
+            <Link key={href} href={href}>
+              {label}
+              <Icon name="right" />
+            </Link>
+          ))}
+        </nav>
       </div>
       {account && (
         <button className="btn ghost" onClick={signOut}>

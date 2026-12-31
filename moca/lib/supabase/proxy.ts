@@ -44,17 +44,11 @@ export async function updateSession(request: NextRequest) {
 
   // IMPORTANT: If you remove getClaims() and you use server-side rendering
   // with the Supabase client, your users may be randomly logged out.
-  const { data } = await supabase.auth.getClaims();
-  const user = data?.claims;
+  await supabase.auth.getClaims();
 
-  // Recipes live in the visitor's own browser for now, so only the account page needs a sign-in.
-  // Add the recipe pages here once recipes are saved to an account.
-  if (!user && request.nextUrl.pathname.startsWith("/account")) {
-    // no user, potentially respond by redirecting the user to the login page
-    const url = request.nextUrl.clone();
-    url.pathname = "/auth/login";
-    return NextResponse.redirect(url);
-  }
+  // Recipes live in the visitor's own browser for now, and /account holds settings that work without an
+  // account, so no page needs a sign-in yet. Once recipes are saved to an account, send visitors who
+  // are not signed in from the recipe pages to /auth/login here.
 
   // IMPORTANT: You *must* return the supabaseResponse object as it is.
   // If you're creating a new response object with NextResponse.next() make sure to:

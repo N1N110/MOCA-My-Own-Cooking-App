@@ -138,7 +138,13 @@ function Library({ search }: { search: string }) {
     <>
       <section className="lh">
         <div className="wrap">
-          <h1>Recipes</h1>
+          <div className="lt">
+            <h1>Recipes</h1>
+            <Link className="btn" href="/recipes/new">
+              <Icon name="plus" />
+              New recipe
+            </Link>
+          </div>
           <label className="find">
             <Icon name="search" />
             <span className="sr">Search recipes</span>
