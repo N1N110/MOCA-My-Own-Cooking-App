@@ -70,6 +70,9 @@ export function IconSprite() {
         <symbol id="i-moon" viewBox="0 0 24 24">
           <path d="M19.5 14.2A8 8 0 0 1 9.800 4.500a8 8 0 1 0 9.700 9.700Z" />
         </symbol>
+        <symbol id="i-system" viewBox="0 0 24 24">
+          <path d="M3.500 5h17v11h-17ZM12 16v3.500M8 19.500h8" />
+        </symbol>
         <symbol id="i-photo" viewBox="0 0 24 24">
           <path d="M4 7.500h4l1.5-2.500h5L16 7.500h4v11H4Z" />
           <circle cx="12" cy="12.8" r="3.2" />

@@ -9,6 +9,7 @@ import { themeScript } from "@/lib/theme";
 import "./globals.css";
 import "./moca.css";
 import "./glass.css";
+import "./hover.css";
 
 const site = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL;
 
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
   applicationName: "MOCA",
 };
 
-export const viewport: Viewport = { themeColor: "#475020" };
+export const viewport: Viewport = { themeColor: "#241705" };
 
 // Each theme has its own lettering. The browser only downloads the ones in use.
 const FONTS = [

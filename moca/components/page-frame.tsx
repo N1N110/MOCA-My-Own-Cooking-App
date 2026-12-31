@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect } from "react";
+import { usePointerLight } from "@/lib/pointer";
 import { photoUrl } from "@/lib/recipes";
 import { useMoca } from "@/lib/store";
 
@@ -255,6 +256,7 @@ export function Scene() {
 /** Page-wide behaviour that belongs to no single component. Draws nothing. */
 export function PageEffects() {
   const path = usePathname();
+  usePointerLight();
   useBrowserLayoutEffect(() => window.mocaPage?.(path), [path]);
 
   useEffect(() => {

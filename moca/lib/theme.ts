@@ -2,7 +2,7 @@ import { PALETTES } from "./palettes";
 
 declare global {
   interface Window {
-    mocaPaint?(palette: string, mode: "light" | "dark" | null): void;
+    mocaPaint?(palette: string, mode: "light" | "dark" | "system"): void;
     mocaPage?(path: string): void;
   }
 }
@@ -13,7 +13,7 @@ declare global {
 export const themeScript = `(()=>{
 const P=${JSON.stringify(PALETTES)},e=document.documentElement;let used=[];
 window.mocaPaint=(id,mode)=>{
-  const p=P.find(x=>x.id===id)||P[0],m=mode||p.prefer||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+  const p=P.find(x=>x.id===id)||P[0],m=mode==='light'||mode==='dark'?mode:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
   used.forEach(k=>e.style.removeProperty(k));
   const t={act:p.act,hi:p.hi,ground:p.ground,surface:p.surface,deep:p.deep,...p.all,...p[m]};
   used=Object.keys(t).map(k=>'--'+k);

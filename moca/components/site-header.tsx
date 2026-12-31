@@ -72,6 +72,12 @@ const watchDark = (f: () => void) => {
   return () => m.removeEventListener("change", f);
 };
 
+const MODES = [
+  ["light", "sun", "Light mode"],
+  ["dark", "moon", "Dark mode"],
+  ["system", "system", "System mode, same as your device"],
+] as const;
+
 function Modes() {
   const { mode, palette } = useMoca();
   const ready = useReady();
@@ -80,18 +86,18 @@ function Modes() {
     () => matchMedia("(prefers-color-scheme:dark)").matches,
     () => false,
   );
-  const now = mode ?? PALETTES.find((p) => p.id === palette)?.prefer ?? (systemDark ? "dark" : "light");
   useEffect(() => window.mocaPaint?.(palette, mode), [palette, mode, systemDark]);
   return (
     <div className="modes" role="group" aria-label="Appearance">
-      {(["light", "dark"] as const).map((m) => (
+      {MODES.map(([m, icon, label]) => (
         <button
           key={m}
           onClick={() => update({ mode: m })}
-          aria-pressed={ready && now === m}
-          aria-label={`${m === "light" ? "Light" : "Dark"} mode`}
+          aria-pressed={ready && mode === m}
+          aria-label={label}
+          title={label}
         >
-          <Icon name={m === "light" ? "sun" : "moon"} />
+          <Icon name={icon} />
         </button>
       ))}
     </div>
@@ -144,7 +150,7 @@ export function SiteHeader() {
         </Link>
         <Link className="btn" href="/recipes/new">
           <Icon name="plus" />
-          New recipe
+          <span>New recipe</span>
         </Link>
       </div>
     </header>

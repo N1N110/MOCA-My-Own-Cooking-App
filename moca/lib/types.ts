@@ -65,7 +65,6 @@ export type Palette = {
   id: string;
   name: string;
   face: string;
-  prefer?: "light" | "dark";
   act: string;
   hi: string;
   ground: string;

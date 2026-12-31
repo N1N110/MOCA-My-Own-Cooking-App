@@ -46,7 +46,7 @@ export type Saved = {
   cookStep: Record<string, number>;
   timers: Timer[];
   palette: string;
-  mode: "light" | "dark" | null;
+  mode: "light" | "dark" | "system";
   view: "grid" | "list";
   browseBy: "cuisine" | "meal";
   draft: { key: string; data: Draft } | null;
@@ -72,8 +72,8 @@ const INITIAL: Saved = {
   servings: {},
   cookStep: {},
   timers: [],
-  palette: "matcha",
-  mode: null,
+  palette: "ember",
+  mode: "system",
   view: "grid",
   browseBy: "cuisine",
   draft: null,
@@ -86,7 +86,10 @@ const listeners = new Set<() => void>();
 function load() {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? "null");
-    state = saved && Array.isArray(saved.mine) ? { ...INITIAL, ...saved } : INITIAL;
+    state =
+      saved && Array.isArray(saved.mine)
+        ? { ...INITIAL, ...saved, mode: saved.mode ?? INITIAL.mode }
+        : INITIAL;
     // Someone may still have a theme that has since been removed.
     if (!PALETTES.some((p) => p.id === state.palette)) state = { ...state, palette: INITIAL.palette };
   } catch {

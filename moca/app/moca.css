@@ -349,7 +349,7 @@ textarea.in{resize:vertical;line-height:1.45}.in:focus{outline:3px solid var(--a
 
 
 /* Hover, one idea per palette.
-   Each theme's own hover is at the end of glass.css. */
+   Each theme's own hover is in hover.css. */
 .btn{position:relative;overflow:hidden;isolation:isolate;--fill:var(--btn-h)}.btn.ghost{--fill:var(--hov)}.dark .btn.ghost{--fill:#ffffff1f}.btn.green{--fill:var(--hi2)}
 .ph>img{transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s}
 .card .ph,.lead .ph,.mini .ph,.three .ph{transition:box-shadow .35s,transform .45s}
@@ -431,7 +431,7 @@ dialog h2{font-size:calc(38px*var(--k));margin-bottom:10px}dialog .pair{margin-t
 #cook .deck{animation:deckin .55s var(--ease) backwards}@keyframes deckin{from{transform:translateY(46px);opacity:0}}
 @media(max-width:800px){.deck{--w:calc(100vw - 40px);--gap:10px}.sc{inset:10px auto 6px 50%;grid-template-columns:minmax(0,1fr);align-content:start;gap:20px;padding:22px 20px}.wake span{display:none}.wake{width:46px;height:46px;padding:0;justify-content:center}.clock .d1{font-size:calc(66px*var(--k))}
  .sc .ings li b{flex-basis:80px}.gl{columns:1}.prep .pp{display:none}.fin .ph{aspect-ratio:4/3}.cb .pair .btn{min-height:62px;font-size:18px}.cb .pair .btn.ghost{flex:0 0 104px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-property:opacity,box-shadow,filter,color,background-color!important;transition-delay:0s!important}}
 @media(max-width:560px){.bar .seg{order:0}.bar .sel{order:1;flex:1 1 0}.bar .sel select{width:100%;padding:0 26px 0 13px;font-size:16px;text-overflow:ellipsis}.bar .sel::after{right:13px}}
 .has-save #dock{bottom:92px}.cooking #toast{top:84px;bottom:auto}
 @media(max-width:760px){.has-save #dock{bottom:150px}}
