@@ -54,6 +54,11 @@
 :is(.sc,.cb) :is(.btn,.link):not(:disabled):hover:where(:root:not([data-touch]) *){transform:none;box-shadow:none;border-radius:22px}:is(.sc,.cb) :is(.btn,.link)>.i{transform:none!important}
 .pw .link:hover:where(:root:not([data-touch]) *){transform:none!important;box-shadow:none!important}
 
+/* The empty place at the end of Saved answers like the cards beside it */
+.svc .more{transition:background .3s,border-color .3s,transform .4s cubic-bezier(.2,1.5,.4,1),border-radius .4s cubic-bezier(.3,.7,.2,1)}
+.svc .more:hover:where(:root:not([data-touch]) *){transform:translateY(-6px)}.svc .more:hover:where(:root:not([data-touch]) *) .i{transform:scale(1.25) rotate(-8deg)}
+[data-palette=ember] .svc .more:hover:where(:root:not([data-touch]) *){border-radius:104px 104px 20px 20px}[data-palette=matcha] .svc .more:hover:where(:root:not([data-touch]) *){border-radius:18px 18px 46px 46px}[data-palette=garden] .svc .more:hover:where(:root:not([data-touch]) *){border-radius:96px 34px 36px 30px}[data-palette=violet] .svc .more:hover:where(:root:not([data-touch]) *){border-radius:120px 24px 36px 24px}[data-palette=banquet] .svc .more:hover:where(:root:not([data-touch]) *){border-radius:72px 8px 44px 8px}
+
 /* ---------- Every theme sets the table: its own tool comes up over the dish, and the card takes its own shape ---------- */
 /* The tools and the shade behind them exist only while a card is under the cursor: kept ready on every card, they slowed scrolling */
 :is(.gc,.lead,.mini,.three a,.cats a,.cuis a) .ph::after{content:'';display:none;position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s,display .3s allow-discrete;background:radial-gradient(circle at 50% var(--cy,38%),color-mix(in srgb,var(--deep) 74%,#0000),color-mix(in srgb,var(--deep) 26%,#0000) 62%,#0000)}
