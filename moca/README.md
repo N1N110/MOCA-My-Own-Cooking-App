@@ -23,7 +23,7 @@ Then open http://localhost:3000. Before sharing a change, run `npm run lint` and
 | `app/moca.css`, `app/glass.css` | The look: layout and type, then the frosted glass on top |
 | `components/home`, `cuisines`, `recipes`, `cook`, `auth` | The screens |
 | `components/recipe-bits.tsx` | Small pieces that several pages share |
-| `lib/sample-recipes.ts`, `cuisines.ts`, `palettes.ts` | The 56 sample recipes, 8 cuisines and 5 palettes |
+| `lib/sample-recipes.ts`, `cuisines.ts`, `palettes.ts` | The 56 sample recipes, 8 cuisines and 6 themes |
 | `lib/scale.ts` | Serving sizes. Always works from the original amounts and never changes them |
 | `lib/timers.ts`, `use-wake-lock.ts` | Cook Mode timers and keeping the screen on |
 | `lib/store.ts` | Everything you add or change |
