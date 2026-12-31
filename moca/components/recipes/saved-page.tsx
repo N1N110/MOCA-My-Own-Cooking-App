@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useFlow } from "@/lib/flow";
 import { newest } from "@/lib/recipes";
 import { yieldText } from "@/lib/scale";
@@ -11,12 +11,19 @@ import type { Collection, Recipe } from "@/lib/types";
 import { Ask, toast } from "../feedback";
 import { FromAddress } from "../from-address";
 import { Icon } from "../icon";
-import { Empty, FavoriteButton, Level, Plate, RecipeRow, TotalTime, useServings } from "../recipe-bits";
+import {
+  Empty,
+  FavoriteButton,
+  Level,
+  Photo,
+  RecipeRow,
+  TotalTime,
+  Travels,
+  useServings,
+} from "../recipe-bits";
 import { NameCollection } from "./collections";
 
 const dishes = (n: number) => `${n} ${n === 1 ? "dish" : "dishes"}`;
-const open = (id: string) => window.history.replaceState(null, "", id ? `/saved?c=${id}` : "/saved");
-
 const FromUrl = () => <SavedPage id={useSearchParams().get("c") ?? ""} />;
 
 export function SavedFromUrl() {
@@ -27,7 +34,12 @@ export function SavedFromUrl() {
   );
 }
 
-function SavedPage({ id }: { id: string }) {
+function SavedPage({ id: address }: { id: string }) {
+  const [id, setId] = useState(address);
+  // Follow the address when a link changes it. After a press it runs a moment behind, so wait until it has caught up.
+  useEffect(() => {
+    if ((new URLSearchParams(window.location.search).get("c") ?? "") === address) setId(address);
+  }, [address]);
   const { recipes, favorites, collections, savedView } = useMoca();
   const [asking, setAsking] = useState<"new" | "rename" | "delete" | null>(null);
   const inside = (c: Collection) => c.ids.flatMap((x) => recipes.find((r) => r.id === x) ?? []);
@@ -35,6 +47,10 @@ function SavedPage({ id }: { id: string }) {
   const favs = newest(recipes).filter((r) => favorites.includes(r.id));
   const list = c ? inside(c) : favs;
   const close = () => setAsking(null);
+  const open = (to: string) => {
+    setId(to);
+    window.history.replaceState(null, "", to ? `/saved?c=${to}` : "/saved");
+  };
   const rows = savedView === "list" && list.length > 0;
   const shown = useFlow<HTMLDivElement>(`${savedView} ${c?.id} ${list.map((r) => r.id).join()}`);
 
@@ -57,17 +73,41 @@ function SavedPage({ id }: { id: string }) {
     <>
       <section className="svh">
         <div className="wrap">
-          <h1>Saved</h1>
-          <p>The dishes you’d cook again, and the collections you sort them into.</p>
+          <div className="svt">
+            <div>
+              <h1>Saved</h1>
+              <p role="status">
+                {c
+                  ? `${dishes(list.length)} in ${c.name}.`
+                  : favs.length
+                    ? `${dishes(favs.length)} you’d cook again.`
+                    : "The dishes you’d cook again, all in one place."}
+              </p>
+            </div>
+            {list.length > 0 && (
+              <span className="seg" role="group" aria-label="Layout">
+                <button
+                  aria-pressed={!rows}
+                  aria-label="Cards"
+                  onClick={() => update({ savedView: "cards" })}
+                >
+                  <Icon name="grid" />
+                </button>
+                <button aria-pressed={rows} aria-label="List" onClick={() => update({ savedView: "list" })}>
+                  <Icon name="list" />
+                </button>
+              </span>
+            )}
+          </div>
           <div className="shelf" role="group" aria-label="Collections">
             <button aria-pressed={!c} onClick={() => open("")}>
               <b>All saved</b>
-              <span>{dishes(favs.length)}</span>
+              <span aria-label={dishes(favs.length)}>{favs.length}</span>
             </button>
             {collections.map((x) => (
               <button key={x.id} aria-pressed={c === x} onClick={() => open(x.id)}>
                 <b>{x.name}</b>
-                <span>{dishes(inside(x).length)}</span>
+                <span aria-label={dishes(inside(x).length)}>{inside(x).length}</span>
               </button>
             ))}
             <button className="add" onClick={() => setAsking("new")}>
@@ -90,33 +130,20 @@ function SavedPage({ id }: { id: string }) {
               </div>
             </div>
           )}
-          {list.length > 0 && (
-            <div className="svt">
-              <span className="count" role="status">
-                {dishes(list.length)}
-              </span>
-              <span className="seg" role="group" aria-label="Layout">
-                <button
-                  aria-pressed={!rows}
-                  aria-label="Cards"
-                  onClick={() => update({ savedView: "cards" })}
-                >
-                  <Icon name="grid" />
-                </button>
-                <button aria-pressed={rows} aria-label="List" onClick={() => update({ savedView: "list" })}>
-                  <Icon name="list" />
-                </button>
-              </span>
-            </div>
-          )}
         </div>
       </section>
       <div className={rows ? "wrap" : "wrap svb"} key={rows ? "list" : "cards"}>
         <div className={rows ? "rows" : "svc"} ref={shown}>
           {list.map((r) => {
-            const Row = rows ? SavedLine : SavedRow;
+            const Row = rows ? SavedLine : SavedCard;
             return <Row key={r.id} recipe={r} collection={c} onTakeOut={c && (() => takeOut(c, r))} />;
           })}
+          {!rows && !c && list.length > 0 && (
+            <Link className="more" href="/recipes">
+              <Icon name="heart" />
+              Find another dish to save
+            </Link>
+          )}
         </div>
         {!list.length &&
           (c ? (
@@ -184,22 +211,24 @@ const SavedLine = (saved: Saved) => (
   </RecipeRow>
 );
 
-function SavedRow(saved: Saved) {
+/** A photo on top, everything about the dish on its own solid panel below it. */
+function SavedCard(saved: Saved) {
   const { recipe: r } = saved;
   const { n } = useServings(r);
   return (
-    <article className="sv">
-      <Plate recipe={r} />
+    <article className="card gc svd">
+      <Travels recipe={r}>
+        <Photo recipe={r} big />
+      </Travels>
       <div className="tx">
-        <h2>
+        <h3>
           <Link href={`/recipes/${r.id}`}>{r.title}</Link>
-        </h2>
+        </h3>
         <div className="meta">
           <TotalTime recipe={r} />
           <Level n={r.level} />
           <span>{yieldText(n, r.unit)}</span>
         </div>
-        <p>{r.desc}</p>
         <Actions {...saved} />
       </div>
       <FavoriteButton recipe={r} />

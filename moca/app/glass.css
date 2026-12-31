@@ -19,10 +19,10 @@
 [data-mode=dark] #amb{opacity:.42}
 
 /* Panels */
-.info,.demo,.panel,.sheet,.mini,.rt,.sv .tx,.fm section,.fi,.empty,.rows,.side,.lh .find,.tmr,.palpop,.bar .sel,.bar .seg{border:1px solid var(--edge);background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--lift);border-radius:var(--gr)}
+.info,.demo,.panel,.sheet,.mini,.rt,.fm section,.fi,.empty,.rows,.side,.lh .find,.tmr,.palpop,.bar .sel,.bar .seg{border:1px solid var(--edge);background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--lift);border-radius:var(--gr)}
 [data-mode=dark] .info{background:var(--glass)}
 .gc .cap,.lead .cap,.cats .cap,.demo.shot .slip{border:1px solid var(--edge);background:var(--glass2);-webkit-backdrop-filter:var(--blur2);backdrop-filter:var(--blur2);color:var(--ink);border-radius:18px}
-.fav,.info .end .fav,.sv .fav,.rt .fav{background:color-mix(in srgb,var(--sheet) 78%,#0000);border:1px solid var(--edge)}.fav:hover{background:var(--sheet)}
+.fav,.info .end .fav,.rt .fav{background:color-mix(in srgb,var(--sheet) 78%,#0000);border:1px solid var(--edge)}.fav:hover{background:var(--sheet)}
 .step,.pane .step,.quick .chip{background:color-mix(in srgb,var(--sheet) 70%,#0000);box-shadow:inset 0 0 0 1px var(--edge)}
 .tl button{color:var(--ink)}
 
@@ -82,14 +82,17 @@
 
 /* Saved: the plate slides under the edge of its glass */
 .svh{background:none;color:var(--ink)}.svh .wrap{padding-block:52px 6px}
-.svb{padding-top:30px}.svc{gap:34px 40px}
-.svt{display:flex;align-items:center;justify-content:space-between;margin-top:24px}.svt .count{font-weight:700}.svt .seg{border:1px solid var(--edge);background:var(--glass);box-shadow:none}
+.svb{padding-top:30px}
+/* Saved: photo cards on solid panels, so no dish melts into the page */
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:26px}
+.svd{display:flex;flex-direction:column;background:var(--sheet);border:1px solid var(--edge);box-shadow:var(--lift)}.svd .ph{aspect-ratio:3/2;border-radius:0;box-shadow:none;flex:none}
+.svd .tx{flex:1;display:flex;flex-direction:column;padding:18px 20px 20px}.svd h3{font-size:calc(29px*var(--k))}.svd h3 a::after{inset:-600px -30px}.svd .meta{margin:7px 0 16px}
+.svd .svgo{position:relative;z-index:1;margin-top:auto}.svd .svgo .btn{flex:1 0 auto;margin:0}.svd .svgo .link{min-height:44px}
+.svc .more{display:grid;place-content:center;justify-items:center;gap:12px;min-height:220px;padding:24px;text-align:center;font-weight:700;text-decoration:none;border-radius:var(--gr);border:1.5px dashed color-mix(in srgb,var(--ink) 50%,#0000);transition:background .3s}.svc .more .i{width:32px;height:32px}.svc .more:hover{background:var(--glass);text-decoration:underline;text-underline-offset:4px}
+.svt>div{flex:1;min-width:0}.svt{display:flex;align-items:end;justify-content:space-between;gap:16px 30px}.svt .seg{border:1px solid var(--edge);background:var(--glass);box-shadow:none}
 .wrap>.rows:has(.svgo){margin-block:22px 90px}.rows .svgo .btn{min-height:44px;margin-top:10px}
 @media(max-width:560px){.rows .svgo .btn{padding-inline:14px;font-size:16px}.rows .svgo .btn .i{display:none}}
 @media(min-width:801px){.rows .card:has(.svgo)>div:nth-child(2){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 26px;align-items:center}.rows .svgo{grid-column:2;grid-row:1/span 3;flex-direction:column}.rows .svgo .btn{margin:0}}
-.sv{border:0;padding:0;grid-template-columns:220px minmax(0,1fr);gap:0}.sv .pl{width:220px;height:220px;font-size:14px}
-.sv .tx{position:relative;margin-left:-58px;padding:24px 26px 26px 30px;background:linear-gradient(270deg,var(--gloss),#0000 60%),color-mix(in srgb,var(--sheet) 58%,#0000)}.sv .fav{top:16px;right:16px;z-index:2}
-.sv h2{font-size:calc(34px*var(--k))}
 
 /* Recipe */
 .rh{grid-template-columns:repeat(12,minmax(0,1fr));gap:0;padding-block:26px 0}
@@ -158,7 +161,6 @@ dialog{background:color-mix(in srgb,var(--sheet) 88%,#0000);border:1px solid var
  .side{margin-inline:0;padding-inline:8px}.lh .wrap{padding-top:28px}
  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tiles .cap{inset:auto 6px 6px;padding:10px 12px 11px;border-radius:15px}.tiles .gc h3{font-size:calc(24px*var(--k))}.tiles .gc .meta{font-size:15px}.tiles .fav{top:7px;right:7px}
  .rows{padding:4px 14px}#toast{bottom:92px}#dock{bottom:90px}.has-start #dock,.has-save #dock{bottom:156px}}
-@media(max-width:560px){.sv{grid-template-columns:118px minmax(0,1fr);align-items:center}.sv .pl{width:118px;height:118px}.sv .tx{margin-left:-30px;padding:18px 18px 20px 20px}.sv .fav{top:10px;right:10px}}
 @media(prefers-reduced-transparency:reduce){:root{--g1:96%;--g2:98%;--blur:none;--blur2:none}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--g1:92%;--g2:94%}}
 /* Moving between pages: the old page steps back, the new one rises, a dish's photo travels to its own page, and the bars hold still */
@@ -199,7 +201,7 @@ dialog{background:color-mix(in srgb,var(--sheet) 88%,#0000);border:1px solid var
 
 /* Collections */
 .shelf{display:flex;gap:10px;margin:26px calc(-1*var(--gut)) 0;padding:4px var(--gut) 14px;overflow-x:auto;scrollbar-width:none}
-.shelf button{flex:none;display:grid;align-content:center;min-height:76px;padding:12px 20px;text-align:left;border-radius:20px;border:1px solid var(--edge);background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:var(--ink);line-height:1.35}
+.shelf button{flex:none;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 19px;text-align:left;border-radius:99px;border:1px solid var(--edge);background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:var(--ink);line-height:1.35}
 .shelf button:hover b{text-decoration:underline;text-underline-offset:4px}.shelf b{font-weight:700}.shelf span{font-size:16px}
 .shelf button[aria-pressed=true]{background:var(--pick);color:var(--onpick);border-color:#0000}.shelf .add{display:flex;align-items:center;gap:8px;border-style:dashed;border-color:color-mix(in srgb,var(--ink) 50%,#0000)}
 .colh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 24px;margin-top:20px}.colh h2{font-size:calc(42px*var(--k));overflow-wrap:anywhere}.colh .link{gap:6px}.colh svg{width:19px;height:19px}
