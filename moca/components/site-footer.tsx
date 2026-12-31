@@ -120,13 +120,13 @@ export function SiteFooter() {
       <div className="wrap fb">
         <p>© 2026 MOCA, My Own Cooking App</p>
         <div>
-          <Link className="link" href="/privacy">
+          <Link className="inl" href="/privacy">
             Privacy
           </Link>
-          <Link className="link" href="/terms">
+          <Link className="inl" href="/terms">
             Terms
           </Link>
-          <Link className="link" href="/credits">
+          <Link className="inl" href="/credits">
             Photo credits
           </Link>
         </div>

@@ -50,7 +50,7 @@ export function AboutPage() {
           <Link className="btn" href="/recipes">
             Browse recipes
           </Link>
-          <Link className="link" href="/recipes/new">
+          <Link className="btn ghost" href="/recipes/new">
             Add your own
           </Link>
         </div>

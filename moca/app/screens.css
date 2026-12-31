@@ -30,14 +30,14 @@
  .btn{min-height:76px}.form{grid-template-columns:380px minmax(0,1fr)}
 }
 
-@media(min-width:1700px){.rh>.ph{height:calc(600px*var(--big))}}
+@media(min-width:1700px){.rh>.ph{min-height:calc(560px*var(--big))}}
 
 /* ---------- Tablets ---------- */
 /* Cuisines keep their full names and scroll sideways when they don't all fit */
 .strip .side{grid-auto-columns:minmax(128px,1fr);overflow-x:auto;scrollbar-width:none}
 @media(min-width:2300px){.strip .side{grid-auto-columns:minmax(170px,1fr)}}
 @media(max-width:1100px){.rt .go{flex-wrap:wrap;gap:12px}.rt .btn{padding-inline:22px}}
-@media(min-width:801px) and (max-width:1100px){.rh>.ph{height:auto;min-height:560px}.body{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}.panel,.body .sheet{padding:24px 22px 26px}.panel .ings li b{flex-basis:74px}}
+@media(min-width:801px) and (max-width:1100px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.body{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}.panel,.body .sheet{padding:24px 22px 26px}.panel .ings li b{flex-basis:74px}}
 @media(max-width:860px){.fd .drop{aspect-ratio:2/1}}
 @media(min-width:761px) and (max-width:860px){
  #top nav{flex:none;gap:0;margin-right:2px}#top nav a{padding:0 8px;font-size:16.5px}#top .wrap{gap:3px;padding-inline:20px 10px}
@@ -71,7 +71,7 @@
 @media(min-width:761px){.lt .btn{display:none}}
 /* Sign in is one card. The panel with the dish slides from top to bottom and uncovers the other form */
 @media(max-width:800px),(max-height:500px) and (max-width:960px){
- .au{--p:128px;display:block;padding:78px 16px 28px}.aut{padding:16px 22px}.au .aut :is(.logo,.link){color:var(--ink)!important}.au .aut .logo-w{--fork:var(--act2)!important}
+ .au{--p:128px;display:block;padding:78px 16px 28px}.aut{padding:16px 22px}.au .aut :is(.logo,.link:not(:hover)){color:var(--ink)!important}.au .aut{--second:color-mix(in srgb,var(--sheet) 62%,#0000)!important;--rim:color-mix(in srgb,var(--ink) 34%,#0000)!important}.au .aut .logo-w{--fork:var(--act2)!important}
  .aub{position:relative;display:grid;max-width:440px;margin-inline:auto;overflow:hidden;border:1px solid var(--edge);border-radius:30px;background:linear-gradient(135deg,var(--gloss),#0000 30%),color-mix(in srgb,var(--sheet) 80%,#0000);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--lift)}
  .as,.asi,.asu{grid-area:1/1;padding:24px 22px;align-content:start;place-content:start stretch}.asi{padding-top:calc(var(--p) + 26px)}.asu{padding-bottom:calc(var(--p) + 26px)}
  .as[inert]{visibility:hidden;transition:opacity .35s,transform var(--t) var(--ez),visibility 0s .5s}.asi[inert]{transform:translateY(90px)}.asu[inert]{transform:translateY(-90px)}
@@ -97,7 +97,7 @@
 @media(max-height:480px) and (max-width:760px) and (orientation:landscape){.oth:has(.tmr)~.pair #cnext small{display:none}.oth{max-width:46vw}}
 
 /* ---------- Profile ---------- */
-.me-p h1{margin-bottom:22px}.mg .btn.ghost{margin-top:18px}.mg h3{font-size:calc(24px*var(--k));margin-bottom:10px}.mg .opt{align-items:center;margin-top:16px}
+.me-p h1{margin-bottom:22px}.mg .btn.ghost{margin-top:18px}.mg .opt .btn.ghost{margin-top:0}.mg h3{font-size:calc(24px*var(--k));margin-bottom:10px}.mg .opt{align-items:center;margin-top:16px}
 .look{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:24px 40px}.look p{margin-top:10px;font-size:calc(16px*var(--big))}
 .themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:8px}.themes .pb{min-height:58px;background:color-mix(in srgb,var(--sheet) 60%,#0000);box-shadow:inset 0 0 0 1px var(--edge)}.themes .pb[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--act2)}
 .more{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px 18px;padding-block:14px!important}.more a{display:flex;align-items:center;justify-content:space-between;min-height:50px;font-weight:700;text-decoration:none}.more a:hover{text-decoration:underline;text-decoration-color:var(--act2);text-underline-offset:5px}.more .i{width:18px;height:18px}
@@ -105,5 +105,5 @@
 @media(max-width:480px){.modes{display:flex}.modes button{flex:1;padding:0 8px}.me-p{padding-block:30px 40px}}
 @media(max-width:360px){
  .roll{left:50px;width:76px}.au[data-k=signup] .roll{left:calc(100% - 50px)}.say2{padding-left:98px}.s-signup{padding:0 98px 0 16px}.say2 .btn{padding-inline:14px;font-size:15px}.say2 h2{font-size:24px}
- .lt .btn{padding-inline:14px;font-size:15px}.modes button{font-size:15px;gap:5px;padding:0 4px}.themes .pb{padding-inline:10px;gap:9px;font-size:15px}
+ .ttl .go .btn{padding-inline:6px;font-size:16px;gap:7px}.lt .btn{padding-inline:14px;font-size:15px}.modes button{font-size:15px;gap:5px;padding:0 4px}.themes .pb{padding-inline:10px;gap:9px;font-size:15px}
 }

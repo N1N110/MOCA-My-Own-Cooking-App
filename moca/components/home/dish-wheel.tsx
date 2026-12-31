@@ -176,7 +176,7 @@ export function DishWheel({ dishes }: { dishes: Recipe[] }) {
                 <Icon name="play" />
                 Start cooking
               </Link>
-              <Link className="link" href={`/recipes/${r.id}`}>
+              <Link className="btn ghost" href={`/recipes/${r.id}`}>
                 View recipe
               </Link>
             </div>
@@ -189,7 +189,7 @@ export function DishWheel({ dishes }: { dishes: Recipe[] }) {
               <span className="glide" ref={glide} />
               {dishes.map((x, i) => (
                 <button key={x.id} onClick={() => turn(i)} aria-current={i === cur ? "true" : undefined}>
-                  <Plate recipe={x} />
+                  <Plate recipe={x} small />
                   <span style={{ position: "relative" }}>{x.title}</span>
                 </button>
               ))}

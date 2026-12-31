@@ -185,7 +185,7 @@ function Library({ search }: { search: string }) {
               {strip.map((s) => (
                 <button key={s.v} aria-pressed={chosen === s.v} onClick={() => choose(s.v)}>
                   {s.plate ? (
-                    <Plate recipe={s.plate} />
+                    <Plate recipe={s.plate} small />
                   ) : (
                     <span className="pl all">
                       <Icon name="grid" />

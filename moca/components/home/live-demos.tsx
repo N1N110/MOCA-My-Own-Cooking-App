@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { toneOf } from "@/lib/photo-tones";
 import { total } from "@/lib/recipes";
 import { amount } from "@/lib/scale";
 import { useMoca } from "@/lib/store";
@@ -49,8 +50,8 @@ function KeepDemo({ recipe: r }: { recipe: Recipe }) {
         </Link>
       </div>
       <div className="demo shot">
-        <Photo recipe={r} big alt={r.title} />
-        <div className="slip">
+        <Photo recipe={r} wide="(max-width: 900px) 94vw, 640px" alt={r.title} />
+        <div className="slip" style={toneOf(r)}>
           <div className="h">{r.title}</div>
           <ul>
             {r.ing.slice(0, 3).map((g) => (

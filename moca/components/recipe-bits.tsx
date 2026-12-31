@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useCallback, useState, ViewTransition, type CSSProperties, type ReactNode } from "react";
 import { PLATES } from "@/lib/plates";
-import { cuisineName, duration, photoUrl, total } from "@/lib/recipes";
+import { toneOf } from "@/lib/photo-tones";
+import { cuisineName, duration, isPhotoData, photoUrl, total } from "@/lib/recipes";
 import { amount, nameFor, times, yieldText } from "@/lib/scale";
 import { setServings, toggleFavorite, useMoca } from "@/lib/store";
 import { LEVELS, type Ingredient, type Recipe } from "@/lib/types";
@@ -12,10 +13,27 @@ import { Icon } from "./icon";
 
 /* The small pieces that several pages share. */
 
+/** How wide a recipe card is drawn. */
+const CARD = "(max-width: 760px) 48vw, 340px";
+
 /** What can come up over a dish on hover. Each theme shows its own, chosen in app/hover.css. */
 const TOOLS = ["fork", "knife", "spoon", "woodspoon", "whisk", "cloche"];
 
-export function Photo({ recipe: r, big, alt = "" }: { recipe: Recipe; big?: boolean; alt?: string }) {
+/**
+ * `big` is for the one large photo on a page and loads at once. `wide` is for cards: the browser picks the
+ * file that fits, from how wide the card is drawn.
+ */
+export function Photo({
+  recipe: r,
+  big,
+  wide,
+  alt = "",
+}: {
+  recipe: Recipe;
+  big?: boolean;
+  wide?: string;
+  alt?: string;
+}) {
   const src = photoUrl(r, big);
   const [done, setDone] = useState("");
   const [failed, setFailed] = useState("");
@@ -35,12 +53,15 @@ export function Photo({ recipe: r, big, alt = "" }: { recipe: Recipe; big?: bool
       </span>
     );
   return (
-    <span className={done === src ? "ph" : "ph wait"}>
+    <span className="ph" style={done === src ? undefined : toneOf(r)}>
       {/* eslint-disable-next-line @next/next/no-img-element -- the photos are already cut to two sizes */}
       <img
         ref={ref}
         src={src}
         alt={alt}
+        srcSet={wide && !isPhotoData(src) ? `${src} 640w, ${photoUrl(r, true)} 1200w` : undefined}
+        sizes={wide}
+        decoding="async"
         loading={big ? undefined : "lazy"}
         style={{ objectPosition: r.pos ?? "50% 50%" }}
         onLoad={() => setDone(src)}
@@ -56,7 +77,7 @@ export function Photo({ recipe: r, big, alt = "" }: { recipe: Recipe; big?: bool
 }
 
 /** The dish seen from above, on its own plate or a drawn one. */
-export function Plate({ recipe: r }: { recipe: Recipe }) {
+export function Plate({ recipe: r, small }: { recipe: Recipe; small?: boolean }) {
   const kind = PLATES[r.img];
   const known = kind != null;
   return (
@@ -64,7 +85,7 @@ export function Plate({ recipe: r }: { recipe: Recipe }) {
       {r.img ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={known ? `/img/plate-${r.img}.jpg` : photoUrl(r, true)}
+          src={known ? `/img/plate-${r.img}${small ? "-s" : ""}.jpg` : photoUrl(r, !small)}
           alt=""
           draggable={false}
           style={known ? undefined : { objectPosition: r.pos ?? "50% 50%" }}
@@ -182,12 +203,12 @@ export function RecipeTile({ recipe: r, travels }: { recipe: Recipe; travels?: b
     <article className="card gc">
       {travels ? (
         <Travels recipe={r}>
-          <Photo recipe={r} big />
+          <Photo recipe={r} wide={CARD} />
         </Travels>
       ) : (
-        <Photo recipe={r} big />
+        <Photo recipe={r} wide={CARD} />
       )}
-      <div className="cap">
+      <div className="cap" style={toneOf(r)}>
         {origin && <p className="org">{origin}</p>}
         <h3>
           <Link href={`/recipes/${r.id}`}>{r.title}</Link>

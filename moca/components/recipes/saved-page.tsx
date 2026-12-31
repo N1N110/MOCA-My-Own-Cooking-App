@@ -218,7 +218,7 @@ function SavedCard(saved: Saved) {
   return (
     <article className="card gc svd">
       <Travels recipe={r}>
-        <Photo recipe={r} big />
+        <Photo recipe={r} wide="(max-width: 760px) 92vw, 400px" />
       </Travels>
       <div className="tx">
         <h3>

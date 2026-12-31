@@ -62,7 +62,7 @@ export function CuisinePage({ id, from = "" }: { id: string; from?: string }) {
               <div>
                 <dt>Good first dish</dt>
                 <dd>
-                  <Link className="link" href={`/recipes/${first.id}`}>
+                  <Link className="inl" href={`/recipes/${first.id}`}>
                     {first.title}
                   </Link>
                 </dd>
@@ -97,7 +97,7 @@ export function CuisinePage({ id, from = "" }: { id: string; from?: string }) {
               const cover = coverOf(x, recipes);
               return (
                 <Link key={x.id} href={`/cuisines/${x.id}`}>
-                  {cover && <Plate recipe={cover} />}
+                  {cover && <Plate recipe={cover} small />}
                   <b>{x.name}</b>
                 </Link>
               );

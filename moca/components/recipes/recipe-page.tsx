@@ -125,7 +125,7 @@ function Details({ recipe: r }: { recipe: Recipe }) {
             <p className="note">
               Scaled from {yieldText(r.serves, r.unit)}. Cooking times are written for the original amount, so
               check a little {k > 1 ? "later" : "earlier"}.{" "}
-              <button className="link" onClick={() => setServings(r, null)}>
+              <button className="inl" onClick={() => setServings(r, null)}>
                 Reset
               </button>
             </p>
@@ -164,7 +164,7 @@ function Origin({ recipe: r }: { recipe: Recipe }) {
   if (!r.from) return null;
   if (!cuisine) return <span className="orig">{r.from}</span>;
   return (
-    <Link className="link orig" href={`/cuisines/${cuisineOf(r)}?from=${encodeURIComponent(r.from)}`}>
+    <Link className="inl orig" href={`/cuisines/${cuisineOf(r)}?from=${encodeURIComponent(r.from)}`}>
       {r.from === cuisine ? r.from : `${r.from}, ${cuisine}`}
     </Link>
   );

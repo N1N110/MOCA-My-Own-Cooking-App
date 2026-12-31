@@ -217,6 +217,48 @@ export const CREDITS: Record<string, [string, string, string, string]> = {
     "https://creativecommons.org/publicdomain/zero/1.0/",
     "https://commons.wikimedia.org/wiki/File:Conchas_en_la_panaderia.jpg",
   ],
+  greenfig: [
+    "Ren972",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0",
+    "https://commons.wikimedia.org/wiki/File:Ti_Nain_lan_Mori.jpg",
+  ],
+  currygoat: [
+    "Leon Brocard",
+    "CC BY 2.0",
+    "https://creativecommons.org/licenses/by/2.0",
+    "https://commons.wikimedia.org/wiki/File:Curry_Goat_and_Rice.jpg",
+  ],
+  pelau: [
+    "Arnold Gatilao",
+    "CC BY 2.0",
+    "https://creativecommons.org/licenses/by/2.0",
+    "https://commons.wikimedia.org/wiki/File:Trinidadian_Chicken_Pelau_(15399269506).jpg",
+  ],
+  mangu: [
+    "Dominicanoventura",
+    "CC BY-SA 3.0",
+    "https://creativecommons.org/licenses/by-sa/3.0",
+    "https://commons.wikimedia.org/wiki/File:Mangu_dominicano_--Contenido-_-Lonjas_de_salami_fritas_-Lonjas_de_queso_blanco_-Mangu_o_pur%C3%A9_de_pl%C3%A1tano_verde_-Mantequilla_--Este_es_un_plato_t%C3%ADpico_en_el_desayuno_dominicano_--Rep%C3%BAblica_Dominicana_-_2013-10-08_14-28.jpg",
+  ],
+  keshi: [
+    "La Cocina de Caputto",
+    "CC BY 3.0",
+    "https://creativecommons.org/licenses/by/3.0",
+    "https://commons.wikimedia.org/wiki/File:Keshi_yena.png",
+  ],
+  sweetbread: [
+    "Neil Conway",
+    "CC BY 2.0",
+    "https://creativecommons.org/licenses/by/2.0",
+    "https://commons.wikimedia.org/wiki/File:Coconut_Bread_(8587633699).jpg",
+  ],
+  coco: [
+    "SKopp",
+    "CC BY-SA 3.0",
+    "https://creativecommons.org/licenses/by-sa/3.0",
+    "https://commons.wikimedia.org/wiki/File:Blanc-manger_on_glass_platter.jpg",
+  ],
 };
 // Sample cookbook. Ingredients: [quantity, unit, name, singular name]. Quantity null = to taste.
 // Steps: [title, instruction, minutes for a timer (0 = none), ingredient indexes used, {index: share of the ingredient used here}]

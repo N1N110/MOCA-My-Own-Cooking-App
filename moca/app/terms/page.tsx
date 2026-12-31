@@ -21,7 +21,7 @@ export default function Page() {
       <h2>Our recipes and photos</h2>
       <p>
         Photographs belong to the people who took them and are used under the licences listed in{" "}
-        <Link className="link" href="/credits">
+        <Link className="inl" href="/credits">
           Photo credits
         </Link>
         . Check the licence before you reuse one.
@@ -35,7 +35,7 @@ export default function Page() {
       <h2>Keep your own copy</h2>
       <p>
         Your recipes are stored in your browser, as{" "}
-        <Link className="link" href="/privacy">
+        <Link className="inl" href="/privacy">
           Privacy
         </Link>{" "}
         explains. Clearing your browser’s data removes them, so write down anything you couldn’t bear to lose.

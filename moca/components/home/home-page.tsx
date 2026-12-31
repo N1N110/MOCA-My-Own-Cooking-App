@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { calm, useScrollMotion } from "@/lib/motion";
+import { toneOf } from "@/lib/photo-tones";
 import { coverOf, inCuisine, liveCuisines, newest, recipeCount, wheelList } from "@/lib/recipes";
 import { useMoca } from "@/lib/store";
 import { CATS, type Recipe } from "@/lib/types";
@@ -33,8 +34,8 @@ export function HomePage() {
             const cover = coverOf(c, recipes);
             return (
               <Link key={c.id} href={`/cuisines/${c.id}`}>
-                {cover && <Photo recipe={cover} big />}
-                <span className="cap">
+                {cover && <Photo recipe={cover} wide="(max-width: 760px) 60vw, 420px" />}
+                <span className="cap" style={cover && toneOf(cover)}>
                   <span className="h">{c.name}</span>
                   {i < 2 && <span className="ln">{c.line}</span>}
                   <span>{recipeCount(inCuisine(recipes, c.id).length)}</span>
@@ -53,8 +54,8 @@ export function HomePage() {
             const cover = recipes.find((r) => r.cat === cat && r.img && r.id !== dishes[0]?.id);
             return (
               <Link key={cat} href={`/recipes?cat=${cat}`}>
-                {cover && <Photo recipe={cover} big />}
-                <span className="cap">
+                {cover && <Photo recipe={cover} wide="(max-width: 760px) 60vw, 420px" />}
+                <span className="cap" style={cover && toneOf(cover)}>
                   <span className="h">{cat}</span>
                   {recipeCount(recipes.filter((r) => r.cat === cat).length)}
                 </span>
@@ -129,8 +130,8 @@ function BackToWhereYouWere({ recipes: [last, ...rest] }: { recipes: Recipe[] })
         </div>
         <div className="g">
           <article className="lead">
-            <Photo recipe={last} big />
-            <div className="cap">
+            <Photo recipe={last} wide="(max-width: 1000px) 96vw, 760px" />
+            <div className="cap" style={toneOf(last)}>
               <h3>
                 <Link href={`/recipes/${last.id}`}>{last.title}</Link>
               </h3>

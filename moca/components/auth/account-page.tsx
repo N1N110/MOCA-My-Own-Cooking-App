@@ -69,7 +69,7 @@ export function AccountPage() {
                 <Link className="btn" href="/auth/login">
                   Sign in
                 </Link>
-                <Link className="link" href="/auth/sign-up">
+                <Link className="btn ghost" href="/auth/sign-up">
                   Create account
                 </Link>
               </div>
@@ -82,7 +82,7 @@ export function AccountPage() {
             {facts.map(([label, n, href]) => (
               <div key={label}>
                 <dt>
-                  <Link className="link" href={href}>
+                  <Link className="inl" href={href}>
                     {label}
                   </Link>
                 </dt>

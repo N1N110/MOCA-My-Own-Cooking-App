@@ -11,7 +11,7 @@ export function CreditsPage() {
       <ul className="cr">
         {Object.entries(CREDITS).map(([img, [who, licence, licenceUrl, page]]) => (
           <li key={img}>
-            <a className="link" href={page} target="_blank" rel="noopener">
+            <a className="inl" href={page} target="_blank" rel="noopener">
               {SAMPLE.find((r) => r.img === img)?.title}
             </a>
             <span>

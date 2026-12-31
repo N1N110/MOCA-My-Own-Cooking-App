@@ -17,7 +17,7 @@ const HELP: [string, [string, ReactNode][]][] = [
         "How do I add a recipe?",
         <p key="a">
           Choose{" "}
-          <Link className="link" href="/recipes/new">
+          <Link className="inl" href="/recipes/new">
             New recipe
           </Link>
           . It needs a name, one ingredient and one step. Everything else is optional, and a half-finished
@@ -41,7 +41,7 @@ const HELP: [string, [string, ReactNode][]][] = [
         "How do collections work?",
         <p key="a">
           Open a recipe and choose Collections to put it in one or start a new one. You’ll find them all under{" "}
-          <Link className="link" href="/saved">
+          <Link className="inl" href="/saved">
             Saved
           </Link>
           . Deleting a collection never deletes its recipes.
@@ -85,7 +85,7 @@ const HELP: [string, [string, ReactNode][]][] = [
         <p key="a">
           In the browser you’re using now. They won’t show up on another device or in another browser, and
           clearing this browser’s data removes them. There’s more in{" "}
-          <Link className="link" href="/privacy">
+          <Link className="inl" href="/privacy">
             Privacy
           </Link>
           .
@@ -95,7 +95,7 @@ const HELP: [string, [string, ReactNode][]][] = [
         "How do I change the colours?",
         <p key="a">
           Open{" "}
-          <Link className="link" href="/account">
+          <Link className="inl" href="/account">
             your profile
           </Link>{" "}
           to pick a theme and choose light, dark or the same as your device.
