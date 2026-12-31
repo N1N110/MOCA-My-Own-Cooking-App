@@ -72,7 +72,7 @@ const INITIAL: Saved = {
   servings: {},
   cookStep: {},
   timers: [],
-  palette: "pine",
+  palette: "matcha",
   mode: null,
   view: "grid",
   browseBy: "cuisine",

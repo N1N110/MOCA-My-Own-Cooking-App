@@ -23,11 +23,6 @@ export function Scene() {
           className="own own-matcha"
           d="M0 900V820a40 28.8 0 0 1 80 0a40 28.8 0 0 1 80 0a40 28.8 0 0 1 80 0a40 28.8 0 0 1 80 0a40 28.8 0 0 1 80 0a40 28.8 0 0 1 80 0a40 28.8 0 0 1 80 0a40 28.8 0 0 1 80 0a40 28.8 0 0 1 80 0a40 28.8 0 0 1 80 0a40 28.8 0 0 1 80 0a40 28.8 0 0 1 80 0a40 28.8 0 0 1 80 0a40 28.8 0 0 1 80 0a40 28.8 0 0 1 80 0a40 28.8 0 0 1 80 0a40 28.8 0 0 1 80 0a40 28.8 0 0 1 80 0V900Z"
         />
-        <g className="own own-supper">
-          {[258, 274, 290, 306, 322].map((r) => (
-            <circle key={r} cx="130" cy="960" r={r} />
-          ))}
-        </g>
         <g className="own own-garden">
           <path
             className="c"
@@ -56,11 +51,6 @@ export function Scene() {
           className="own own-matcha"
           d="M0 844V770a21.6667 15.6 0 0 1 43.3333 0a21.6667 15.6 0 0 1 43.3333 0a21.6667 15.6 0 0 1 43.3333 0a21.6667 15.6 0 0 1 43.3333 0a21.6667 15.6 0 0 1 43.3333 0a21.6667 15.6 0 0 1 43.3333 0a21.6667 15.6 0 0 1 43.3333 0a21.6667 15.6 0 0 1 43.3333 0a21.6667 15.6 0 0 1 43.3333 0V844Z"
         />
-        <g className="own own-supper">
-          {[121, 130, 139, 148].map((r) => (
-            <circle key={r} cx="30" cy="720" r={r} />
-          ))}
-        </g>
         <g className="own own-garden">
           <path
             className="c"

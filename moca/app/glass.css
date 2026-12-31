@@ -165,7 +165,7 @@ dialog{background:color-mix(in srgb,var(--sheet) 88%,#0000);border:1px solid var
 
 /* Ember: heat */
 
-.pb[data-f=almendra]{font:700 20px/1 'Almendra',serif}.pb[data-f=skranji]{font:700 16px/1 'Skranji',sans-serif}
+.pb[data-f=almendra]{font:700 20px/1 'Almendra',serif}
 .pb[data-f=caprasimo]{font:400 15.5px/1 'Caprasimo',serif}.pb[data-f=fredoka]{font:600 18px/1 'Fredoka',sans-serif}
 .pb[data-f=texturina]{font:800 19px/1 'Texturina',serif}
 .palpop{max-height:calc(100vh - 100px);overflow-y:auto}
@@ -296,11 +296,9 @@ body:has(#dock > .tmr) #foot{padding-bottom:230px}
 
 /* ---------- Each theme's own background shape, taken from its board. The rest use the plain circles. ---------- */
 .own{display:none}
-[data-palette=matcha] .own-matcha,[data-palette=supper] .own-supper,[data-palette=garden] .own-garden{display:block}
+[data-palette=matcha] .own-matcha,[data-palette=garden] .own-garden{display:block}
 /* Coffee and Matcha: the scalloped edge of the coffee bag */
 .own-matcha{fill:var(--act);opacity:.3}[data-palette=matcha] .s2,[data-palette=matcha] .s4{display:none}[data-mode=dark] .own-matcha{opacity:.55}
-/* Supper Club: the running stripes, cut out of the ring */
-.own-supper circle{fill:none;stroke:var(--bg);stroke-width:7}[data-palette=supper]{--ring:var(--act);--s1a:.45;--s2a:0}[data-palette=supper][data-mode=dark]{--ring:var(--hi);--s1a:.34}[data-palette=supper] .s4{display:none}
 /* Kitchen Garden: soft pebbles instead of circles */
 [data-palette=garden] :is(.s1,.s2,.s3,.s4){display:none}
 .own-garden .a{fill:var(--hi);opacity:.8}.own-garden .b{fill:var(--act);opacity:.5}.own-garden .c{fill:var(--surface);opacity:.75}.own-garden .d{fill:#CCBF9D;opacity:.8}
@@ -316,12 +314,6 @@ body:has(#dock > .tmr) #foot{padding-bottom:230px}
 [data-palette=matcha] :is(.card,.lead,.mini,.three a,.cats a,.cuis a):hover .ph::after{transform:none}
 [data-palette=matcha] :is(.card,.lead,.mini,.three a,.cats a,.cuis a):hover .ph>img{transform:translateY(-10px) scale(1.06)}
 [data-palette=matcha] .thumbs button:hover .pl{transform:translateY(-6px)}
-/* Supper Club: stripes run around whatever you point at */
-[data-palette=supper] .btn{transition:box-shadow .35s,background .25s}
-[data-palette=supper] :is(.gc,.lead,.mini,.cats a,.cuis a,.thumbs .pl,.sv .pl){transition:box-shadow .4s cubic-bezier(.2,.8,.2,1)}
-[data-palette=supper] .btn:not(:disabled):hover{background:var(--fill);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--act2)}
-[data-palette=supper] :is(.gc,.lead,.mini,.cats a,.cuis a):hover,[data-palette=supper] :is(.thumbs button,.sv):hover .pl{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--act2),0 0 0 9px var(--bg),0 0 0 11px var(--act2)}
-[data-palette=supper] .cb .btn:not(:disabled):hover{box-shadow:0 0 0 2px var(--deep),0 0 0 4px var(--hi)}
 /* Strawberry Croissant: things rise and round out, like dough */
 [data-palette=croissant] .btn{transition:background .3s,transform .5s cubic-bezier(.3,1.5,.5,1),border-radius .5s}
 [data-palette=croissant] .btn:not(:disabled):hover{background:var(--fill);transform:translateY(-2px) scale(1.02);border-radius:30px}
