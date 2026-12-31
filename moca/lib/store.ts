@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { PALETTES } from "./palettes";
 import { SAMPLE, SAMPLE_FAVORITES } from "./sample-recipes";
 import type { Collection, Recipe, Timer } from "./types";
 
@@ -71,7 +72,7 @@ const INITIAL: Saved = {
   servings: {},
   cookStep: {},
   timers: [],
-  palette: "pine",
+  palette: "matcha",
   mode: null,
   view: "grid",
   browseBy: "cuisine",
@@ -86,6 +87,8 @@ function load() {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? "null");
     state = saved && Array.isArray(saved.mine) ? { ...INITIAL, ...saved } : INITIAL;
+    // Someone may still have a theme that has since been removed.
+    if (!PALETTES.some((p) => p.id === state.palette)) state = { ...state, palette: INITIAL.palette };
   } catch {
     state = INITIAL;
   }

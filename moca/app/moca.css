@@ -18,20 +18,16 @@
 --ink:color-mix(in srgb,var(--surface),#fff 58%);--act2:color-mix(in srgb,var(--act),var(--surface) 48%);--bad:#ffab91;
 --pick:var(--surface);--onpick:var(--onhi);--wall:color-mix(in srgb,var(--deep) 62%,#0b0705);--wall2:color-mix(in srgb,var(--deep) 30%,#0b0705);
 --shade:#0009;--band:40%}
-:root[data-face=jost]{--head:'Jost','Century Gothic',sans-serif;--body:'Jost','Century Gothic',sans-serif;--k:.74;--track:-.022em;--lead:1.06;--thin:200;--bold:600}
-:root[data-face=laila]{--head:'Alegreya','Laila',Georgia,serif;--k:.68;--track:-.015em;--lead:1.14;--thin:300;--bold:700}
-:root[data-face=jost] body{font-size:17px}
-:root[data-face=yeseva]{--head:'Yeseva One','Bodoni 72',Georgia,serif;--body:'Oxygen','Segoe UI',sans-serif;--k:.69;--track:-.012em;--lead:1.08;--thin:300;--bold:400;--thinface:'Oxygen',sans-serif}
-:root[data-face=yeseva] body{font-size:16.5px}
-:root[data-face=marko]{--head:'Marko One',Georgia,serif;--body:'Aleo',Georgia,serif;--k:.66;--track:-.02em;--lead:1.12;--thin:400;--bold:400;--thinface:'Aleo',serif}
+:root[data-face=almendra]{--head:'Almendra',Georgia,serif;--body:'Urbanist','Century Gothic',sans-serif;--k:.78;--track:-.01em;--lead:1.04;--thin:300;--bold:700;--thinface:'Urbanist',sans-serif}
+:root[data-face=caprasimo]{--head:'Caprasimo','Cooper Black',Georgia,serif;--body:'Figtree','Segoe UI',sans-serif;--k:.65;--track:-.015em;--lead:1.1;--thin:300;--bold:400;--thinface:'Figtree',sans-serif}
+:root[data-face=fredoka]{--head:'Fredoka','Arial Rounded MT Bold',sans-serif;--body:'Nunito Sans','Segoe UI',sans-serif;--k:.7;--track:-.012em;--lead:1.06;--thin:300;--bold:600}
+:root:is([data-face=almendra],[data-face=caprasimo],[data-face=fredoka]) body{font-size:16.5px}
+:root:is([data-face=almendra],[data-face=caprasimo]) body{font-variant-numeric:lining-nums}
 :root[data-face=texturina]{--head:'Texturina',Georgia,serif;--body:'Josefin Sans','Century Gothic',sans-serif;--k:.7;--track:-.015em;--lead:1.08;--thin:300;--bold:800}
-:root[data-face=marko] body{font-size:17px}
-:root[data-face=serif]{--head:'Young Serif',Georgia,serif;--k:.74;--track:-.015em;--lead:1.12}
 *{box-sizing:border-box;min-width:0}
 html{height:100%;-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:18px/1.5 var(--body);overflow-x:clip}
 h1,h2,h3,.h{font-family:var(--head);font-weight:var(--bold);letter-spacing:var(--track);line-height:var(--lead);margin:0;text-wrap:balance}
-:root[data-face=serif] :is(h1,h2,h3,.h){font-weight:400}
 p{margin:0;text-wrap:pretty}ul,ol{margin:0;padding:0;list-style:none}img{display:block;max-width:100%}
 a{color:inherit}main:focus{outline:0}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -274,7 +270,6 @@ textarea.in{resize:vertical;line-height:1.45}.in:focus{outline:3px solid var(--a
 .ttl .kick{font-weight:700}
 .ttl h2{text-transform:uppercase;font-weight:var(--thin);font-size:calc(clamp(48px,5.3vw,76px)*var(--k));line-height:.98;margin:8px 0 22px;letter-spacing:0;text-wrap:initial}
 .ttl h2 a{text-decoration:none;display:block}.ttl h2 span,.ttl h2 b{display:block;padding-block:.02em}.ttl h2 b{letter-spacing:-.015em;font-weight:var(--bold)}
-:root[data-face=serif] .ttl h2 b{font-weight:400;-webkit-text-stroke:.022em}
 .ttl h2.long{font-size:calc(clamp(34px,3.5vw,50px)*var(--k))}
 .thumbs button>span:last-child{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .ttl h2 span{font-family:var(--thinface,inherit)}
@@ -341,73 +336,32 @@ textarea.in{resize:vertical;line-height:1.45}.in:focus{outline:3px solid var(--a
 @media(max-width:640px){.rail2{height:118px;gap:0}.rail2 svg:nth-child(n+6){display:none}}
 
 /* Palette picker */
-.pm{position:relative}.palpop{position:absolute;right:-8px;top:54px;z-index:30;background:var(--sheet);color:var(--ink);border-radius:calc(var(--r) + 6px);padding:8px;width:296px;display:grid;gap:4px;box-shadow:0 16px 40px #0008}
+.pm{position:relative}.palpop{position:absolute;right:-8px;top:54px;z-index:30;background:var(--sheet);color:var(--ink);border-radius:calc(var(--r) + 6px);padding:8px;width:min(344px,calc(100vw - 28px));display:grid;gap:4px;box-shadow:0 16px 40px #0008}
 .palpop[hidden]{display:none}
 .pb{white-space:nowrap;display:flex;align-items:center;gap:12px;min-height:50px;padding:0 14px;border-radius:var(--r);text-align:left;font-size:18px;font-weight:500}
 .pb:hover{background:var(--hov)}.pb[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--act2)}
 .pb .sw{flex:0 0 96px}.pb i{box-shadow:0 0 0 1.5px var(--line)}
-.pb[data-f=jost]{font:500 18px/1 'Jost',sans-serif}.pb[data-f=laila]{font:600 17px/1 'Laila',serif}
 
-/* Each palette's own shape */
-[data-palette=blackberry] :is(.awn,#top.awn)::after{display:none}
-[data-palette=blackberry] .tag{border-radius:10px}[data-palette=blackberry] .btn{border-radius:14px}
-[data-palette=tomato] .btn{border-radius:99px}[data-palette=tomato] .info{border-radius:26px}
 
 /* Hover, one idea per palette.
-   Blackberry: low light on glass that follows the pointer. Rustic Tomato: springy and handmade. */
+   Each theme's own hover is at the end of glass.css. */
 .btn{position:relative;overflow:hidden;isolation:isolate;--fill:var(--btn-h)}.btn.ghost{--fill:var(--hov)}.dark .btn.ghost{--fill:#ffffff1f}.btn.green{--fill:var(--hi2)}
 .ph>img{transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s}
 .card .ph,.lead .ph,.mini .ph,.three .ph{transition:box-shadow .35s,transform .45s}
 @media(hover:hover){
 
-[data-palette=blackberry] .btn{transition:box-shadow .35s,background .35s}
-[data-palette=blackberry] .btn:not(:disabled):hover{box-shadow:0 0 0 1px #ffffff40,0 6px 26px color-mix(in srgb,var(--act) 75%,#0000);background:color-mix(in srgb,var(--btn),#000 9%)}
-[data-palette=blackberry] .btn.green:not(:disabled):hover{background:#fff}[data-palette=blackberry] .btn.ghost:not(:disabled):hover{background:var(--fill)}
-[data-palette=blackberry] :is(.card .ph,.lead .ph,.mini .ph,.demo,.info,.panel,.cats a,.three .ph)::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,30%),#cfcfff4d,#cfcfff14 45%,#0000 70%);box-shadow:inset 0 0 0 1px #ffffff40}
-[data-palette=blackberry] :is(.demo,.panel,.cats a){position:relative}
-[data-palette=blackberry] :is(.card:hover .ph,.lead:hover .ph,.mini:hover .ph,.demo:hover,.info:hover,.panel:hover,.cats a:hover,.three a:hover .ph)::after{opacity:1}
-[data-palette=blackberry] :is(.card,.lead,.mini,.three a):hover .ph{box-shadow:0 14px 40px -8px color-mix(in srgb,var(--act) 70%,#0000);transform:translateY(-4px)}
-[data-palette=blackberry] :is(.card,.lead,.mini) h3 a:hover{text-decoration:none}
-[data-palette=blackberry] .thumbs button:hover .pl{transform:none;box-shadow:0 0 0 3px var(--act2),0 0 22px color-mix(in srgb,var(--act2) 70%,#0000)}
 
-[data-palette=tomato] .btn{transition:transform .45s cubic-bezier(.3,2.2,.5,1),background .2s,box-shadow .3s}
-[data-palette=tomato] .btn:not(:disabled):hover{transform:scale(1.045) rotate(-1deg);background:var(--fill)}
-[data-palette=tomato] .btn.ghost:not(:disabled):hover{background:var(--fill)}
-[data-palette=tomato] .cb .btn:hover,[data-palette=tomato] .startbar .btn:hover{transform:none}
-[data-palette=tomato] .btn:active{transform:scale(.97)}
-[data-palette=tomato] :is(.card,.lead,.mini,.three a):hover .ph{transform:rotate(-1.4deg);box-shadow:7px 8px 0 var(--hi)}
-[data-palette=tomato] :is(.card,.lead,.mini):nth-child(even):hover .ph{transform:rotate(1.4deg);box-shadow:-7px 8px 0 var(--hi)}
-[data-palette=tomato] :is(.card .ph,.lead .ph,.mini .ph,.three .ph){transition:box-shadow .3s,transform .5s cubic-bezier(.3,2,.5,1)}
-[data-palette=tomato] :is(.card,.lead,.mini,.three a):hover .ph>img{filter:saturate(1.16) contrast(1.03)}
-[data-palette=tomato] :is(.card,.lead,.mini):hover h3 a{text-decoration:underline wavy var(--act) 1.5px;text-underline-offset:6px}
-[data-palette=tomato] .cats a{transition:transform .45s cubic-bezier(.3,2,.5,1)}[data-palette=tomato] .cats a:hover{transform:translateY(-5px) rotate(-1deg)}
-[data-palette=tomato] .cats a:hover .ph{transform:scale(1.12)}
-[data-palette=tomato] .thumbs button:hover .pl{transform:scale(1.13);transition:transform .45s cubic-bezier(.3,2.4,.5,1)}
 .rail2 svg:nth-child(odd):hover{transform:rotate(5deg)}.rail2 svg:nth-child(even):hover{transform:rotate(-5deg)}
 }
 
-/* Pine and Petal: photos soften into a petal shape, plates turn a little */
 @media(hover:hover){
-[data-palette=pine] .btn{transition:background .25s,border-radius .4s}
-[data-palette=pine] .btn:not(:disabled):hover{background:var(--fill);border-radius:24px 6px}
-[data-palette=pine] :is(.card .ph,.lead .ph,.mini .ph,.three .ph){transition:border-radius .5s cubic-bezier(.3,.7,.2,1)}
-[data-palette=pine] :is(.card,.lead,.mini,.three a):hover .ph{border-radius:72px 14px}
-[data-palette=pine] .cats a{transition:border-radius .5s cubic-bezier(.3,.7,.2,1)}[data-palette=pine] .cats a:hover{border-radius:56px 14px}
-[data-palette=pine] .thumbs button:hover .pl{transform:rotate(-12deg) scale(1.05)}
 :is(.bowl,.sv):hover .pl{transform:rotate(-8deg) scale(1.03)}.side button:hover .pl{transform:scale(1.06)}
-[data-palette=blackberry] :is(.bowl,.sv):hover .pl{transform:translateY(-4px);box-shadow:0 0 0 3px var(--act2),0 10px 34px color-mix(in srgb,var(--act2) 60%,#0000)}
-[data-palette=tomato] :is(.bowl,.sv):hover .pl{transform:scale(1.07) rotate(5deg);transition-timing-function:cubic-bezier(.3,2.2,.5,1)}
 .bowl:hover h3 a{text-decoration:underline;text-decoration-color:var(--act2);text-decoration-thickness:2px;text-underline-offset:5px}
 }
-[data-palette=pine] .btn.green{--fill:var(--on)}
-.pb[data-f=yeseva]{font:400 17px/1 'Yeseva One',serif}
 
 /* Scroll motion, landing page only, again in each palette's manner */
 .rv{opacity:0;transform:var(--from,translateY(38px))}
 .rv.seen{opacity:1;transform:none;transition:opacity .7s var(--d,0ms),transform .85s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
-[data-palette=blackberry]{--from:scale(.93) translateY(14px)}
-[data-palette=tomato] .rv{--from:translate(-34px,20px) rotate(-2.5deg)}[data-palette=tomato] .rv.odd{--from:translate(34px,20px) rotate(2.5deg)}
-[data-palette=tomato] .rv.seen{transition-timing-function:ease,cubic-bezier(.3,1.5,.5,1)}
 #app,#foot{overflow-x:clip}
 .dish .pl{transform:rotate(var(--roll,0deg))}.wheel{margin-top:var(--sink,0px)}
 .lamp{transform-origin:50% 0;transform:rotate(var(--sway,0deg));transition:transform .5s cubic-bezier(.3,1.6,.5,1)}

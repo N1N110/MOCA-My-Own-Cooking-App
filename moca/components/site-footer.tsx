@@ -1,11 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { CREDITS } from "@/lib/photo-credits";
-import { SAMPLE } from "@/lib/sample-recipes";
-import { restoreSamples } from "@/lib/store";
-import { Ask, Dialog, shut, toast } from "./feedback";
+import { useAccount } from "@/lib/account";
 import { Logo } from "./logo";
 
 const TOOLS = [
@@ -57,47 +53,34 @@ const TOOLS = [
   </g>,
 ];
 
-function Credits({ onClose }: { onClose: () => void }) {
-  return (
-    <Dialog onClose={onClose}>
-      <div className="crd">
-        <h2>Photo credits</h2>
-        <p>
-          From Wikimedia Commons. Each photo has been cropped, and the cropped copies keep the same licence.
-          Other photos come from the public-domain collections Chowdown, based.cooking and Public Domain
-          Recipes. Dishes marked Illustration were drawn for MOCA, and the map uses Natural Earth outlines.
-        </p>
-        <ul>
-          {Object.entries(CREDITS).map(([img, [who, licence, licenceUrl, page]]) => (
-            <li key={img}>
-              <a className="link" href={page} target="_blank" rel="noopener">
-                {SAMPLE.find((r) => r.img === img)?.title}
-              </a>
-              <span>
-                {who},{" "}
-                {licenceUrl ? (
-                  <a href={licenceUrl} target="_blank" rel="noopener">
-                    {licence}
-                  </a>
-                ) : (
-                  licence
-                )}
-              </span>
-            </li>
-          ))}
-        </ul>
-        <button className="btn" onClick={shut}>
-          Close
-        </button>
-      </div>
-    </Dialog>
-  );
-}
+const LINKS: [string, [string, string][]][] = [
+  [
+    "Cook",
+    [
+      ["Recipes", "/recipes"],
+      ["Cuisines", "/cuisines"],
+      ["Ready in 30 minutes", "/recipes?time=30"],
+    ],
+  ],
+  [
+    "Your kitchen",
+    [
+      ["Saved", "/saved"],
+      ["Add a recipe", "/recipes/new"],
+    ],
+  ],
+  [
+    "MOCA",
+    [
+      ["About", "/about"],
+      ["Help", "/help"],
+    ],
+  ],
+];
 
-// Kept short on purpose: where to go next, and the credits the photos need. Palettes live in the header only.
+// Themes live in the header only.
 export function SiteFooter() {
-  const [open, setOpen] = useState<"credits" | "restore" | null>(null);
-  const close = () => setOpen(null);
+  const account = useAccount();
   return (
     <footer id="foot" className="dark">
       <div className="bar7" />
@@ -111,41 +94,47 @@ export function SiteFooter() {
       </div>
       <div className="wrap ft">
         <div>
-          <Logo />
+          <Link className="logo" href="/" aria-label="MOCA, home">
+            <Logo />
+          </Link>
           <p className="h sign">Wash up later. Eat while it’s hot.</p>
         </div>
         <nav aria-label="Footer">
-          <Link href="/">Home</Link>
-          <Link href="/cuisines">Cuisines</Link>
-          <Link href="/recipes">Recipes</Link>
-          <Link href="/saved">Saved</Link>
-          <Link href="/recipes/new">Add a recipe</Link>
+          {LINKS.map(([group, links]) => (
+            <div key={group}>
+              <h2>{group}</h2>
+              <ul>
+                {links.map(([label, href]) => (
+                  <li key={href}>
+                    <Link href={href}>{label}</Link>
+                  </li>
+                ))}
+                {group === "Your kitchen" && (
+                  <li>
+                    <Link href={account ? "/account" : "/auth/login"}>
+                      {account ? "Your account" : "Sign in"}
+                    </Link>
+                  </li>
+                )}
+              </ul>
+            </div>
+          ))}
         </nav>
       </div>
       <div className="wrap fb">
-        <p>What you add stays in this browser for now.</p>
+        <p>© 2026 MOCA, My Own Cooking App</p>
         <div>
-          <button className="link" onClick={() => setOpen("credits")}>
+          <Link className="link" href="/privacy">
+            Privacy
+          </Link>
+          <Link className="link" href="/terms">
+            Terms
+          </Link>
+          <Link className="link" href="/credits">
             Photo credits
-          </button>
-          <button className="link" onClick={() => setOpen("restore")}>
-            Restore sample recipes
-          </button>
+          </Link>
         </div>
       </div>
-      {open === "credits" && <Credits onClose={close} />}
-      {open === "restore" && (
-        <Ask
-          title="Restore the sample recipes?"
-          text="This replaces your recipes, photos, collections and saved list in this browser with the original samples."
-          yes="Restore samples"
-          onYes={() => {
-            restoreSamples();
-            toast("Sample recipes restored");
-          }}
-          onClose={close}
-        />
-      )}
     </footer>
   );
 }
