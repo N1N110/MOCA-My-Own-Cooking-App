@@ -214,7 +214,7 @@ dialog{background:color-mix(in srgb,var(--sheet) 88%,#0000);border:1px solid var
 @media(max-width:560px){#bar{grid-template-columns:1fr 1fr}#bar .count,#bar .seg{grid-column:auto}#bar .seg{justify-self:end}#bar .sel{grid-column:auto;order:3}.facts>div,.facts>div:nth-child(n){padding-inline:12px 8px}.facts dd{font-size:calc(25px*var(--k))}}
 
 a.artn{color:var(--ink);text-decoration:none;min-height:32px;display:inline-flex;align-items:center}a.artn:hover{text-decoration:underline}
-.crd ul{display:grid;gap:4px;margin:14px 0 20px;max-height:58vh;overflow:auto}.crd li{display:flex;font-size:.875rem;justify-content:space-between;align-items:center;gap:0 20px;border-top:1px solid var(--line)}
+
 
 
 /* Cuisines on Home: the Caribbean leads, and every kitchen gets its own window */
@@ -252,10 +252,9 @@ a.artn{color:var(--ink);text-decoration:none;min-height:32px;display:inline-flex
 .strip .side{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.strip .side button{text-align:center;align-content:start}
 
 /* Photo credits: the whole panel scrolls, so the list never hides behind another scroll bar */
-.crd ul{max-height:none}#dlg:has(.crd){max-height:min(82vh,760px);overflow-y:auto;width:min(560px,calc(100vw - 36px))}
+
 
 /* Footer */
-#foot nav{display:flex;flex-wrap:wrap;gap:0 30px}#foot nav a,.fb .link{min-height:44px;display:inline-flex;align-items:center;font-weight:700;text-decoration:none}#foot nav a:hover{text-decoration:underline;text-decoration-color:var(--hi);text-decoration-thickness:2px;text-underline-offset:5px}
 .ft{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px 60px;padding-block:44px 30px}#foot .sign{max-width:none;margin:0}
 .fb{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 40px;padding-block:12px 34px;font-size:16px}.fb>div{display:flex;flex-wrap:wrap;gap:0 26px}.fb .link{font-weight:400;text-decoration:underline;text-decoration-color:#ffffff70}.fb p{color:var(--on2)}
 
@@ -288,7 +287,7 @@ a.artn{color:var(--ink);text-decoration:none;min-height:32px;display:inline-flex
 @media(max-width:560px){.cuis{grid-auto-rows:176px;gap:10px}.cuis a:first-child{grid-area:span 2/span 2}.cuis a:nth-child(2){grid-column:span 2}.cuis a:first-child .h{font-size:calc(46px*var(--k))}.cuis .cap{padding:9px 13px 10px}.cuis .h{font-size:calc(27px*var(--k))}.cuis a:nth-child(2) .cap{max-width:none;right:9px}
  .cxr{grid-template-columns:112px minmax(0,1fr);gap:16px;padding:16px;min-height:0}.cxr h2{font-size:calc(34px*var(--k))}
  .cchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*var(--gut));padding-inline:var(--gut)}.cchips .link{white-space:nowrap}
- .ft{padding-top:28px}.fb{padding-bottom:26px}#foot nav{gap:0 22px}}
+ .ft{padding-top:28px}.fb{padding-bottom:26px}}
 .hit{cursor:pointer}
 .wake[hidden]{display:none}
 /* Running timers sit in the corner, so the footer leaves them room and its links stay reachable. */
@@ -331,3 +330,26 @@ body:has(#dock > .tmr) #foot{padding-bottom:230px}
 [data-palette=garden] :is(.mini,.three a):hover .ph{border-radius:58% 42% 46% 54%/52% 60% 40% 48%}
 [data-palette=garden] :is(.thumbs button,.sv):hover .pl{transform:rotate(10deg) scale(1.04)}
 }
+
+/* ---------- Footer links ---------- */
+#foot nav{display:grid;grid-template-columns:repeat(3,auto);gap:0 clamp(36px,5vw,76px)}
+#foot nav h2{font:700 16px/1.3 var(--body);letter-spacing:0;color:var(--on2);margin-bottom:6px}#foot nav ul{list-style:none;margin:0;padding:0}
+#foot nav a,.fb .link{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}#foot nav a{font-weight:700}
+#foot nav a:hover,.fb .link:hover{text-decoration:underline;text-decoration-color:var(--hi);text-decoration-thickness:2px;text-underline-offset:5px}
+#foot .ft{align-items:start}
+@media(max-width:560px){#foot .ft>*{width:100%}#foot nav{grid-template-columns:1fr 1fr;gap:22px 24px}}
+
+/* ---------- About, Help, Privacy, Terms and Photo credits ---------- */
+.ip{display:grid;grid-template-columns:minmax(220px,340px) minmax(0,46rem);gap:30px clamp(36px,6vw,90px);align-items:start;padding-block:56px 90px}
+.ip>header{position:sticky;top:120px}.ip h1,.ab h1{font-size:calc(clamp(48px,5.4vw,78px)*var(--k));margin-bottom:16px;text-wrap:balance}.ip .when{margin-top:14px;font-size:15px;opacity:.8}
+.ip>.sheet{padding:clamp(22px,3.4vw,44px)}.ip .sheet h2{font-size:calc(34px*var(--k));margin:34px 0 10px}.ip .sheet>h2:first-child,.ip .sheet>section:first-child h2{margin-top:0}
+.ip .sheet p{line-height:1.6;text-wrap:pretty}.ip .sheet p+p{margin-top:12px}.ip .sheet p .link{display:inline;min-height:0}
+.ip details{border-top:1px solid var(--line)}.ip summary{cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:700;list-style:none}.ip summary::-webkit-details-marker{display:none}
+.ip summary::after{content:'';flex:none;width:9px;height:9px;margin-right:6px;border:solid var(--act2);border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .25s}.ip [open] summary::after{transform:translateY(2px) rotate(225deg)}
+.ip summary:hover{text-decoration:underline;text-decoration-color:var(--act2);text-decoration-thickness:2px;text-underline-offset:5px}.ip details>:not(summary){padding-bottom:20px}.ip details .btn{margin-top:14px}
+.cr{list-style:none;margin:14px 0 0;padding:0}.cr li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px;border-top:1px solid var(--line);padding-block:3px}.cr span{font-size:15px}
+.ab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:56px 90px}.abt p{max-width:54ch;line-height:1.6;margin-bottom:14px}.abt .go{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:24px}
+.abd{grid-column:1/-1;list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.abd .sheet{padding:24px}.abd .i{width:28px;height:28px;color:var(--act2)}.abd h2{font-size:calc(29px*var(--k));margin:12px 0 8px}
+@media(max-width:1000px){.abd{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.ip{grid-template-columns:minmax(0,1fr);padding-top:30px}.ip>header{position:static}.ab{grid-template-columns:minmax(0,1fr);padding-top:30px}.ab .trio{order:-1;width:min(100%,380px)}}
+@media(max-width:560px){.abd{grid-template-columns:minmax(0,1fr)}}

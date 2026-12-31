@@ -22,6 +22,7 @@ Then open http://localhost:3000. Before sharing a change, run `npm run lint` and
 | `app/` | One folder per page. `layout.tsx` holds the header, footer and glass background |
 | `app/moca.css`, `app/glass.css` | The look: layout and type, then the frosted glass on top |
 | `components/home`, `cuisines`, `recipes`, `cook`, `auth` | The screens |
+| `components/info`, `app/help`, `privacy`, `terms` | The footer pages. Keep Privacy true whenever MOCA starts collecting anything |
 | `components/recipe-bits.tsx` | Small pieces that several pages share |
 | `lib/sample-recipes.ts`, `cuisines.ts`, `palettes.ts` | The 56 sample recipes, 8 cuisines and 4 themes |
 | `lib/scale.ts` | Serving sizes. Always works from the original amounts and never changes them |
@@ -40,4 +41,4 @@ Never commit them. This repository is public. They go in `moca/.env.local`, whic
 
 ## Photos
 
-Most are from Wikimedia Commons under their own licences, listed in `lib/photo-credits.ts` and in the footer. Keep the credits with the photos. Eight dishes are drawings until you replace them with your own photos.
+Most are from Wikimedia Commons under their own licences, listed in `lib/photo-credits.ts` and on the Photo credits page. Keep the credits with the photos. Eight dishes are drawings until you replace them with your own photos.
