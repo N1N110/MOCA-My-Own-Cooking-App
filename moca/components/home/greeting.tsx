@@ -6,8 +6,8 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useAccount } from "@/lib/account";
 import { matches, timeText } from "@/lib/recipes";
 import { useMoca, useReady } from "@/lib/store";
-import { Icon } from "../icon";
-import { Photo } from "../recipe-bits";
+import { Icon } from "@/components/shared/icon";
+import { Photo } from "@/components/shared/recipe-bits";
 
 function greeting() {
   const h = new Date().getHours();

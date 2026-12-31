@@ -1,4 +1,4 @@
-import type { Cuisine } from "./types";
+import type { Cuisine } from "@/lib/types";
 
 // Copy an entry to add a cuisine. It then appears on Home, on Cuisines, in the filters and in the recipe form by itself.
 //   from: the places that belong to it   covers: recipes whose photos stand for it   first: a gentle place to start   heat: 0 to 3

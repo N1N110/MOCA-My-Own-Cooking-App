@@ -8,9 +8,9 @@ import { calm } from "@/lib/motion";
 import { photoUrl } from "@/lib/recipes";
 import { useMoca } from "@/lib/store";
 import { createClient } from "@/lib/supabase/client";
-import { toast } from "../feedback";
-import { Logo } from "../logo";
-import { Plate } from "../recipe-bits";
+import { toast } from "@/components/shared/feedback";
+import { Logo } from "@/components/shared/logo";
+import { Plate } from "@/components/shared/recipe-bits";
 import { Field, NotYet, PasswordField } from "./fields";
 
 type Side = "signin" | "signup";
@@ -18,7 +18,6 @@ type Errors = Record<string, string>;
 const PATH: Record<Side, string> = { signin: "/auth/login", signup: "/auth/sign-up" };
 const NO_ACCOUNTS = "Accounts aren’t switched on yet, so nothing was sent.";
 
-/** One full page holds both forms. The panel slides across and its plate rolls with it, uncovering the other form. */
 export function AuthPage() {
   const side: Side = usePathname() === PATH.signup ? "signup" : "signin";
   const [resetting, setResetting] = useState(false);
@@ -26,7 +25,6 @@ export function AuthPage() {
   const page = useRef<HTMLDivElement>(null);
   const dish = recipes.find((r) => r.id === "jerk-chicken") ?? recipes.find((r) => r.img);
 
-  // Put the cursor in the form that has just been uncovered, but not when the page first opens.
   const moved = useRef(false);
   useEffect(() => {
     if (!moved.current) return;
@@ -85,7 +83,6 @@ export function AuthPage() {
   );
 }
 
-/** Checks the fields, then runs `send`. `send` returns a message when something went wrong. */
 function useAuthForm(send: (value: (name: string) => string) => Promise<string | void>) {
   const [errors, setErrors] = useState<Errors>({});
   const [busy, setBusy] = useState(false);
@@ -171,7 +168,7 @@ function SignUpForm({ onHaveAccount }: { onHaveAccount: () => void }) {
       options: { data: { name: v("up-name").trim() }, emailRedirectTo: `${location.origin}/` },
     });
     if (error) return error.message;
-    if (!data.session) return setSent(true); // Supabase is waiting for the email to be confirmed
+    if (!data.session) return setSent(true);
     router.replace("/");
     router.refresh();
   });

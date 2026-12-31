@@ -1,4 +1,0 @@
-/* Tailwind's utility classes, for anything new you build.
-   MOCA's own look is in moca.css (layout and type) and glass.css (the frosted glass on top). */
-@tailwind components;
-@tailwind utilities;

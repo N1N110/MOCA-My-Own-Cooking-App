@@ -2,11 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { hasEnvVars } from "./env";
-import { createClient } from "./supabase/client";
+import { createClient } from "@/lib/supabase/client";
 
-export type Account = { name: string; email: string };
+type Account = { name: string; email: string };
 
-/** Who is signed in. Always null until Supabase is connected. */
 export function useAccount() {
   const [account, setAccount] = useState<Account | null>(null);
   useEffect(() => {

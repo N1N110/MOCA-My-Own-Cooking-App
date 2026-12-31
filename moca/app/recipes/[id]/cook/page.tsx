@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CookPage } from "@/components/cook/cook-mode";
-import { SAMPLE } from "@/lib/sample-recipes";
+import { SAMPLE } from "@/lib/data/sample-recipes";
 
 type Props = { params: Promise<{ id: string }> };
 

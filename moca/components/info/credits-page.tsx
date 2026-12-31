@@ -1,5 +1,5 @@
-import { CREDITS } from "@/lib/photo-credits";
-import { SAMPLE } from "@/lib/sample-recipes";
+import { CREDITS } from "@/lib/data/photo-credits";
+import { SAMPLE } from "@/lib/data/sample-recipes";
 import { InfoPage } from "./info-page";
 
 export function CreditsPage() {

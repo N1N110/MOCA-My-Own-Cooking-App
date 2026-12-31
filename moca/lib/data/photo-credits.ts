@@ -260,6 +260,3 @@ export const CREDITS: Record<string, [string, string, string, string]> = {
     "https://commons.wikimedia.org/wiki/File:Blanc-manger_on_glass_platter.jpg",
   ],
 };
-// Sample cookbook. Ingredients: [quantity, unit, name, singular name]. Quantity null = to taste.
-// Steps: [title, instruction, minutes for a timer (0 = none), ingredient indexes used, {index: share of the ingredient used here}]
-// from: where the dish comes from (optional);

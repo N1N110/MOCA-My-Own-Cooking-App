@@ -3,7 +3,7 @@
 import { getState, uid, update } from "./store";
 import type { Timer } from "./types";
 
-// A timer stores the moment it ends rather than counting down, so it stays right after a refresh or a locked screen.
+// A timer stores the moment it ends, so it stays right after a refresh or a locked screen.
 
 const MINUTE = 60_000;
 
@@ -50,7 +50,6 @@ export function chime() {
 
 const setTimers = (change: (list: Timer[]) => Timer[]) => update((s) => ({ timers: change(s.timers) }));
 
-/** Starts a timer. One step has one timer, so starting it again replaces the old one. */
 export function startTimer(label: string, minutes: number, recipeId?: string, step?: number) {
   unlockSound();
   const ms = minutes * MINUTE;
@@ -82,7 +81,6 @@ export const addMinute = (id: string) =>
   );
 export const removeTimer = (id: string) => setTimers((list) => list.filter((t) => t.id !== id));
 
-/** Marks every timer that has run out and returns them. */
 export function finishTimers() {
   const now = Date.now();
   const over = getState().timers.filter((t) => t.end && t.end <= now);

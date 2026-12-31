@@ -1,17 +1,14 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { PALETTES } from "./palettes";
-import { SAMPLE, SAMPLE_FAVORITES } from "./sample-recipes";
+import { PALETTES } from "@/lib/data/palettes";
+import { SAMPLE, SAMPLE_FAVORITES } from "@/lib/data/sample-recipes";
 import type { Collection, Recipe, Timer } from "./types";
 
-// Everything a person adds or changes, kept in this browser for now.
-// Stage 9 of the build guide replaces the reading and saving in this file with Supabase. The pages only use
-// useMoca() and the actions below, so they do not need to change much when that happens.
+// Everything is kept in this browser for now. Supabase will replace the loading and saving in this file.
 
 const KEY = "moca-app-v1";
 
-/** The recipe form keeps text exactly as typed until it is saved. */
 export type DraftIngredient = { id: string; q: string; u: string; n: string; s?: string };
 export type DraftStep = { id: string; t: string; x: string; m: string; use: Record<string, number> };
 export type Draft = {
@@ -35,10 +32,8 @@ export type Draft = {
   steps: DraftStep[];
 };
 
-export type Saved = {
-  /** Recipes you added, and your edited copies of the samples. */
+type Saved = {
   mine: Recipe[];
-  /** Samples you deleted. */
   removed: string[];
   favorites: string[];
   collections: Collection[];
@@ -93,7 +88,6 @@ function load() {
       saved && Array.isArray(saved.mine)
         ? { ...INITIAL, ...saved, mode: saved.mode ?? INITIAL.mode }
         : INITIAL;
-    // Someone may still have a theme that has since been removed.
     if (!PALETTES.some((p) => p.id === state.palette)) state = { ...state, palette: INITIAL.palette };
   } catch {
     state = INITIAL;
@@ -123,7 +117,6 @@ function subscribe(listener: () => void) {
   };
 }
 
-/** Changes part of the state. Returns false when the browser would not store it. */
 export function update(change: Partial<Saved> | ((s: Saved) => Partial<Saved>)) {
   const now = getState();
   state = { ...now, ...(typeof change === "function" ? change(now) : change) };
@@ -138,8 +131,7 @@ export function update(change: Partial<Saved> | ((s: Saved) => Partial<Saved>)) 
 }
 
 let cache: { mine: Recipe[]; removed: string[]; list: Recipe[] } | null = null;
-/** The samples with your changes on top, then your own recipes. */
-export function recipesOf({ mine, removed }: Pick<Saved, "mine" | "removed">) {
+function recipesOf({ mine, removed }: Pick<Saved, "mine" | "removed">) {
   if (cache?.mine === mine && cache.removed === removed) return cache.list;
   const list = [
     ...SAMPLE.filter((r) => !removed.includes(r.id)).map((r) => mine.find((m) => m.id === r.id) ?? r),
@@ -150,7 +142,6 @@ export function recipesOf({ mine, removed }: Pick<Saved, "mine" | "removed">) {
 }
 
 const never = () => () => {};
-/** False on the server and for the first paint, then true once this browser's own data is in. */
 export const useReady = () =>
   useSyncExternalStore(
     never,
@@ -165,8 +156,6 @@ export function useMoca() {
 
 export const uid = () => Math.random().toString(36).slice(2, 8);
 export const findRecipe = (id: string) => recipesOf(getState()).find((r) => r.id === id);
-
-/* ---------- Actions ---------- */
 
 export function toggleFavorite(id: string) {
   const on = !getState().favorites.includes(id);
@@ -205,7 +194,6 @@ export function saveRecipe(r: Recipe) {
   });
 }
 
-/** Deletes a recipe and returns a function that puts it back where it was. */
 export function deleteRecipe(r: Recipe) {
   const before = getState();
   const own = before.mine.find((m) => m.id === r.id);
@@ -229,7 +217,6 @@ export function deleteRecipe(r: Recipe) {
 
 export const restoreSamples = () => update(({ palette, mode }) => ({ ...INITIAL, palette, mode }));
 
-/** Why a collection name can't be used, or an empty string when it can. */
 export function nameProblem(name: string, skip?: string) {
   const v = name.trim().toLowerCase();
   if (!v) return "Give the collection a name.";

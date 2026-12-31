@@ -6,7 +6,7 @@ import { calm } from "@/lib/motion";
 import { cuisineName, duration, kitchenTime, waitText } from "@/lib/recipes";
 import { yieldText } from "@/lib/scale";
 import type { Recipe } from "@/lib/types";
-import { Icon } from "../icon";
+import { Icon } from "@/components/shared/icon";
 import {
   cssVars,
   FavoriteButton,
@@ -15,7 +15,7 @@ import {
   Plate,
   ServingStepper,
   useServings,
-} from "../recipe-bits";
+} from "@/components/shared/recipe-bits";
 
 const TINTS = [
   "var(--act)",
@@ -25,14 +25,12 @@ const TINTS = [
 ];
 const tint = (i: number) => TINTS[i % TINTS.length];
 
-/** Splits a title so its last words can be set large. */
 function halves(title: string) {
   const words = title.trim().split(/\s+/);
   const n = words.length > 3 ? 2 : 1;
   return words.length < 2 ? ["", title] : [words.slice(0, -n).join(" "), words.slice(-n).join(" ")];
 }
 
-/** The dish to come back to when someone returns to the home page. */
 let lastDish = "";
 
 export function DishWheel({ dishes }: { dishes: Recipe[] }) {
@@ -42,7 +40,6 @@ export function DishWheel({ dishes }: { dishes: Recipe[] }) {
       0,
       dishes.findIndex((r) => r.id === lastDish),
     );
-    // The big plate sits at angle 0. The previous dish waits a quarter turn away.
     return {
       cur,
       angle: 0,
@@ -52,7 +49,6 @@ export function DishWheel({ dishes }: { dishes: Recipe[] }) {
       ].slice(n > 1 ? 0 : 1),
     };
   });
-  // The words change halfway through a turn, so they trail the wheel by a moment.
   const [shown, setShown] = useState(wheel.cur);
   const [swapping, setSwapping] = useState(false);
   const waits = useRef<number[]>([]);
@@ -63,7 +59,6 @@ export function DishWheel({ dishes }: { dishes: Recipe[] }) {
 
   useEffect(() => () => waits.current.forEach(clearTimeout), []);
 
-  // Keep the chosen dish in the middle of the row underneath.
   const first = useRef(true);
   useEffect(() => {
     const mark = (jump: boolean) => {

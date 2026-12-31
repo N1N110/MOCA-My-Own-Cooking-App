@@ -4,16 +4,23 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { lastLibrary } from "@/lib/last-library";
-import { CREDITS } from "@/lib/photo-credits";
+import { CREDITS } from "@/lib/data/photo-credits";
 import { cuisineName, cuisineOf, duration, kitchenTime, waitName } from "@/lib/recipes";
 import { yieldText } from "@/lib/scale";
 import { deleteRecipe, markViewed, setServings, useMoca, useReady } from "@/lib/store";
 import { LEVELS, type Recipe } from "@/lib/types";
-import { useBodyClass } from "@/lib/use-body-class";
-import { useTitle } from "@/lib/use-title";
-import { Ask, toast } from "../feedback";
-import { Icon } from "../icon";
-import { FavoriteButton, Ingredients, Photo, ServingStepper, Travels, useServings } from "../recipe-bits";
+import { useBodyClass } from "@/lib/hooks/use-body-class";
+import { useTitle } from "@/lib/hooks/use-title";
+import { Ask, toast } from "@/components/shared/feedback";
+import { Icon } from "@/components/shared/icon";
+import {
+  FavoriteButton,
+  Ingredients,
+  Photo,
+  ServingStepper,
+  Travels,
+  useServings,
+} from "@/components/shared/recipe-bits";
 import { PickCollections } from "./collections";
 import { Method } from "./method";
 import { MissingRecipe } from "./missing-recipe";

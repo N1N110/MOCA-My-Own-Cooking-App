@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useAccount } from "@/lib/account";
-import { Icon } from "./icon";
-import { Logo } from "./logo";
+import { Icon } from "@/components/shared/icon";
+import { Logo } from "@/components/shared/logo";
 
 const section = (path: string) =>
   path === "/" ? "/" : path === "/recipes/new" ? "/recipes/new" : `/${path.split("/")[1]}`;
@@ -14,7 +14,6 @@ export function SiteHeader() {
   const at = section(path);
   const router = useRouter();
   const account = useAccount();
-  // On the Recipes page this jumps to the search box. Anywhere else it opens that page with the box ready.
   function find() {
     if (path === "/recipes") document.getElementById("lq")?.focus();
     else router.push("/recipes?find=1");
@@ -60,7 +59,6 @@ export function SiteHeader() {
   );
 }
 
-/** The bar at the bottom of the screen on phones. */
 export function TabBar() {
   const at = section(usePathname());
   return (

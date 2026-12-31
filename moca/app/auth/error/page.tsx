@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Empty } from "@/components/recipe-bits";
+import { Empty } from "@/components/shared/recipe-bits";
 
 export const metadata: Metadata = { title: "That link didn’t work" };
 

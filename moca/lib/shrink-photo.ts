@@ -1,6 +1,5 @@
 "use client";
 
-/** Makes a photo small enough to keep: at most 1000 pixels on its longest side, as a JPG. */
 export async function shrinkPhoto(file: File): Promise<string> {
   if (!file.type.startsWith("image/"))
     throw new Error("That file isn’t an image. Choose a JPG, PNG or WebP.");

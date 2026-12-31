@@ -1,4 +1,4 @@
-import { PALETTES } from "./palettes";
+import { PALETTES } from "@/lib/data/palettes";
 
 declare global {
   interface Window {
@@ -7,10 +7,7 @@ declare global {
   }
 }
 
-// Runs in the page before anything is drawn, so nobody sees the wrong colours flash past.
-// mocaPaint sets the palette's colours on <html>. mocaPage tells the CSS which kind of page this is.
-// data-touch keeps hovers off until a mouse moves (lib/pointer.ts).
-// The key must match KEY in store.ts.
+// Runs before the first paint, so the wrong colours never flash. The key must match KEY in store.ts.
 export const themeScript = `(()=>{
 const P=${JSON.stringify(PALETTES)},e=document.documentElement;let used=[];
 window.mocaPaint=(id,mode)=>{

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Empty } from "../recipe-bits";
+import { Empty } from "@/components/shared/recipe-bits";
 
 export function MissingRecipe() {
   return (

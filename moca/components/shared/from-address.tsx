@@ -4,10 +4,8 @@ import { Suspense, useState, useSyncExternalStore, type ReactNode } from "react"
 
 const never = () => () => {};
 
-/**
- * Wrap anything that reads the address. The server can't know it, so on a first load the page arrives as `plain`
- * and settles straight away. Moving here from another page needs no stand-in, and one would flash the plain version.
- */
+// The server can't read the address, so a first load shows `plain` for a moment.
+// Moving between pages must skip it, or every visit flashes the unfiltered version.
 export function FromAddress({ plain, children }: { plain: ReactNode; children: ReactNode }) {
   const firstLoad = useSyncExternalStore(
     never,

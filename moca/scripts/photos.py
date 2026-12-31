@@ -1,7 +1,7 @@
 """Run after adding or changing a photo in public/img:  python scripts/photos.py   (needs Pillow)
 
 Makes the small copy of every dish on its plate (plate-NAME-s.jpg), for the row of little plates, and
-lib/photo-tones.ts: each photo as a 12 pixel sketch of its own colours. The sketch holds the place while a photo
+lib/data/photo-tones.ts: each photo as a 12 pixel sketch of its own colours. The sketch holds the place while a photo
 loads and is the frost behind captions, so no page has to blur a photo live.
 """
 
@@ -26,9 +26,9 @@ for f in sorted(img.glob("*.jpg")):
         tones[f.stem] = base64.b64encode(out.getvalue()).decode()
 
 lines = "\n".join(f'  {k if k.isidentifier() else repr(k)}: "{v}",' for k, v in tones.items())
-(root / "lib" / "photo-tones.ts").write_text(
+(root / "lib" / "data" / "photo-tones.ts").write_text(
     f"""import type {{ CSSProperties }} from "react";
-import type {{ Recipe }} from "./types";
+import type {{ Recipe }} from "@/lib/types";
 
 // Made by scripts/photos.py. Each photo as a 12 pixel sketch of its own colours.
 // prettier-ignore
@@ -36,7 +36,6 @@ const TONES: Record<string, string> = {{
 {lines}
 }};
 
-/** Sets --tone to a dish's colours. A photo you added yourself has no sketch, so it gets the plain sheet colour. */
 export function toneOf(r: Recipe): CSSProperties | undefined {{
   const tone = TONES[r.img];
   return tone ? ({{ "--tone": `url(data:image/webp;base64,${{tone}})` }} as CSSProperties) : undefined;

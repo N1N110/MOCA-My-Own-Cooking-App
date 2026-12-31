@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { restoreSamples } from "@/lib/store";
-import { Ask, toast } from "../feedback";
+import { Ask, toast } from "@/components/shared/feedback";
 
 export function RestoreSamples() {
   const [asking, setAsking] = useState(false);

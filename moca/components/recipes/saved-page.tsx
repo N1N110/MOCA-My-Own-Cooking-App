@@ -8,9 +8,9 @@ import { newest } from "@/lib/recipes";
 import { yieldText } from "@/lib/scale";
 import { setCollections, update, useMoca } from "@/lib/store";
 import type { Collection, Recipe } from "@/lib/types";
-import { Ask, toast } from "../feedback";
-import { FromAddress } from "../from-address";
-import { Icon } from "../icon";
+import { Ask, toast } from "@/components/shared/feedback";
+import { FromAddress } from "@/components/shared/from-address";
+import { Icon } from "@/components/shared/icon";
 import {
   Empty,
   FavoriteButton,
@@ -20,7 +20,7 @@ import {
   TotalTime,
   Travels,
   useServings,
-} from "../recipe-bits";
+} from "@/components/shared/recipe-bits";
 import { NameCollection } from "./collections";
 
 const dishes = (n: number) => `${n} ${n === 1 ? "dish" : "dishes"}`;
@@ -36,7 +36,6 @@ export function SavedFromUrl() {
 
 function SavedPage({ id: address }: { id: string }) {
   const [id, setId] = useState(address);
-  // Follow the address when a link changes it. After a press it runs a moment behind, so wait until it has caught up.
   useEffect(() => {
     if ((new URLSearchParams(window.location.search).get("c") ?? "") === address) setId(address);
   }, [address]);
@@ -211,7 +210,6 @@ const SavedLine = (saved: Saved) => (
   </RecipeRow>
 );
 
-/** A photo on top, everything about the dish on its own solid panel below it. */
 function SavedCard(saved: Saved) {
   const { recipe: r } = saved;
   const { n } = useServings(r);

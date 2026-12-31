@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import type { Recipe } from "./types";
+import type { Recipe } from "@/lib/types";
 
 // Made by scripts/photos.py. Each photo as a 12 pixel sketch of its own colours.
 // prettier-ignore
@@ -62,7 +62,6 @@ const TONES: Record<string, string> = {
   waakye: "UklGRoIAAABXRUJQVlA4IHYAAADwAQCdASoMAAwAAkA4JbACdAD0WADL0MAA9qeYxDsUZnL7o1u75KGHPZ6bjxWK424nqVor3nfA7Jh21KeZaLIpCVHXm8Uqo5N3G1+RfJVNTVrnSWnajhVKIuoP4SBseLhGxrG38QB3cv47WBLDCkWzfvXWKAAA",
 };
 
-/** Sets --tone to a dish's colours. A photo you added yourself has no sketch, so it gets the plain sheet colour. */
 export function toneOf(r: Recipe): CSSProperties | undefined {
   const tone = TONES[r.img];
   return tone ? ({ "--tone": `url(data:image/webp;base64,${tone})` } as CSSProperties) : undefined;

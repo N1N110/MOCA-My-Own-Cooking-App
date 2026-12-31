@@ -6,9 +6,9 @@ import type { FormEvent } from "react";
 import { useAccount } from "@/lib/account";
 import { useMoca } from "@/lib/store";
 import { createClient } from "@/lib/supabase/client";
-import { ModePicker, ThemePicker } from "../appearance";
-import { toast } from "../feedback";
-import { Icon } from "../icon";
+import { ModePicker, ThemePicker } from "@/components/layout/appearance";
+import { toast } from "@/components/shared/feedback";
+import { Icon } from "@/components/shared/icon";
 import { Field } from "./fields";
 
 const MORE = [
@@ -19,7 +19,6 @@ const MORE = [
   ["Photo credits", "/credits"],
 ];
 
-/** Who you are, what you have, and how MOCA looks. The look works without signing in. */
 export function AccountPage() {
   const account = useAccount();
   const { recipes, favorites, collections } = useMoca();

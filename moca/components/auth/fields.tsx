@@ -66,7 +66,6 @@ export function PasswordField({
   );
 }
 
-/** Shown until Supabase is connected, so nobody types a real password into a form that goes nowhere. */
 export function NotYet() {
   return (
     <p className="pre">

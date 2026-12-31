@@ -8,7 +8,6 @@ export type Ingredient = {
   q: number | null;
   u: string;
   n: string;
-  /** The name to use when there is only one, such as "egg". */
   s?: string;
 };
 
@@ -27,23 +26,18 @@ export type Recipe = {
   title: string;
   desc: string;
   cat: Cat;
-  /** Country or island. */
   from?: string;
-  /** Cuisine id. Worked out from the country when it is missing. */
   cui?: string;
   level: number;
   prep: number;
   cook: number;
-  /** Minutes that pass without you: marinating, soaking, rising. Never part of the cooking time shown. */
+  /** Waiting, such as marinating. Never part of the cooking time shown. */
   rest: number;
-  /** What the waiting is, when it is more than a rest. */
   wait?: Wait;
   serves: number;
   unit: string;
-  /** A name in public/img, or a photo added in this browser. */
   img: string;
   pos?: string;
-  /** 1 when the picture is an illustration. */
   art?: number;
   added: number;
   ing: Ingredient[];

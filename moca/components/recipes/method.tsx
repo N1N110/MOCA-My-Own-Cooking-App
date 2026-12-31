@@ -6,13 +6,11 @@ import { duration } from "@/lib/recipes";
 import { amount, nameFor, times } from "@/lib/scale";
 import { startTimer } from "@/lib/timers";
 import type { Recipe, Step } from "@/lib/types";
-import { toast } from "../feedback";
-import { Icon } from "../icon";
+import { toast } from "@/components/shared/feedback";
+import { Icon } from "@/components/shared/icon";
 
-/** Which steps are open, kept while you move between a recipe and Cook Mode. */
 const opened = new Map<string, string[]>();
 
-/** Steps start closed. Opening one writes it out word by word, then shows its amounts and timer. */
 export function Method({ recipe: r, k }: { recipe: Recipe; k: number }) {
   const [open, setOpen] = useState(() => opened.get(r.id) ?? []);
   const [writing, setWriting] = useState<string | null>(null);
@@ -22,7 +20,7 @@ export function Method({ recipe: r, k }: { recipe: Recipe; k: number }) {
     setOpen(ids);
   };
   function press(s: Step) {
-    if (writing === s.id) return setWriting(null); // a second press finishes the writing
+    if (writing === s.id) return setWriting(null);
     const on = !open.includes(s.id);
     show(on ? [...open, s.id] : open.filter((x) => x !== s.id));
     if (on) setWriting(calm() ? null : s.id);
@@ -106,7 +104,6 @@ function StepNeeds({ recipe: r, step: s, k }: { recipe: Recipe; step: Step; k: n
   );
 }
 
-/** When each word starts and how long it takes, in milliseconds. A long step is sped up to about four seconds. */
 function planWriting(text: string) {
   let t = 80;
   const words = text.split(/\s+/).map((w) => {
@@ -118,7 +115,6 @@ function planWriting(text: string) {
   return { words: words.map((x) => ({ w: x.w, at: x.at * f, takes: x.takes * f })), length: t * f };
 }
 
-/** The instruction being written by hand, with a pen at the tip. Screen readers get the whole sentence at once. */
 function Written({ text, onDone }: { text: string; onDone: () => void }) {
   const plan = useMemo(() => planWriting(text), [text]);
   const line = useRef<HTMLSpanElement>(null);

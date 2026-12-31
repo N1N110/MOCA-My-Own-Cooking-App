@@ -6,7 +6,6 @@ type Toast = { text: string; label?: string; action?: () => unknown; ms: number;
 let show: ((t: Toast) => void) | null = null;
 let count = 0;
 
-/** A short message at the bottom of the screen, with an optional button such as Undo. */
 export function toast(text: string, label?: string, action?: () => unknown, ms = 5000) {
   show?.({ text, label, action, ms, n: ++count });
 }
@@ -45,8 +44,7 @@ export function Toaster() {
   );
 }
 
-/** The browser's own dialog, so focus and the Escape key work the way people expect. */
-export function Dialog({ onClose, children }: { onClose: () => void; children: ReactNode }) {
+function Dialog({ onClose, children }: { onClose: () => void; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const d = ref.current;
@@ -59,10 +57,8 @@ export function Dialog({ onClose, children }: { onClose: () => void; children: R
   );
 }
 
-/** Closing through the dialog itself puts focus back on the button that opened it. */
-export const shut = (e: MouseEvent<HTMLElement>) => e.currentTarget.closest("dialog")?.close();
+const shut = (e: MouseEvent<HTMLElement>) => e.currentTarget.closest("dialog")?.close();
 
-/** Asks one question. onYes returns false to keep the dialog open, for example when a field needs fixing. */
 export function Ask({
   title,
   text,

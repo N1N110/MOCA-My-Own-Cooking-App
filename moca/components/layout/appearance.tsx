@@ -2,11 +2,9 @@
 
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { calm } from "@/lib/motion";
-import { PALETTES } from "@/lib/palettes";
+import { PALETTES } from "@/lib/data/palettes";
 import { update, useMoca, useReady } from "@/lib/store";
-import { Icon } from "./icon";
-
-/* How MOCA looks: the theme, and light or dark. The choices live on the Profile page. */
+import { Icon } from "@/components/shared/icon";
 
 const watchDark = (f: () => void) => {
   const m = matchMedia("(prefers-color-scheme:dark)");
@@ -14,7 +12,6 @@ const watchDark = (f: () => void) => {
   return () => m.removeEventListener("change", f);
 };
 
-/** Paints the chosen look. It sits in the layout, so every page follows a change made on Profile. */
 export function Painter() {
   const { mode, palette } = useMoca();
   const ready = useReady();
@@ -27,7 +24,6 @@ export function Painter() {
   useEffect(() => {
     const paint = () => window.mocaPaint?.(palette, mode);
     const look = `${palette} ${mode} ${systemDark}`;
-    // Colors melt into each other when someone changes them, but not when the page first opens.
     if (ready && drawn.current && drawn.current !== look && document.startViewTransition && !calm()) {
       const root = document.documentElement;
       root.classList.add("repaint");

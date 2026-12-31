@@ -4,12 +4,11 @@ import { useEffect, useRef, useState } from "react";
 
 const supported = () => "wakeLock" in navigator;
 
-/** Keeps the screen on while `active` is true and lets it go the moment it is not, or when the page closes. */
 export function useWakeLock(active: boolean, say: (message: string) => void) {
   const [on, setOn] = useState(false);
   const [wanted, setWanted] = useState(true);
   const [tries, setTries] = useState(0);
-  const answer = useRef(false); // true after a press, so the button always says what happened
+  const answer = useRef(false);
   const tell = useRef(say);
   useEffect(() => {
     tell.current = say;

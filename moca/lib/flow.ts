@@ -3,15 +3,10 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { calm } from "./motion";
 
-/** Runs before the screen is drawn. The server has no screen, so there it does nothing. */
 export const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 const GLIDE = "cubic-bezier(.2,.8,.2,1)";
 
-/**
- * Smooth changes inside a list or a row. When `change` is different, what stays glides to its new place and
- * what is new rises into frame, one after the other. Pressing something else halfway through just redirects it.
- */
 export function useFlow<T extends HTMLElement>(change: string) {
   const box = useRef<T>(null);
   const was = useRef<{ change: string; at: Map<Element, [number, number]> } | null>(null);

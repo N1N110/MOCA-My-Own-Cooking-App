@@ -2,14 +2,13 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { toneOf } from "@/lib/photo-tones";
+import { toneOf } from "@/lib/data/photo-tones";
 import { total } from "@/lib/recipes";
 import { amount } from "@/lib/scale";
 import { useMoca } from "@/lib/store";
 import type { Recipe } from "@/lib/types";
-import { Ingredients, Photo, ServingStepper, useServings } from "../recipe-bits";
+import { Ingredients, Photo, ServingStepper, useServings } from "@/components/shared/recipe-bits";
 
-/** What MOCA does, shown with working pieces of the app rather than pictures of it. */
 export function LiveDemos() {
   const { recipes } = useMoca();
   const find = (id: string) => recipes.find((r) => r.id === id) ?? recipes[0];

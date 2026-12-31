@@ -1,4 +1,4 @@
-import { CUISINES } from "./cuisines";
+import { CUISINES } from "@/lib/data/cuisines";
 import { parseQuantity } from "./scale";
 import { uid, type Draft } from "./store";
 import type { Cat, Recipe } from "./types";
@@ -48,7 +48,6 @@ export const toDraft = (r: Recipe): Draft => ({
 
 export type Problem = { where: "title" | "time" | "ing" | "steps"; text: string; field: string };
 
-/** What has to be fixed before a recipe can be saved. */
 export function check(d: Draft): Problem[] {
   const out: Problem[] = [];
   const add = (where: Problem["where"], text: string, field: string) => out.push({ where, text, field });
@@ -78,7 +77,6 @@ export function check(d: Draft): Problem[] {
 const usedIngredients = (d: Draft) => d.ing.filter((g) => g.n.trim() || g.q.trim());
 const usedSteps = (d: Draft) => d.steps.filter((s) => s.x.trim() || s.t.trim());
 
-/** Turns the form into a recipe. Call check() first. */
 export function toRecipe(d: Draft, id: string, added: number): Recipe {
   const whole = (v: string) => Math.max(0, Math.round(+v || 0));
   const ing = usedIngredients(d).map((g) => ({
@@ -115,7 +113,6 @@ export function toRecipe(d: Draft, id: string, added: number): Recipe {
   };
 }
 
-/** "Crème brûlée" becomes creme-brulee, with a few letters added if that address is taken. */
 export function newId(title: string, taken: (id: string) => boolean) {
   const slug =
     title

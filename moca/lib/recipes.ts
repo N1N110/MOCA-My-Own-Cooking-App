@@ -1,21 +1,21 @@
-import { CUISINES } from "./cuisines";
-import { ORDER, PLATES } from "./plates";
-import { SAMPLE } from "./sample-recipes";
+import { CUISINES } from "@/lib/data/cuisines";
+import { ORDER, PLATES } from "@/lib/data/plates";
+import { SAMPLE } from "@/lib/data/sample-recipes";
 import { LEVELS, type Cuisine, type Recipe } from "./types";
 
-/** From the first step to the plate, waiting included. For sorting and filtering, where it decides if dinner is today. */
+/** Waiting included. Used for sorting and filtering. */
 export const total = (r: Recipe) => r.prep + r.cook + r.rest;
 /** A short rest is part of being in the kitchen. A longer one is named on its own. */
 const LONG_WAIT = 30;
 export const kitchenTime = (r: Recipe) => (r.rest < LONG_WAIT ? total(r) : r.prep + r.cook);
-/** "4 hr marinade", "overnight soak", or nothing when there is no real wait. */
 export const waitText = (r: Recipe) =>
   r.rest < LONG_WAIT ? "" : `${r.rest >= 600 ? "overnight" : duration(r.rest)} ${r.wait ?? "rest"}`;
 export const waitName = (r: Recipe) =>
   r.wait
-    ? { marinade: "Marinating", soak: "Soaking", rise: "Rising", chill: "Chilling", cooling: "Cooling" }[r.wait]
+    ? { marinade: "Marinating", soak: "Soaking", rise: "Rising", chill: "Chilling", cooling: "Cooling" }[
+        r.wait
+      ]
     : "Resting";
-/** The time shown wherever a dish is listed. */
 export const timeText = (r: Recipe) => [duration(kitchenTime(r)), waitText(r)].filter(Boolean).join(" + ");
 export const duration = (m: number) =>
   m < 60 ? `${m} min` : `${Math.floor(m / 60)} hr${m % 60 ? ` ${m % 60} min` : ""}`;
@@ -37,7 +37,6 @@ export const cuisineOf = (r: Recipe) =>
   r.cui || CUISINES.find((c) => r.from && c.from.includes(r.from))?.id || "";
 export const cuisineName = (r: Recipe) => cuisineById(cuisineOf(r))?.name ?? "";
 export const inCuisine = (list: Recipe[], id: string) => list.filter((r) => cuisineOf(r) === id);
-/** Only cuisines that have something to cook. */
 export const liveCuisines = (list: Recipe[]) =>
   CUISINES.filter((c) => list.some((r) => cuisineOf(r) === c.id));
 export const placesIn = (list: Recipe[]) =>
@@ -48,7 +47,6 @@ export function coverOf(c: Cuisine, list: Recipe[]) {
   const id = c.covers.find((x) => byId(list, x));
   return id ? byId(list, id) : inCuisine(list, c.id)[0];
 }
-/** Three dishes that stand for a cuisine. */
 export function trioOf(c: Cuisine, list: Recipe[]) {
   const covers = c.covers.flatMap((x) => byId(list, x) ?? []);
   return [...new Set([...covers, ...inCuisine(list, c.id)])].slice(0, 3);
@@ -56,7 +54,6 @@ export function trioOf(c: Cuisine, list: Recipe[]) {
 
 export const newest = (list: Recipe[]) => [...list].sort((a, b) => b.added - a.added);
 
-/** Every word has to appear in the title, description, meal, place, cuisine, difficulty or ingredients. */
 export function matches(r: Recipe, query: string) {
   const q = query.trim().toLowerCase();
   if (!q) return true;
@@ -78,7 +75,6 @@ export const isPhotoData = (img: string) => img.startsWith("data:");
 export const photoUrl = (r: { img: string }, big?: boolean) =>
   !r.img ? "" : isPhotoData(r.img) ? r.img : `/img/${r.img}${big ? "" : "-s"}.jpg`;
 
-/** The home page wheel: your own recipes first, then the samples with the best plates. */
 export function wheelList(list: Recipe[]) {
   const rank = (r: Recipe) =>
     PLATES[r.img] == null && !SAMPLE.some((x) => x.id === r.id)

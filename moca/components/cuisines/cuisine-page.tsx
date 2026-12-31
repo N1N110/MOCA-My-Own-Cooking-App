@@ -7,11 +7,10 @@ import { useState } from "react";
 import { coverOf, cuisineById, inCuisine, liveCuisines, newest, placesIn, trioOf } from "@/lib/recipes";
 import { useMoca } from "@/lib/store";
 import { CATS, type Recipe } from "@/lib/types";
-import { Icon } from "../icon";
-import { Empty, Heat, Plate, RecipeTile, Trio } from "../recipe-bits";
+import { Icon } from "@/components/shared/icon";
+import { Empty, Heat, Plate, RecipeTile, Trio } from "@/components/shared/recipe-bits";
 import { CaribbeanMap } from "./caribbean-map";
 
-/** Reads ?from=Haiti, so a recipe can open its cuisine at the right place. */
 export function CuisineFromUrl({ id }: { id: string }) {
   const from = useSearchParams().get("from") ?? "";
   return <CuisinePage key={from} id={id} from={from} />;
@@ -108,7 +107,6 @@ export function CuisinePage({ id, from = "" }: { id: string; from?: string }) {
   );
 }
 
-/** Narrowed by country where there are several, and by meal where there is one. The Caribbean has its map for places. */
 function Dishes({ list, byMeal, start }: { list: Recipe[]; byMeal: boolean; start: string }) {
   const [picked, setPicked] = useState(start);
   const places = placesIn(list);

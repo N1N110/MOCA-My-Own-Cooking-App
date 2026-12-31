@@ -16,13 +16,10 @@ import {
   timeLeft,
 } from "@/lib/timers";
 import type { Timer } from "@/lib/types";
-import { Ask, toast } from "./feedback";
-import { Icon } from "./icon";
+import { Ask, toast } from "@/components/shared/feedback";
+import { Icon } from "@/components/shared/icon";
 
-/**
- * The current time, refreshed four times a second while something is running.
- * Read at the moment it is drawn, because a time left over from before the timer started would show more than was set.
- */
+/** Read while drawing: a time left over from before the start would show more than was set. */
 export function useNow(running: boolean) {
   const tick = useCallback(
     (f: () => void) => {
@@ -32,7 +29,6 @@ export function useNow(running: boolean) {
     },
     [running],
   );
-  // Rounded up to the tick, so the answer holds still while React draws and never shows a second too many.
   return useSyncExternalStore(
     tick,
     () => Math.ceil(Date.now() / 250) * 250,
@@ -40,7 +36,6 @@ export function useNow(running: boolean) {
   );
 }
 
-/** Lives in the layout, so timers finish on whichever page you are on. */
 export function TimerWatch() {
   useEffect(() => {
     const id = setInterval(() => {
@@ -93,11 +88,10 @@ export function TimerRow({ timer: t }: { timer: Timer }) {
   );
 }
 
-/** Running timers, shown in the corner outside Cook Mode. */
 export function TimerDock() {
   const { timers } = useMoca();
   const path = usePathname();
-  const hidden = path.endsWith("/cook") || path.startsWith("/auth"); // Cook Mode has its own row, and the sign-in page has no room
+  const hidden = path.endsWith("/cook") || path.startsWith("/auth");
   return <div id="dock">{!hidden && timers.map((t) => <TimerRow key={t.id} timer={t} />)}</div>;
 }
 

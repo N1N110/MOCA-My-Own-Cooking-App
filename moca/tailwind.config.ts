@@ -5,7 +5,6 @@ export default {
   content: ["./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}"],
   theme: {
     extend: {
-      // MOCA's palette colours, so bg-sheet or text-ink follow the chosen palette.
       colors: {
         act: "var(--act)",
         hi: "var(--hi)",

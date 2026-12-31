@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { inCuisine, liveCuisines, placesIn, recipeCount, trioOf } from "@/lib/recipes";
 import { useMoca } from "@/lib/store";
-import { Heat, Trio } from "../recipe-bits";
+import { Heat, Trio } from "@/components/shared/recipe-bits";
 
 export function CuisinesPage() {
   const { recipes } = useMoca();

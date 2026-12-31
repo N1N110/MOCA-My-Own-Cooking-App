@@ -15,28 +15,31 @@ import {
   timeLeft,
 } from "@/lib/timers";
 import type { Recipe, Step } from "@/lib/types";
-import { useTitle } from "@/lib/use-title";
-import { useWakeLock } from "@/lib/use-wake-lock";
-import { toast } from "../feedback";
-import { Icon } from "../icon";
-import { cssVars, FavoriteButton, Ingredients, Photo, ServingStepper, useServings } from "../recipe-bits";
-import { MissingRecipe } from "../recipes/missing-recipe";
-import { AddTimer, TimerRow, useNow } from "../timers";
+import { useTitle } from "@/lib/hooks/use-title";
+import { useWakeLock } from "@/lib/hooks/use-wake-lock";
+import { toast } from "@/components/shared/feedback";
+import { Icon } from "@/components/shared/icon";
+import {
+  cssVars,
+  FavoriteButton,
+  Ingredients,
+  Photo,
+  ServingStepper,
+  useServings,
+} from "@/components/shared/recipe-bits";
+import { MissingRecipe } from "@/components/recipes/missing-recipe";
+import { AddTimer, TimerRow, useNow } from "./timers";
 
 export function CookPage({ id }: { id: string }) {
   const r = useMoca().recipes.find((x) => x.id === id);
   const ready = useReady();
-  if (!ready) return null; // your place in the recipe is only known in the browser
+  if (!ready) return null;
   return r ? <CookMode key={r.id} recipe={r} /> : <MissingRecipe />;
 }
 
-/** Ingredients ticked off while getting everything out. Kept until the page is reloaded. */
 const ticked = new Map<string, string[]>();
 
-/**
- * One row of cards: -1 is "Get everything out", then the steps, then "Time to eat".
- * Moving on slides the row along, so you always see where you came from and what follows.
- */
+/** -1 is "Get everything out", then the steps, then "Time to eat". */
 function CookMode({ recipe: r }: { recipe: Recipe }) {
   const n = r.steps.length;
   const router = useRouter();
@@ -51,7 +54,6 @@ function CookMode({ recipe: r }: { recipe: Recipe }) {
   const wake = useWakeLock(at < n, (m) => toast(m, undefined, undefined, 7000));
   const exit = () => router.push(`/recipes/${r.id}`);
 
-  // Coming back to a finished recipe starts it again. The first position is set without sliding.
   useEffect(() => {
     if (getState().cookStep[r.id] === n) setCookStep(r.id, -1);
     const frame = requestAnimationFrame(() => setStill(false));
@@ -64,7 +66,6 @@ function CookMode({ recipe: r }: { recipe: Recipe }) {
 
   function go(to: number) {
     if (to > n) return exit();
-    // The old card can no longer hold the focus, so move it to the button people press next.
     const focused = document.activeElement;
     if (!focused || focused === document.body || focused.closest(".sc"))
       next.current?.focus({ preventScroll: true });
@@ -86,7 +87,6 @@ function CookMode({ recipe: r }: { recipe: Recipe }) {
     return () => document.removeEventListener("keydown", press);
   }, []);
 
-  /** A tap on the card beside this one goes to it. */
   function onDeckClick(e: MouseEvent) {
     if ((e.target as Element).closest(".sc.cur")) return;
     const card = deck.current!.querySelector(".sc.cur")!.getBoundingClientRect();
@@ -94,7 +94,6 @@ function CookMode({ recipe: r }: { recipe: Recipe }) {
     if (to !== at && to >= -1 && to <= n) go(to);
   }
 
-  // The row follows the finger, then settles on the nearest step. Set directly on the element so it keeps up.
   function onTouchMove(e: TouchEvent) {
     if (!touch.current || !deck.current) return;
     const x = e.touches[0].clientX - touch.current[0];
@@ -118,9 +117,7 @@ function CookMode({ recipe: r }: { recipe: Recipe }) {
   const step = r.steps[at];
   const after = r.steps[at + 1];
   const waiting = waitingSteps(r);
-  const minutes = r.steps
-    .slice(Math.max(0, at))
-    .reduce((sum, s) => sum + (waiting.has(s.id) ? 0 : s.m), 0);
+  const minutes = r.steps.slice(Math.max(0, at)).reduce((sum, s) => sum + (waiting.has(s.id) ? 0 : s.m), 0);
   const card = (i: number, className: string, children: ReactNode) => {
     const o = i - at;
     return (
@@ -211,7 +208,8 @@ function CookMode({ recipe: r }: { recipe: Recipe }) {
               {waitText(r) && (
                 <p className="ahead">
                   <Icon name="clock" />
-                  Plan ahead: this one needs {/^(overnight|8|11)/.test(waitText(r)) ? "an" : "a"} {waitText(r)}.
+                  Plan ahead: this one needs {/^(overnight|8|11)/.test(waitText(r)) ? "an" : "a"}{" "}
+                  {waitText(r)}.
                 </p>
               )}
               <Gather recipe={r} k={k} />

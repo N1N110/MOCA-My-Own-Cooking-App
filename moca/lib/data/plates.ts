@@ -3,6 +3,5 @@
 // prettier-ignore
 export const PLATES: Record<string, "own" | ""> = {risotto:'own',jerk:'',shakshouka:'own',ropa:'',spaghetti:'own',joumou:'own',butterchicken:'own',pelau:'',tart:'own',doubles:'own',oildown:'',coco:'',ackee:'',mangu:'',mofongo:'',moros:'own',sweetbread:'',macaroni:'',cauliflower:'',risengrod:'',lentil:'',carbonara:'',santiago:'',croque:'',bread:'',chilaquiles:'own',pozole:'',enchiladas:'own',esquites:'',jollof:'',maafe:'',waakye:'',palak:'',mapo:'own',gyoza:'',oyakodon:'',falafel:'',pastor:'',guacamole:'own',bibimbap:'own',chana:'',hummus:'own',callaloo:'',tostones:'own',kheer:'',puffpuff:'',griot:'own',conch:'',tresleches:'',gandules:'',colombo:'',conchas:'',greenfig:'',currygoat:'',coucou:'own',keshi:''};
 
-// The first dishes on the home page wheel: a different kitchen at almost every turn.
 // prettier-ignore
 export const ORDER = ['jerk','enchiladas','shakshouka','joumou','bibimbap','ropa','spaghetti','jollof','griot','butterchicken','oildown','chilaquiles','hummus','moros','risotto','ackee','mapo','doubles'];

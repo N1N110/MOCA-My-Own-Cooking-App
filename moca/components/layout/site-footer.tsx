@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Logo } from "./logo";
+import { Logo } from "@/components/shared/logo";
 
 const TOOLS = [
   <g key="t0">
@@ -77,7 +77,6 @@ const LINKS: [string, [string, string][]][] = [
   ],
 ];
 
-// Themes live on the Profile page. Phones get the short version: the rest is under Profile there.
 export function SiteFooter() {
   return (
     <footer id="foot" className="dark">

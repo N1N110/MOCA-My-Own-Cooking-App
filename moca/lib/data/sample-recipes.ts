@@ -1,4 +1,4 @@
-import type { Cat, Recipe, Wait } from "./types";
+import type { Cat, Recipe, Wait } from "@/lib/types";
 
 // The sample recipes, written short so they are easy to read and add to.
 //   ing:   [quantity, unit, name, name when there is only one]
@@ -120,7 +120,6 @@ const RAW: Raw[] = [
  ['Add the yolks','Stir a ladle of hot custard into the yolks, then return it all to the pan. Bring to a gentle boil, stirring constantly. Take off the heat and add the vanilla.',2,[5,6]],
  ['Chill','Pour the custard into the case, lay baking paper on the surface and chill until set.',120,[]],
  ['Top with berries','Stir the berries with the honey and leave until juicy, then spoon them over the tart.',15,[7,8,9]]]},
-// Caribbean. art: the picture is an illustration, to be replaced by a photo under the same name in img/.
 {id:'ackee-and-saltfish',from:'Jamaica',img:'ackee',title:'Ackee and saltfish',cat:'Breakfast',level:2,prep:20,cook:35,rest:720,wait:'soak',serves:4,unit:'servings',
  desc:'Jamaica’s national dish: soft, buttery ackee folded through salt cod, peppers and thyme, with fried plantain on the side.',
  ing:[[300,'g','boneless salt cod'],[1,'tin','ackee in brine (540 g), drained'],[4,'tbsp','vegetable oil'],[1,'','onions, sliced','onion, sliced'],[1,'','red peppers, sliced','red pepper, sliced'],[2,'clove','garlic, chopped'],[1,'','Scotch bonnet chillies, left whole','Scotch bonnet chilli, left whole'],[2,'','tomatoes, chopped','tomato, chopped'],[3,'','spring onions, sliced','spring onion, sliced'],[4,'sprig','thyme'],[2,'','ripe plantains, sliced','ripe plantain, sliced'],[null,'','black pepper']],

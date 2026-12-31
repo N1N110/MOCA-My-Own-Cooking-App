@@ -1,14 +1,13 @@
 "use client";
 
 import { useState, type MouseEvent } from "react";
-import { MAP } from "@/lib/caribbean-map";
+import { MAP } from "@/lib/data/caribbean-map";
 import { cuisineById, newest } from "@/lib/recipes";
 import type { Recipe } from "@/lib/types";
-import { MiniRecipe } from "../recipe-bits";
+import { MiniRecipe } from "@/components/shared/recipe-bits";
 
 const REACH = 24;
 
-/** Choose an island, see its dishes. The names below the map do the same job for keyboards and screen readers. */
 export function CaribbeanMap({ recipes, start }: { recipes: Recipe[]; start: string }) {
   const islands = cuisineById("caribbean")!.from.filter(
     (c) => MAP.pts[c] && recipes.some((r) => r.from === c),
@@ -17,7 +16,6 @@ export function CaribbeanMap({ recipes, start }: { recipes: Recipe[]; start: str
   const isle = islands.includes(picked) ? picked : islands[0];
   if (!isle) return null;
 
-  /** Small islands sit close together, so the nearest pin wins, and then the land that was pressed. */
   function press(e: MouseEvent<SVGSVGElement>) {
     const matrix = e.currentTarget.getScreenCTM();
     if (!matrix) return;

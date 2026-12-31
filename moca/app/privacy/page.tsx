@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description: "What MOCA keeps, where it is kept and how to remove it.",
 };
 
-// This has to stay true. Update it before accounts, analytics or any other outside service is switched on.
+// Update this page before accounts, analytics or any outside service goes live.
 export default function Page() {
   return (
     <InfoPage

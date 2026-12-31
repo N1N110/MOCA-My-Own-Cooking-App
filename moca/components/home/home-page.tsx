@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { calm, useScrollMotion } from "@/lib/motion";
-import { toneOf } from "@/lib/photo-tones";
+import { toneOf } from "@/lib/data/photo-tones";
 import { coverOf, inCuisine, liveCuisines, newest, recipeCount, wheelList } from "@/lib/recipes";
 import { useMoca } from "@/lib/store";
 import { CATS, type Recipe } from "@/lib/types";
-import { Icon } from "../icon";
-import { Level, MiniRecipe, Photo, RecipeTile, TotalTime } from "../recipe-bits";
+import { Icon } from "@/components/shared/icon";
+import { Level, MiniRecipe, Photo, RecipeTile, TotalTime } from "@/components/shared/recipe-bits";
 import { DishWheel } from "./dish-wheel";
 import { Greeting } from "./greeting";
 import { LiveDemos } from "./live-demos";

@@ -1,4 +1,3 @@
-// The M is two arches with a fork between them, the O is a plate, and the A repeats the arch.
 export function Logo() {
   return (
     <svg className="logo-w" viewBox="0 0 378 106" aria-hidden="true">

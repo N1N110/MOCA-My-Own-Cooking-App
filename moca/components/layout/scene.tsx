@@ -1,13 +1,9 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
-import { useBrowserLayoutEffect } from "@/lib/flow";
-import { usePointerLight } from "@/lib/pointer";
 import { photoUrl } from "@/lib/recipes";
 import { useMoca } from "@/lib/store";
 
-/** What the glass sits on: palette shapes everywhere, tinted by the dish itself on recipe pages and in Cook Mode. */
 export function Scene() {
   const [, area, id] = usePathname().split("/");
   const { recipes } = useMoca();
@@ -250,31 +246,4 @@ export function Scene() {
       </div>
     </div>
   );
-}
-
-/** Page-wide behaviour that belongs to no single component. Draws nothing. */
-export function PageEffects() {
-  const path = usePathname();
-  usePointerLight();
-  // The browser's own Back and Forward skip page transitions, so they get a short fade instead.
-  const back = useRef(false);
-  useEffect(() => {
-    const gone = () => (back.current = true);
-    addEventListener("popstate", gone);
-    return () => removeEventListener("popstate", gone);
-  }, []);
-  useBrowserLayoutEffect(() => {
-    if (back.current) document.getElementById("app")?.animate({ opacity: [0, 1] }, 260);
-    back.current = false;
-  }, [path]);
-  useBrowserLayoutEffect(() => window.mocaPage?.(path), [path]);
-
-  useEffect(() => {
-    // The header turns to frosted glass once something scrolls behind it.
-    const under = () => document.documentElement.classList.toggle("under", scrollY > 6);
-    under();
-    addEventListener("scroll", under, { passive: true });
-    return () => removeEventListener("scroll", under);
-  }, []);
-  return null;
 }

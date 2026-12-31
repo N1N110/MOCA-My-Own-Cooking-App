@@ -2,12 +2,10 @@
 
 import { useEffect } from "react";
 
-/** True when someone has asked their device for less movement. */
 export const calm = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
 
 const REVEAL = ".cuis a,.cats a,.sh,.rail .card,.lead,.mini,.about .top,.ex .txt,.demo,.greet .wrap>*";
 
-/** Scroll motion, for the home page only. Only what starts below the first screen waits for the scroll. */
 export function useScrollMotion() {
   useEffect(() => {
     const foot = document.getElementById("foot");
@@ -47,7 +45,6 @@ export function useScrollMotion() {
     foot.classList.add("wait");
     seen.observe(foot);
 
-    // The big plate rolls and sinks a little as the page scrolls.
     let frame = 0;
     const roll = () => {
       frame ||= requestAnimationFrame(() => {

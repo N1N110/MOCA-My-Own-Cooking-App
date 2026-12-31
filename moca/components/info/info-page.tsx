@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 
-/** The quiet pages behind the footer: a title that stays in view, and one readable column beside it. */
 export function InfoPage({
   title,
   intro,

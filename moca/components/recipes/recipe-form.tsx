@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ComponentProps, type DragEvent, type FormEvent } from "react";
-import { CUISINES } from "@/lib/cuisines";
+import { CUISINES } from "@/lib/data/cuisines";
 import {
   blankDraft,
   blankIngredient,
@@ -17,7 +17,7 @@ import {
 import { lastLibrary } from "@/lib/last-library";
 import { calm } from "@/lib/motion";
 import { photoUrl, placesIn } from "@/lib/recipes";
-import { SAMPLE } from "@/lib/sample-recipes";
+import { SAMPLE } from "@/lib/data/sample-recipes";
 import { shrinkPhoto } from "@/lib/shrink-photo";
 import {
   findRecipe,
@@ -31,15 +31,15 @@ import {
   type DraftStep,
 } from "@/lib/store";
 import { CATS, type Recipe } from "@/lib/types";
-import { useBodyClass } from "@/lib/use-body-class";
-import { Ask, toast } from "../feedback";
-import { Icon } from "../icon";
+import { useBodyClass } from "@/lib/hooks/use-body-class";
+import { Ask, toast } from "@/components/shared/feedback";
+import { Icon } from "@/components/shared/icon";
 import { MissingRecipe } from "./missing-recipe";
 
 export function RecipeForm({ id }: { id?: string }) {
   const { recipes } = useMoca();
   const ready = useReady();
-  if (!ready) return null; // the draft and your own recipes are only known in the browser
+  if (!ready) return null;
   const recipe = id ? recipes.find((r) => r.id === id) : undefined;
   if (id && !recipe) return <MissingRecipe />;
   return <Form key={id ?? "new"} recipe={recipe} />;
@@ -56,7 +56,6 @@ function Form({ recipe }: { recipe?: Recipe }) {
   const key = recipe?.id ?? "new";
   const router = useRouter();
   const { recipes } = useMoca();
-  // A half-finished recipe is kept in the browser, so leaving the page by accident loses nothing.
   const [original] = useState(() => (recipe ? toDraft(recipe) : blankDraft()));
   const [d, setD] = useState<Draft>(() => {
     const { draft } = getState();
@@ -112,7 +111,7 @@ function Form({ recipe }: { recipe?: Recipe }) {
 
   function save(e: FormEvent) {
     e.preventDefault();
-    if (saved.current) return; // a second press on Save can arrive before the page changes
+    if (saved.current) return;
     const found = check(d);
     setProblems(found);
     if (found.length) {

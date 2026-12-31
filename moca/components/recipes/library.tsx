@@ -18,9 +18,9 @@ import {
 } from "@/lib/recipes";
 import { update, useMoca } from "@/lib/store";
 import { CATS, type Recipe } from "@/lib/types";
-import { FromAddress } from "../from-address";
-import { Icon } from "../icon";
-import { Empty, Plate, RecipeRow, RecipeTile } from "../recipe-bits";
+import { FromAddress } from "@/components/shared/from-address";
+import { Icon } from "@/components/shared/icon";
+import { Empty, Plate, RecipeRow, RecipeTile } from "@/components/shared/recipe-bits";
 
 type Filters = {
   q: string;
@@ -35,7 +35,6 @@ const NONE: Filters = { q: "", cat: "All", cui: "", from: "", time: 0, level: 0,
 const pick = <T,>(options: readonly T[], v: unknown, otherwise: T) =>
   options.includes(v as T) ? (v as T) : otherwise;
 
-/** The address can be typed by anyone, so anything it should not hold falls back to "no filter". */
 function read(search: string): Filters {
   const p = new URLSearchParams(search);
   const cui = p.get("cui") ?? "";
@@ -56,7 +55,6 @@ function address(f: Filters) {
   return s ? `/recipes?${s}` : "/recipes";
 }
 
-/** Search and filters live in the address, so a refresh or a shared link brings back the same view. */
 const FromUrl = () => <Library search={useSearchParams().toString()} />;
 
 export function LibraryFromUrl() {
@@ -75,7 +73,6 @@ function Library({ search }: { search: string }) {
     setF(next);
     window.history.replaceState(null, "", address(next));
   }
-  // Follow the address when a link changes it. While someone types it runs a moment behind, so ignore it until it has caught up.
   useEffect(() => {
     const now = read(window.location.search);
     if (address(now) === address(read(search))) setF((was) => (address(was) === address(now) ? was : now));
@@ -84,7 +81,7 @@ function Library({ search }: { search: string }) {
 
   const box = useRef<HTMLInputElement>(null);
   const wantFind = new URLSearchParams(search).has("find");
-  // Before the page is drawn, because ordinary effects wait until the page transition has finished.
+  // Ordinary effects wait until the page transition has finished.
   useBrowserLayoutEffect(() => {
     if (!wantFind) return;
     box.current?.focus();
@@ -99,7 +96,6 @@ function Library({ search }: { search: string }) {
   const wide = recipes.filter(
     (r) => matches(r, f.q) && (!f.time || total(r) <= f.time) && (!f.level || r.level === f.level),
   );
-  // The strip counts what the other choices leave, so a number never promises recipes that aren't there.
   const base = byCuisine ? wide.filter(inMeal) : wide.filter((r) => inCui(r) && inPlace(r));
   const order = {
     new: (a: Recipe, b: Recipe) => b.added - a.added,

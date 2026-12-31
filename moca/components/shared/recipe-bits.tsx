@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useCallback, useState, ViewTransition, type CSSProperties, type ReactNode } from "react";
-import { PLATES } from "@/lib/plates";
-import { toneOf } from "@/lib/photo-tones";
+import { PLATES } from "@/lib/data/plates";
+import { toneOf } from "@/lib/data/photo-tones";
 import { cuisineName, isPhotoData, photoUrl, timeText } from "@/lib/recipes";
 import { amount, nameFor, times, yieldText } from "@/lib/scale";
 import { setServings, toggleFavorite, useMoca } from "@/lib/store";
@@ -11,18 +11,10 @@ import { LEVELS, type Ingredient, type Recipe } from "@/lib/types";
 import { toast } from "./feedback";
 import { Icon } from "./icon";
 
-/* The small pieces that several pages share. */
-
-/** How wide a recipe card is drawn. */
 const CARD = "(max-width: 760px) 48vw, 340px";
 
-/** What can come up over a dish on hover. Each theme shows its own, chosen in app/hover.css. */
 const TOOLS = ["fork", "knife", "spoon", "woodspoon", "whisk", "cloche"];
 
-/**
- * `big` is for the one large photo on a page and loads at once. `wide` is for cards: the browser picks the
- * file that fits, from how wide the card is drawn.
- */
 export function Photo({
   recipe: r,
   big,
@@ -37,7 +29,6 @@ export function Photo({
   const src = photoUrl(r, big);
   const [done, setDone] = useState("");
   const [failed, setFailed] = useState("");
-  // A photo can finish loading before React is ready to hear about it.
   const ref = useCallback(
     (img: HTMLImageElement | null) => {
       if (img?.complete && img.naturalWidth) setDone(src);
@@ -76,7 +67,6 @@ export function Photo({
   );
 }
 
-/** The dish seen from above, on its own plate or a drawn one. */
 export function Plate({ recipe: r, small }: { recipe: Recipe; small?: boolean }) {
   const kind = PLATES[r.img];
   const known = kind != null;
@@ -99,7 +89,7 @@ export function Plate({ recipe: r, small }: { recipe: Recipe; small?: boolean })
   );
 }
 
-export function Dots({ n, className, children }: { n: number; className: string; children: ReactNode }) {
+function Dots({ n, className, children }: { n: number; className: string; children: ReactNode }) {
   return (
     <span className={className}>
       <i aria-hidden="true">
@@ -146,7 +136,6 @@ export function FavoriteButton({ recipe: r }: { recipe: Recipe }) {
   );
 }
 
-/** How many servings someone chose, and what to multiply the original amounts by. */
 export function useServings(r: Recipe) {
   const n = useMoca().servings[r.id] ?? r.serves;
   return { n, k: n / r.serves };
@@ -172,7 +161,6 @@ export function ServingStepper({ recipe: r }: { recipe: Recipe }) {
   );
 }
 
-/** A list of ingredients. k scales every amount. */
 export function Ingredients({ list, k, focusable }: { list: Ingredient[]; k: number; focusable?: boolean }) {
   return (
     <ul className="ings" {...(focusable ? { tabIndex: 0, "aria-label": "Ingredients" } : {})}>
@@ -196,7 +184,6 @@ export const Travels = ({ recipe, children }: { recipe: Recipe; children: ReactN
   </ViewTransition>
 );
 
-/** A photo with a frosted caption. */
 export function RecipeTile({ recipe: r, travels }: { recipe: Recipe; travels?: boolean }) {
   const origin = r.from || cuisineName(r);
   return (
@@ -223,7 +210,6 @@ export function RecipeTile({ recipe: r, travels }: { recipe: Recipe; travels?: b
   );
 }
 
-/** One line of a list. Children go under the details, for whatever a page lets you do with the dish. */
 export function RecipeRow({ recipe: r, children }: { recipe: Recipe; children?: ReactNode }) {
   return (
     <article className="card">
@@ -298,5 +284,4 @@ export function Empty({
   );
 }
 
-/** Lets a CSS variable such as --tint be set in a style attribute. */
 export const cssVars = (vars: Record<`--${string}`, string | number>) => vars as CSSProperties;

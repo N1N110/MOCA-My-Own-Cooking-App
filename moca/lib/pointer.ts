@@ -3,13 +3,8 @@
 import { useEffect } from "react";
 import { calm } from "./motion";
 
-/** Everything that answers to where the cursor is. How each theme answers is in app/hover.css. */
 const FOLLOWS = ".btn,.gc,.lead,.mini,.cats a,.cuis a,.three a,.cxr,.info,.rt,.dish,.greet .wrap";
 
-/**
- * Tells the element under the cursor where the cursor is:
- * --mx and --my in pixels, --v from 0 (top) to 1 (bottom), and --tx and --ty from -1 to 1 for the tilt.
- */
 export function usePointerLight() {
   useEffect(() => {
     let on: HTMLElement | null = null;
@@ -21,7 +16,6 @@ export function usePointerLight() {
     const paint = () => {
       frame = 0;
       if (!on) return;
-      // Measured once per visit, so the tilt can't feed back into its own numbers.
       box ??= on.getBoundingClientRect();
       const u = Math.min(1, Math.max(0, (x - box.left) / box.width));
       const v = Math.min(1, Math.max(0, (y - box.top) / box.height));

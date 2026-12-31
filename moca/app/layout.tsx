@@ -1,19 +1,20 @@
 import type { Metadata, Viewport } from "next";
 import { ViewTransition } from "react";
-import { Toaster } from "@/components/feedback";
-import { Painter } from "@/components/appearance";
-import { IconSprite } from "@/components/icon-sprite";
-import { PageEffects, Scene } from "@/components/page-frame";
-import { PageTransition } from "@/components/page-transition";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader, TabBar } from "@/components/site-header";
-import { TimerDock, TimerWatch } from "@/components/timers";
+import { Toaster } from "@/components/shared/feedback";
+import { Painter } from "@/components/layout/appearance";
+import { IconSprite } from "@/components/shared/icon-sprite";
+import { PageEffects } from "@/components/layout/page-effects";
+import { Scene } from "@/components/layout/scene";
+import { PageTransition } from "@/components/layout/page-transition";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader, TabBar } from "@/components/layout/site-header";
+import { TimerDock, TimerWatch } from "@/components/cook/timers";
 import { themeScript } from "@/lib/theme";
-import "./globals.css";
-import "./moca.css";
-import "./glass.css";
-import "./hover.css";
-import "./screens.css";
+import "@/styles/globals.css";
+import "@/styles/moca.css";
+import "@/styles/glass.css";
+import "@/styles/hover.css";
+import "@/styles/screens.css";
 
 const site = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL;
 
@@ -26,7 +27,6 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#241705" };
 
-// Each theme has its own lettering. The browser only downloads the ones in use.
 const FONTS = [
   "https://fonts.googleapis.com/css2?family=Texturina:opsz,wght@12..72,300;12..72,800&family=Josefin+Sans:wght@400;500;700&family=Almendra:wght@700&family=Urbanist:wght@300;400;500;700&family=Fredoka:wght@300;600&family=Nunito+Sans:wght@400;500;700&family=EB+Garamond:wght@400;600&family=Cormorant+Garamond:ital,wght@1,700&family=Jost:wght@300;400;500;700&display=swap",
 ];

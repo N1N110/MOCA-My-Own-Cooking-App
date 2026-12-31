@@ -1,6 +1,6 @@
 import type { Ingredient } from "./types";
 
-// Serving maths. Everything here works from the original amounts and never changes them.
+// Always works from the original amounts and never changes them.
 
 const FRACTIONS: [number, string][] = [
   [0, ""],
@@ -22,7 +22,6 @@ function fraction(q: number) {
   return (w ? String(w) : "") + best[1] || "⅛";
 }
 
-/** 1500, "g" becomes "1.5 kg". 0.5, "tsp" becomes "½ tsp". */
 export function amount(q: number | null, u: string) {
   if (q == null) return "";
   if (u === "g" || u === "ml") {
@@ -38,11 +37,9 @@ export const nameFor = (g: Ingredient, q: number | null) => (g.s && q != null &&
 
 export const times = (q: number | null, k: number) => (q == null ? null : q * k);
 
-/** "4 servings", "1 serving". */
 export const yieldText = (n: number, unit: string) =>
   `${n} ${n === 1 ? unit.replace(/(sandwich)es$/, "$1").replace(/s$/, "") : unit}`;
 
-/** Reads what someone types: 250, 1.5, 1,5, 1/2, 1 ½. Empty is null, anything else unreadable is NaN. */
 export function parseQuantity(text: string): number | null {
   const t = text.trim().replace(",", ".");
   if (!t) return null;

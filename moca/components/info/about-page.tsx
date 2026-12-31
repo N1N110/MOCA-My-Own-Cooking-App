@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { liveCuisines, recipeCount } from "@/lib/recipes";
 import { useMoca } from "@/lib/store";
-import { Icon } from "../icon";
-import { Trio } from "../recipe-bits";
+import { Icon } from "@/components/shared/icon";
+import { Trio } from "@/components/shared/recipe-bits";
 
 const DOES = [
   [

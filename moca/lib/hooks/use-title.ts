@@ -2,7 +2,6 @@
 
 import { useEffect } from "react";
 
-/** Names the browser tab. The server can't name recipes you added, because they live in your browser. */
 export function useTitle(title: string) {
   useEffect(() => {
     const name = () => {

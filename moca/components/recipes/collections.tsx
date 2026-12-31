@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { getState, nameProblem, setCollections, uid, useMoca } from "@/lib/store";
 import type { Recipe } from "@/lib/types";
-import { Ask, toast } from "../feedback";
+import { Ask, toast } from "@/components/shared/feedback";
 
 function NameField({
   label = "Name",
@@ -38,7 +38,6 @@ function NameField({
 }
 const typed = (form: HTMLFormElement) => String(new FormData(form).get("name")).trim();
 
-/** One dialog for a new collection and for renaming one. */
 export function NameCollection({
   rename,
   onDone,
@@ -75,7 +74,6 @@ export function NameCollection({
   );
 }
 
-/** Tick the collections a recipe belongs in, or start a new one with it. */
 export function PickCollections({ recipe: r, onClose }: { recipe: Recipe; onClose: () => void }) {
   const { collections } = useMoca();
   const [error, setError] = useState("");

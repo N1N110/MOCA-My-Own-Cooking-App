@@ -4,10 +4,9 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { hasEnvVars } from "@/lib/env";
 import { createClient } from "@/lib/supabase/client";
-import { toast } from "../feedback";
+import { toast } from "@/components/shared/feedback";
 import { NotYet, PasswordField } from "./fields";
 
-/** Where the link in the reset email leads. */
 export function UpdatePassword() {
   const router = useRouter();
   const [error, setError] = useState("");

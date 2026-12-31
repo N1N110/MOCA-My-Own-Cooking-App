@@ -1,4 +1,3 @@
-// Every icon in the app, drawn once here and reused by <Icon name="..." />.
 export function IconSprite() {
   return (
     <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
