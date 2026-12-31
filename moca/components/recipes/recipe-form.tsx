@@ -271,7 +271,7 @@ function Form({ recipe }: { recipe?: Recipe }) {
             <div className="r3">
               {text("prep", "Prep, min", number)}
               {text("cook", "Cook, min", number)}
-              {text("rest", "Rest, min", number)}
+              {text("rest", "Waiting, min", number)}
             </div>
             <div className="r2">
               {text("serves", "Makes", { type: "number", min: 1, inputMode: "numeric" })}

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useState, ViewTransition, type CSSProperties, type ReactNode } from "react";
 import { PLATES } from "@/lib/plates";
 import { toneOf } from "@/lib/photo-tones";
-import { cuisineName, duration, isPhotoData, photoUrl, total } from "@/lib/recipes";
+import { cuisineName, isPhotoData, photoUrl, timeText } from "@/lib/recipes";
 import { amount, nameFor, times, yieldText } from "@/lib/scale";
 import { setServings, toggleFavorite, useMoca } from "@/lib/store";
 import { LEVELS, type Ingredient, type Recipe } from "@/lib/types";
@@ -124,7 +124,7 @@ export const Heat = ({ n }: { n: number }) => (
 export const TotalTime = ({ recipe }: { recipe: Recipe }) => (
   <span>
     <Icon name="clock" />
-    {duration(total(recipe))}
+    {timeText(recipe)}
   </span>
 );
 
@@ -238,7 +238,7 @@ export function RecipeRow({ recipe: r, children }: { recipe: Recipe; children?: 
         <div className="meta">
           <span className="tag">
             <Icon name="clock" />
-            {duration(total(r))}
+            {timeText(r)}
           </span>
           <Level n={r.level} />
           <span>{yieldText(r.serves, r.unit)}</span>

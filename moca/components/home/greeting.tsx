@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useAccount } from "@/lib/account";
-import { duration, matches, total } from "@/lib/recipes";
+import { matches, timeText } from "@/lib/recipes";
 import { useMoca, useReady } from "@/lib/store";
 import { Icon } from "../icon";
 import { Photo } from "../recipe-bits";
@@ -74,7 +74,7 @@ export function Greeting() {
                   <Link key={r.id} href={`/recipes/${r.id}`}>
                     <Photo recipe={r} />
                     <span>{r.title}</span>
-                    <span>{duration(total(r))}</span>
+                    <span>{timeText(r)}</span>
                   </Link>
                 ))}
                 {!hits.length && <p>No recipes use “{q}”.</p>}

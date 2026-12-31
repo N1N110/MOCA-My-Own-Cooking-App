@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
 import { calm } from "@/lib/motion";
-import { cuisineName, duration, total } from "@/lib/recipes";
+import { cuisineName, duration, kitchenTime, waitText } from "@/lib/recipes";
 import { yieldText } from "@/lib/scale";
 import type { Recipe } from "@/lib/types";
 import { Icon } from "../icon";
@@ -232,8 +232,9 @@ function DishInfo({ recipe: r, tint: colour }: { recipe: Recipe; tint: string })
           <>
             <div className="badge">
               <i />
-              <span>{duration(total(r))}</span>
+              <span>{duration(kitchenTime(r))}</span>
             </div>
+            {waitText(r) && <p className="wait">plus {waitText(r)}</p>}
             <Level n={r.level} />
             <p className="desc">{r.desc}</p>
             <div className="end">

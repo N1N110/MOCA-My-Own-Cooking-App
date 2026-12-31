@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode, type TouchEvent } from "react";
-import { duration } from "@/lib/recipes";
+import { duration, kitchenTime, waitingSteps, waitText } from "@/lib/recipes";
 import { amount, nameFor, times } from "@/lib/scale";
 import { getState, setCookStep, useMoca, useReady } from "@/lib/store";
 import {
@@ -117,7 +117,10 @@ function CookMode({ recipe: r }: { recipe: Recipe }) {
 
   const step = r.steps[at];
   const after = r.steps[at + 1];
-  const minutes = r.steps.slice(Math.max(0, at)).reduce((sum, s) => sum + s.m, 0);
+  const waiting = waitingSteps(r);
+  const minutes = r.steps
+    .slice(Math.max(0, at))
+    .reduce((sum, s) => sum + (waiting.has(s.id) ? 0 : s.m), 0);
   const card = (i: number, className: string, children: ReactNode) => {
     const o = i - at;
     return (
@@ -143,10 +146,10 @@ function CookMode({ recipe: r }: { recipe: Recipe }) {
             <b>{r.title}</b>
             <span id="cwhere">
               {at < 0
-                ? `${n} steps, about ${duration(minutes)}`
+                ? `${n} steps, about ${duration(kitchenTime(r))}`
                 : at >= n
                   ? "All done"
-                  : `Step ${at + 1} of ${n}${minutes ? `, ${duration(minutes)} left` : ""}`}
+                  : `Step ${at + 1} of ${n}${minutes ? `, ${duration(minutes)} of cooking left` : ""}`}
             </span>
           </div>
           <button
@@ -205,10 +208,10 @@ function CookMode({ recipe: r }: { recipe: Recipe }) {
                 <h1>Get everything out</h1>
                 <ServingStepper recipe={r} />
               </div>
-              {r.rest >= 45 && (
+              {waitText(r) && (
                 <p className="ahead">
                   <Icon name="clock" />
-                  Plan ahead: {duration(r.rest)} of this is waiting.
+                  Plan ahead: this one needs {/^(overnight|8|11)/.test(waitText(r)) ? "an" : "a"} {waitText(r)}.
                 </p>
               )}
               <Gather recipe={r} k={k} />

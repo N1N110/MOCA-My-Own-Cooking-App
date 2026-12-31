@@ -107,3 +107,4 @@
  .roll{left:50px;width:76px}.au[data-k=signup] .roll{left:calc(100% - 50px)}.say2{padding-left:98px}.s-signup{padding:0 98px 0 16px}.say2 .btn{padding-inline:14px;font-size:15px}.say2 h2{font-size:24px}
  .ttl .go .btn{padding-inline:6px;font-size:16px;gap:7px}.lt .btn{padding-inline:14px;font-size:15px}.modes button{font-size:15px;gap:5px;padding:0 4px}.themes .pb{padding-inline:10px;gap:9px;font-size:15px}
 }
+.pane .wait{margin:-8px 0 10px;font-weight:700;font-size:calc(16px*var(--big))}

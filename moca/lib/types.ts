@@ -34,7 +34,10 @@ export type Recipe = {
   level: number;
   prep: number;
   cook: number;
+  /** Minutes that pass without you: marinating, soaking, rising. Never part of the cooking time shown. */
   rest: number;
+  /** What the waiting is, when it is more than a rest. */
+  wait?: Wait;
   serves: number;
   unit: string;
   /** A name in public/img, or a photo added in this browser. */
@@ -89,3 +92,5 @@ export type Timer = {
   recipeId?: string;
   step?: number;
 };
+
+export type Wait = "marinade" | "soak" | "rise" | "chill" | "cooling";

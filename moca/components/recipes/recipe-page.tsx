@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { lastLibrary } from "@/lib/last-library";
 import { CREDITS } from "@/lib/photo-credits";
-import { cuisineName, cuisineOf, duration, total } from "@/lib/recipes";
+import { cuisineName, cuisineOf, duration, kitchenTime, waitName } from "@/lib/recipes";
 import { yieldText } from "@/lib/scale";
 import { deleteRecipe, markViewed, setServings, useMoca, useReady } from "@/lib/store";
 import { LEVELS, type Recipe } from "@/lib/types";
@@ -67,8 +67,8 @@ function Details({ recipe: r }: { recipe: Recipe }) {
           <p>{r.desc}</p>
           <dl className="facts">
             <div>
-              <dt>Total</dt>
-              <dd>{duration(total(r))}</dd>
+              <dt>Time</dt>
+              <dd>{duration(kitchenTime(r))}</dd>
             </div>
             <div>
               <dt>Prep</dt>
@@ -80,7 +80,7 @@ function Details({ recipe: r }: { recipe: Recipe }) {
             </div>
             {r.rest > 0 && (
               <div>
-                <dt>Resting</dt>
+                <dt>{waitName(r)}</dt>
                 <dd>{duration(r.rest)}</dd>
               </div>
             )}

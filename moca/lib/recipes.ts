@@ -3,9 +3,33 @@ import { ORDER, PLATES } from "./plates";
 import { SAMPLE } from "./sample-recipes";
 import { LEVELS, type Cuisine, type Recipe } from "./types";
 
+/** From the first step to the plate, waiting included. For sorting and filtering, where it decides if dinner is today. */
 export const total = (r: Recipe) => r.prep + r.cook + r.rest;
+/** A short rest is part of being in the kitchen. A longer one is named on its own. */
+const LONG_WAIT = 30;
+export const kitchenTime = (r: Recipe) => (r.rest < LONG_WAIT ? total(r) : r.prep + r.cook);
+/** "4 hr marinade", "overnight soak", or nothing when there is no real wait. */
+export const waitText = (r: Recipe) =>
+  r.rest < LONG_WAIT ? "" : `${r.rest >= 600 ? "overnight" : duration(r.rest)} ${r.wait ?? "rest"}`;
+export const waitName = (r: Recipe) =>
+  r.wait
+    ? { marinade: "Marinating", soak: "Soaking", rise: "Rising", chill: "Chilling", cooling: "Cooling" }[r.wait]
+    : "Resting";
+/** The time shown wherever a dish is listed. */
+export const timeText = (r: Recipe) => [duration(kitchenTime(r)), waitText(r)].filter(Boolean).join(" + ");
 export const duration = (m: number) =>
   m < 60 ? `${m} min` : `${Math.floor(m / 60)} hr${m % 60 ? ` ${m % 60} min` : ""}`;
+/** Which steps are the waiting: the longest timers that together fit in the recipe's waiting time. */
+export function waitingSteps(r: Recipe) {
+  let left = r.rest < LONG_WAIT ? 0 : r.rest;
+  const waiting = new Set<string>();
+  for (const s of [...r.steps].sort((a, b) => b.m - a.m))
+    if (s.m && s.m <= left) {
+      waiting.add(s.id);
+      left -= s.m;
+    }
+  return waiting;
+}
 export const recipeCount = (n: number) => `${n} ${n === 1 ? "recipe" : "recipes"}`;
 
 export const cuisineById = (id: string) => CUISINES.find((c) => c.id === id);

@@ -25,6 +25,7 @@ export type Draft = {
   prep: string;
   cook: string;
   rest: string;
+  wait?: Recipe["wait"];
   serves: string;
   unit: string;
   img: string;
