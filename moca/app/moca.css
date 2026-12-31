@@ -23,6 +23,14 @@
 :root[data-face=fredoka]{--head:'Fredoka','Arial Rounded MT Bold',sans-serif;--body:'Nunito Sans','Segoe UI',sans-serif;--k:.7;--track:-.012em;--lead:1.06;--thin:300;--bold:600}
 :root:is([data-face=almendra],[data-face=caprasimo],[data-face=fredoka]) body{font-size:16.5px}
 :root:is([data-face=almendra],[data-face=caprasimo]) body{font-variant-numeric:lining-nums}
+:root[data-face=bodoni]{--head:'Bodoni Moda','Bodoni 72',Georgia,serif;--body:'Oxygen','Segoe UI',sans-serif;--k:.69;--track:-.01em;--lead:1.08;--thin:300;--bold:600;--thinface:'Oxygen',sans-serif}
+:root[data-face=bodoni] .ttl h2 b{padding-top:.14em}
+:root[data-face=garamond]{--head:'EB Garamond',Garamond,Georgia,serif;--body:'Nunito Sans','Segoe UI',sans-serif;--k:.72;--track:-.012em;--lead:1.04;--thin:400;--bold:600}
+:root[data-face=cormorant]{--head:'Cormorant Garamond',Garamond,Georgia,serif;--body:'Jost','Century Gothic',sans-serif;--k:.8;--track:-.015em;--lead:.98;--thin:300;--bold:700;--thinface:'Jost',sans-serif}
+:root[data-face=cormorant] :is(h1,h2,h3,.h,.badge,.facts dd,.ttl h2 b){font-style:italic}
+:root[data-face=cormorant] .ttl h2 span{font-style:normal}
+:root:is([data-face=bodoni],[data-face=garamond],[data-face=cormorant]) :is(h1,h2,h3,.h,.badge,.facts dd,.info b,.info .t){font-variant-numeric:lining-nums!important}
+:root:is([data-face=bodoni],[data-face=garamond],[data-face=cormorant]) body{font-size:16.5px;font-variant-numeric:lining-nums}
 :root[data-face=texturina]{--head:'Texturina',Georgia,serif;--body:'Josefin Sans','Century Gothic',sans-serif;--k:.7;--track:-.015em;--lead:1.08;--thin:300;--bold:800}
 *{box-sizing:border-box;min-width:0}
 html{height:100%;-webkit-text-size-adjust:100%}

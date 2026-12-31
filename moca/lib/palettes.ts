@@ -30,5 +30,23 @@ export const PALETTES: Palette[] = [
   dots:['#241705','#753405','#BC430D','#ED9316','#F3BF88'],
   all:{btn:'#B23F0C',r:'10px',onhi:'#241705',on:'#FBE6CF',on2:'#F3BF88'},
   light:{sheet:'#FFF6EB',ink:'#241705',act2:'#A3390A',pick:'#753405',s1a:'.6'},
-  dark:{bg:'#241705',sheet:'#3B2409',soft:'#753405',ink:'#FBE6CF',act2:'#ED9316',wall:'#3B2409',wall2:'#241705',pick:'#ED9316',onpick:'#241705',s1a:'.42'}}
+  dark:{bg:'#241705',sheet:'#3B2409',soft:'#753405',ink:'#FBE6CF',act2:'#ED9316',wall:'#3B2409',wall2:'#241705',pick:'#ED9316',onpick:'#241705',s1a:'.42'}},
+ // Northern Lights: made for the dark. Indigo and violet are the night, cyan the buttons and links, rosy taupe marks what is selected.
+ {id:'aurora', name:'Northern Lights', face:'bodoni', prefer:'dark', act:'#4B8F8C', hi:'#C5979D', ground:'#EFE8EE', surface:'#E2D0D8', deep:'#2B193D',
+  dots:['#2B193D','#2C365E','#484D6D','#4B8F8C','#C5979D'],
+  all:{r:'18px',btn:'#37716E',onhi:'#2B193D',on:'#F6EFF3',on2:'#D9B9BE'},
+  light:{sheet:'#FCF9FB',ink:'#2B193D',act2:'#2F6461',pick:'#2C365E',wall:'#F6F1F5',wall2:'#E2D8E4'},
+  dark:{bg:'#1D1330',sheet:'#2C365E',soft:'#484D6D',ink:'#F6EFF3',act2:'#8FD0CB',wall:'#2C365E',wall2:'#1D1330',pick:'#C5979D',onpick:'#2B193D',band:'52%'}},
+ // Violet Hour: forest carries the header and footer, lilac is for buttons and links, pale lilac marks what is selected, cloud is the page.
+ {id:'violet', name:'Violet Hour', face:'garamond', act:'#5F4588', hi:'#A094D6', ground:'#F0EFF5', surface:'#D2D1DF', deep:'#254031',
+  dots:['#254031','#3F3356','#5F4588','#A094D6','#D2D1DF'],
+  all:{r:'99px',onhi:'#1E1830',on:'#F4F3F9',on2:'#D2D1DF'},
+  light:{sheet:'#FCFCFE',ink:'#2F2542',pick:'#254031',wall:'#F8F7FB',wall2:'#E2E1EC'},
+  dark:{bg:'#18291F',sheet:'#3F3356',soft:'#574577',ink:'#F4F3F9',act2:'#C4BBF0',wall:'#254031',wall2:'#18291F',btn:'#6D509C',pick:'#A094D6',onpick:'#1E1830',band:'55%'}},
+ // Midnight Banquet: onyx is the room, rose the candlelight on what is selected, plum the buttons, olive the greenery, pearl the text.
+ {id:'banquet', name:'Midnight Banquet', face:'cormorant', prefer:'dark', act:'#623C6E', hi:'#DEA0AB', ground:'#EBE4E5', surface:'#E8CDD2', deep:'#1B111E',
+  dots:['#080808','#424937','#623C6E','#DEA0AB','#EBE4E5'],
+  all:{r:'6px',onhi:'#080808',on:'#F5F0F1',on2:'#DEA0AB'},
+  light:{sheet:'#FBF8F8',ink:'#17101A',pick:'#424937',wall:'#F4EFF0',wall2:'#DDD3D6'},
+  dark:{deep:'#0C080D',bg:'#080808',sheet:'#251A2A',soft:'#424937',ink:'#F5F0F1',act2:'#DEA0AB',wall:'#17101A',wall2:'#080808',btn:'#75497F',pick:'#DEA0AB',onpick:'#080808',band:'60%'}}
 ];
