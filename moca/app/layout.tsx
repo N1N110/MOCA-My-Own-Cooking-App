@@ -12,6 +12,7 @@ import "./globals.css";
 import "./moca.css";
 import "./glass.css";
 import "./hover.css";
+import "./screens.css";
 
 const site = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL;
 
