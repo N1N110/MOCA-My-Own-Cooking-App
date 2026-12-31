@@ -24,7 +24,7 @@ Then open http://localhost:3000. Before sharing a change, run `npm run lint` and
 | `components/home`, `cuisines`, `recipes`, `cook`, `auth` | The screens |
 | `components/info`, `app/help`, `privacy`, `terms` | The footer pages. Keep Privacy true whenever MOCA starts collecting anything |
 | `components/recipe-bits.tsx` | Small pieces that several pages share |
-| `lib/sample-recipes.ts`, `cuisines.ts`, `palettes.ts` | The 56 sample recipes, 8 cuisines and 7 themes |
+| `lib/sample-recipes.ts`, `cuisines.ts`, `palettes.ts` | The 56 sample recipes, 8 cuisines and 5 themes |
 | `lib/scale.ts` | Serving sizes. Always works from the original amounts and never changes them |
 | `lib/timers.ts`, `use-wake-lock.ts` | Cook Mode timers and keeping the screen on |
 | `lib/store.ts` | Everything you add or change |
