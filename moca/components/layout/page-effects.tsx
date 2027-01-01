@@ -22,7 +22,10 @@ export function PageEffects() {
   useBrowserLayoutEffect(() => window.mocaPage?.(path), [path]);
 
   useEffect(() => {
-    const under = () => document.documentElement.classList.toggle("under", scrollY > 6);
+    const under = () => {
+      document.documentElement.classList.toggle("under", scrollY > 6);
+      document.documentElement.classList.toggle("past", scrollY > innerHeight * 0.45);
+    };
     under();
     addEventListener("scroll", under, { passive: true });
     return () => removeEventListener("scroll", under);

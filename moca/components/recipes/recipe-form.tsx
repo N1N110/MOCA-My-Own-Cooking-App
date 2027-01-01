@@ -34,6 +34,7 @@ import { CATS, type Recipe } from "@/lib/types";
 import { useBodyClass } from "@/lib/hooks/use-body-class";
 import { Ask, toast } from "@/components/shared/feedback";
 import { Icon } from "@/components/shared/icon";
+import { Select } from "@/components/shared/select";
 import { MissingRecipe } from "./missing-recipe";
 
 export function RecipeForm({ id }: { id?: string }) {
@@ -167,15 +168,7 @@ function Form({ recipe }: { recipe?: Recipe }) {
   const choice = (k: "cat" | "level" | "cui", label: string, options: [string, string][]) => (
     <div className="f">
       <label htmlFor={`f-${k}`}>{label}</label>
-      <span className="sel">
-        <select id={`f-${k}`} value={d[k]} onChange={(e) => change({ [k]: e.target.value })}>
-          {options.map(([v, t]) => (
-            <option key={v} value={v}>
-              {t}
-            </option>
-          ))}
-        </select>
-      </span>
+      <Select id={`f-${k}`} value={d[k]} options={options} onChange={(v) => change({ [k]: v })} />
     </div>
   );
   const done = [
@@ -415,7 +408,7 @@ function Form({ recipe }: { recipe?: Recipe }) {
                   <div>
                     {named.length ? (
                       <>
-                        <span className="lb">Used in this step</span>
+                        <span className="cue">Used in this step</span>
                         <div className="uses">
                           {named.map((g) => (
                             <button
@@ -511,7 +504,7 @@ function PhotoField({ draft, onChange }: { draft: Draft; onChange: (img: string)
   };
   return (
     <div className="f">
-      <span className="lb">Photo</span>
+      <span className="cue">Photo</span>
       <label
         className={over ? "drop over" : "drop"}
         id="drop"

@@ -118,6 +118,32 @@
     box-shadow 0.4s;
 }
 
+@media (min-width: 761px) {
+  .cuis a:first-child:not(.rv) {
+    transform: perspective(1100px) rotateX(1.5deg) rotateY(5deg);
+  }
+}
+.fav svg {
+  transform-origin: 50% 55%;
+}
+.fav:hover:where(:root:not([data-touch]) *) svg {
+  animation: hop 0.75s ease-out;
+}
+@keyframes hop {
+  15% {
+    transform: scale(1.15, 0.8);
+  }
+  50% {
+    transform: translateY(-11px) rotate(200deg) scale(1.12);
+  }
+  80% {
+    transform: rotate(360deg) scale(1.12, 0.86);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 /* Buttons */
 :is(.btn, .link) {
   --pour: var(--btn);
@@ -223,6 +249,58 @@
   border-radius: 20px 4px 20px 4px;
 }
 
+/* New recipe is pressed like dough: wider, flatter, with a soft arch. Both shapes need the same points to blend */
+@supports (clip-path: shape(from 0 0, line to 0 0, close)) {
+  #top .btn {
+    --e: calc(24px * var(--big));
+    clip-path: shape(
+      from 0% 50%,
+      curve to var(--e) 0% with 0% 22% / calc(var(--e) * 0.45) 0%,
+      curve to calc(100% - var(--e)) 0% with 40% 0% / 60% 0%,
+      curve to 100% 50% with calc(100% - var(--e) * 0.45) 0% / 100% 22%,
+      curve to calc(100% - var(--e)) 100% with 100% 78% / calc(100% - var(--e) * 0.45) 100%,
+      curve to var(--e) 100% with 60% 100% / 40% 100%,
+      curve to 0% 50% with calc(var(--e) * 0.45) 100% / 0% 78%,
+      close
+    );
+    transition:
+      clip-path 0.45s cubic-bezier(0.3, 1.5, 0.5, 1),
+      transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1),
+      color 0.2s;
+    box-shadow: none !important;
+  }
+  #top .btn:focus-visible {
+    clip-path: none;
+  }
+  #top .btn:hover:where(:root:not([data-touch]) *) {
+    clip-path: shape(
+      from 0% 70%,
+      curve to var(--e) 9% with 0% 38% / calc(var(--e) * 0.45) 16%,
+      curve to calc(100% - var(--e)) 9% with 40% -3% / 60% -3%,
+      curve to 100% 70% with calc(100% - var(--e) * 0.45) 16% / 100% 38%,
+      curve to calc(100% - var(--e)) 95% with 100% 100% / calc(100% - var(--e) * 0.45) 102%,
+      curve to var(--e) 95% with 60% 82% / 40% 82%,
+      curve to 0% 70% with calc(var(--e) * 0.45) 102% / 0% 100%,
+      close
+    );
+  }
+}
+#top .btn:not(:active):hover:where(:root:not([data-touch]) *) {
+  transform: scale(1.07, 0.95);
+  animation: squish 0.6s ease-out;
+}
+@keyframes squish {
+  25% {
+    transform: scale(1.15, 0.78);
+  }
+  50% {
+    transform: scale(1.01, 1.05);
+  }
+  75% {
+    transform: scale(1.09, 0.91);
+  }
+}
+
 :is(.sc, .cb) :is(.btn, .link):not(:disabled):hover:where(:root:not([data-touch]) *) {
   transform: none;
   box-shadow: none;
@@ -301,7 +379,7 @@
   position: absolute;
   left: 50%;
   top: var(--cy, 38%);
-  width: min(62%, 210px);
+  width: min(62%, var(--cut, 210px));
   aspect-ratio: 1;
   translate: -50% -50%;
   pointer-events: none;
@@ -341,8 +419,17 @@
 :is(.mini, .three a, .svd) {
   --cy: 50%;
 }
-.cuis a:not(:first-child) {
-  --cy: 34%;
+/* Short cards get smaller tools, so the bounce stays inside the photo */
+:is(.cats a, .cuis a:not(:first-child)) {
+  --cy: 36%;
+  --cut: 112px;
+}
+.cuis a:nth-child(2) {
+  --cy: 46%;
+  --cut: 140px;
+}
+.cuis a:nth-child(2) .cut {
+  left: 80%;
 }
 .svd:hover:where(:root:not([data-touch]) *) .ph {
   border-radius: 0 !important;
@@ -372,9 +459,6 @@
 }
 [data-palette="matcha"] .gc:hover:where(:root:not([data-touch]) *) .ph {
   border-radius: inherit;
-}
-[data-palette="matcha"] :is(.gc, .lead, .cats a, .cuis a):hover:where(:root:not([data-touch]) *) .cap {
-  border-radius: 18px 18px 54px 54px;
 }
 [data-palette="matcha"] .gc.svd:hover:where(:root:not([data-touch]) *) {
   border-radius: 18px 18px 46px 46px;
@@ -551,9 +635,6 @@
 [data-palette="banquet"] .gc:hover:where(:root:not([data-touch]) *) .ph {
   border-radius: inherit;
 }
-[data-palette="banquet"] :is(.gc, .lead, .cats a, .cuis a):hover:where(:root:not([data-touch]) *) .cap {
-  border-radius: 18px 8px 34px 8px;
-}
 [data-palette="banquet"] :is(.mini, .three a):hover:where(:root:not([data-touch]) *) .ph {
   border-radius: 48px 6px 34px 6px;
 }
@@ -601,5 +682,9 @@
 @media (prefers-reduced-motion: reduce) {
   :is(.btn, .link):not(:disabled):is(:hover, :active) {
     transform: none !important;
+  }
+  .fav svg,
+  #top .btn {
+    animation: none !important;
   }
 }

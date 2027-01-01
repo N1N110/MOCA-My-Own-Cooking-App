@@ -285,7 +285,7 @@
     font-size: calc(22px * var(--k));
   }
   .cuis a:not(:first-child) .cap {
-    padding-inline: 10px;
+    padding-inline: 18px;
   }
   .ttl .go {
     gap: 6px 16px;

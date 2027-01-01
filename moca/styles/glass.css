@@ -52,7 +52,7 @@
   opacity: var(--s1a);
 }
 .s2 {
-  fill: var(--act);
+  fill: var(--disc, var(--act));
   opacity: var(--s2a);
 }
 .s3 {
@@ -88,8 +88,14 @@
 #amb:empty {
   display: none;
 }
-[data-page="recipe"] #scene svg {
+#scene svg {
+  transition: opacity 0.6s;
+}
+:root:not([data-page="home"]) #scene svg {
   opacity: 0.5;
+}
+.past:root #scene svg {
+  opacity: 0.16;
 }
 [data-mode="dark"] #amb {
   opacity: 0.42;
@@ -124,8 +130,37 @@
 [data-mode="dark"] .info {
   background: var(--glass);
 }
+[data-mode="dark"] :is(.gc, .lead, .cats a, .cuis a) {
+  box-shadow:
+    var(--lift),
+    0 0 0 1px var(--edge);
+}
+/* Words on a photo sit on a shadow that rises from its lower edge, so the dish stays in view */
+.cap {
+  --act2: color-mix(in srgb, var(--hi), #fff 52%);
+  color: #fff;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--deep), #000 45%) -10%,
+    color-mix(in srgb, color-mix(in srgb, var(--deep), #000 45%) 78%, #0000) 42%,
+    color-mix(in srgb, color-mix(in srgb, var(--deep), #000 45%) 44%, #0000) 76%,
+    #0000
+  );
+  text-shadow: 0 1px 3px #000a;
+}
+.num {
+  justify-self: start;
+  display: inline-block;
+  margin-top: 8px;
+  padding: 2px 11px;
+  border-radius: 99px;
+  border: 1px solid #ffffff59;
+  background: #ffffff29;
+  font-size: calc(14.5px * var(--big));
+  font-weight: 700;
+  line-height: 1.5;
+}
 /* --tone is a tiny picture of the photo's own colours, so captions need no live blur (it made scrolling slow) */
-.cap,
 .demo.shot .slip {
   border: 1px solid var(--edge);
   background:
@@ -305,8 +340,8 @@
 }
 .cats .cap {
   position: absolute;
-  inset: auto 9px 9px;
-  padding: 11px 15px 12px;
+  inset: auto -8px -8px;
+  padding: 48px 26px 24px;
   line-height: 1.3;
 }
 .gc {
@@ -320,15 +355,15 @@
 }
 .gc .cap {
   position: absolute;
-  inset: auto 10px 10px;
-  padding: 13px 16px 14px;
+  inset: auto -8px -8px;
+  padding: 76px 26px 26px;
   pointer-events: none;
 }
 .gc h3 a {
   pointer-events: auto;
 }
 .gc h3 a::after {
-  inset: -400px -10px -10px;
+  inset: -400px 0 0;
 }
 .gc {
   overflow: hidden;
@@ -365,8 +400,8 @@
 }
 .lead .cap {
   position: absolute;
-  inset: auto 14px 14px;
-  padding: 20px 24px 22px;
+  inset: auto -8px -8px;
+  padding: 110px 38px 36px;
 }
 .lead h3 {
   margin: 0 0 8px;
@@ -470,7 +505,7 @@
   border-radius: 99px;
   box-shadow: none;
 }
-.bar .sel select {
+.bar .selb {
   box-shadow: none;
 }
 .bar .seg {
@@ -838,8 +873,8 @@
 }
 
 /* Form */
-.f .lb,
-[data-uses] .lb {
+.f .cue,
+[data-uses] .cue {
   padding: 0;
 }
 .form {
@@ -862,7 +897,7 @@
   background: linear-gradient(135deg, var(--gloss), #0000 30%), color-mix(in srgb, var(--sheet) 66%, #0000);
 }
 .in,
-.f .sel select {
+.f .selb {
   background: color-mix(in srgb, var(--sheet) 72%, #0000);
   box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 48%, #0000);
 }
@@ -1151,9 +1186,7 @@ dialog::backdrop {
     gap: 12px;
   }
   .tiles .cap {
-    inset: auto 6px 6px;
-    padding: 10px 12px 11px;
-    border-radius: 15px;
+    padding: 70px 20px 21px;
   }
   .tiles .gc h3 {
     font-size: calc(24px * var(--k));
@@ -1617,7 +1650,7 @@ dialog::backdrop {
     flex: 1 1 calc(50% - 10px);
     max-width: none;
   }
-  .bar .sel select {
+  .bar .selb {
     width: 100%;
   }
 }
@@ -1691,11 +1724,10 @@ a.artn:hover {
 }
 .cuis .cap {
   position: absolute;
-  inset: auto 9px 9px;
-  padding: 11px 16px 12px;
+  inset: auto -8px -8px;
+  padding: 48px 26px 24px;
   line-height: 1.35;
   display: grid;
-  border-radius: 18px;
 }
 .cuis .h {
   font-size: calc(31px * var(--k));
@@ -1704,13 +1736,15 @@ a.artn:hover {
   font-size: calc(56px * var(--k));
   margin-bottom: 4px;
 }
-.cuis a:first-child .cap {
-  inset: auto 14px 14px;
-  padding: 18px 24px 20px;
+.cuis a:first-child .ln {
+  max-width: 46ch;
 }
-.cuis a:nth-child(2) .cap {
-  right: auto;
-  max-width: 78%;
+.cuis a:first-child .cap {
+  padding: 110px 36px 36px;
+}
+.cuis .ln {
+  margin-top: 4px;
+  max-width: min(46ch, 62%);
 }
 .gc .org {
   font-size: calc(15px * var(--big));
@@ -2301,14 +2335,10 @@ a.artn:hover {
     font-size: calc(46px * var(--k));
   }
   .cuis .cap {
-    padding: 9px 13px 10px;
+    padding: 60px 21px 21px;
   }
   .cuis .h {
     font-size: calc(27px * var(--k));
-  }
-  .cuis a:nth-child(2) .cap {
-    max-width: none;
-    right: 9px;
   }
   .cxr {
     grid-template-columns: 112px minmax(0, 1fr);
@@ -2644,7 +2674,7 @@ body:has(#dock > .tmr) #foot {
 [data-palette="violet"] .pb {
   border-radius: 18px;
 }
-[data-palette="violet"] :is(.in, textarea, select, .drop) {
+[data-palette="violet"] :is(.in, textarea, .selb, .drop) {
   border-radius: 16px;
 }
 

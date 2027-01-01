@@ -1,10 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useState, ViewTransition, type CSSProperties, type ReactNode } from "react";
+import {
+  useCallback,
+  useState,
+  ViewTransition,
+  type CSSProperties,
+  type MouseEvent,
+  type ReactNode,
+} from "react";
 import { PLATES } from "@/lib/data/plates";
 import { toneOf } from "@/lib/data/photo-tones";
 import { cuisineName, isPhotoData, photoUrl, timeText } from "@/lib/recipes";
+import { calm } from "@/lib/motion";
 import { amount, nameFor, times, yieldText } from "@/lib/scale";
 import { setServings, toggleFavorite, useMoca } from "@/lib/store";
 import { LEVELS, type Ingredient, type Recipe } from "@/lib/types";
@@ -118,9 +126,18 @@ export const TotalTime = ({ recipe }: { recipe: Recipe }) => (
   </span>
 );
 
+const HOP = [
+  { transform: "none" },
+  { transform: "scale(1.15, 0.8)", offset: 0.15 },
+  { transform: "translateY(-11px) rotate(200deg) scale(1.12)", offset: 0.5 },
+  { transform: "rotate(360deg) scale(1.12, 0.86)", offset: 0.8 },
+  { transform: "rotate(360deg)" },
+];
+
 export function FavoriteButton({ recipe: r }: { recipe: Recipe }) {
   const { favorites } = useMoca();
-  function press() {
+  function press(e: MouseEvent<HTMLElement>) {
+    if (!calm()) e.currentTarget.firstElementChild?.animate(HOP, { duration: 700, easing: "ease-out" });
     if (toggleFavorite(r.id)) toast("Added to Saved");
     else toast("Removed from Saved", "Undo", () => toggleFavorite(r.id));
   }
@@ -195,7 +212,7 @@ export function RecipeTile({ recipe: r, travels }: { recipe: Recipe; travels?: b
       ) : (
         <Photo recipe={r} wide={CARD} />
       )}
-      <div className="cap" style={toneOf(r)}>
+      <div className="cap">
         {origin && <p className="org">{origin}</p>}
         <h3>
           <Link href={`/recipes/${r.id}`}>{r.title}</Link>
@@ -221,15 +238,12 @@ export function RecipeRow({ recipe: r, children }: { recipe: Recipe; children?: 
           <Link href={`/recipes/${r.id}`}>{r.title}</Link>
         </h3>
         <p>{r.desc}</p>
-        <div className="meta">
-          <span className="tag">
-            <Icon name="clock" />
-            {timeText(r)}
-          </span>
-          <Level n={r.level} />
-          <span>{yieldText(r.serves, r.unit)}</span>
-        </div>
         {children}
+      </div>
+      <div className="meta">
+        <TotalTime recipe={r} />
+        <Level n={r.level} />
+        <span className="amt">{yieldText(r.serves, r.unit)}</span>
       </div>
       <FavoriteButton recipe={r} />
     </article>

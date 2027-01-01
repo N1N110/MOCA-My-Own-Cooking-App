@@ -20,6 +20,7 @@ import { update, useMoca } from "@/lib/store";
 import { CATS, type Recipe } from "@/lib/types";
 import { FromAddress } from "@/components/shared/from-address";
 import { Icon } from "@/components/shared/icon";
+import { Select } from "@/components/shared/select";
 import { Empty, Plate, RecipeRow, RecipeTile } from "@/components/shared/recipe-bits";
 
 type Filters = {
@@ -217,14 +218,14 @@ function Library({ search }: { search: string }) {
             {recipeCount(out.length)}
           </span>
           {byCuisine ? (
-            <Choice
+            <Select
               label="Meal"
               value={f.cat}
               onChange={(cat) => set({ cat })}
               options={[["All", "Any meal"], ...CATS.map((c): [string, string] => [c, c])]}
             />
           ) : (
-            <Choice
+            <Select
               label="Cuisine"
               value={f.cui}
               onChange={(cui) => set({ cui, from: "" })}
@@ -234,7 +235,7 @@ function Library({ search }: { search: string }) {
               ]}
             />
           )}
-          <Choice
+          <Select
             label="Time"
             value={String(f.time)}
             onChange={(v) => set({ time: +v })}
@@ -244,7 +245,7 @@ function Library({ search }: { search: string }) {
               ["60", "1 hour or less"],
             ]}
           />
-          <Choice
+          <Select
             label="Difficulty"
             value={String(f.level)}
             onChange={(v) => set({ level: +v })}
@@ -255,7 +256,7 @@ function Library({ search }: { search: string }) {
               ["3", "Hard"],
             ]}
           />
-          <Choice
+          <Select
             label="Sort by"
             value={f.sort}
             onChange={(v) => set({ sort: v as Filters["sort"] })}
@@ -314,29 +315,5 @@ function Library({ search }: { search: string }) {
         </div>
       </div>
     </>
-  );
-}
-
-function Choice({
-  label,
-  value,
-  options,
-  onChange,
-}: {
-  label: string;
-  value: string;
-  options: [string, string][];
-  onChange: (v: string) => void;
-}) {
-  return (
-    <span className="sel">
-      <select aria-label={label} value={value} onChange={(e) => onChange(e.target.value)}>
-        {options.map(([v, t]) => (
-          <option key={v} value={v}>
-            {t}
-          </option>
-        ))}
-      </select>
-    </span>
   );
 }

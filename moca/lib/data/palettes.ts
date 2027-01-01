@@ -8,7 +8,7 @@ export const PALETTES: Palette[] = [
  {id:'ember', name:'Ember', face:'texturina', act:'#BC430D', hi:'#ED9316', ground:'#FBE6CF', surface:'#F3BF88', deep:'#241705',
   dots:['#241705','#753405','#BC430D','#ED9316','#F3BF88'],
   all:{btn:'#B23F0C',r:'10px',onhi:'#241705',on:'#FBE6CF',on2:'#F3BF88'},
-  light:{sheet:'#FFF6EB',ink:'#241705',act2:'#A3390A',pick:'#753405',s1a:'.6'},
+  light:{bg:'#FFF8EF',sheet:'#FFFDFA',soft:'#FBE0C1',ink:'#241705',act2:'#A3390A',pick:'#753405',wall:'#FFFCF7',wall2:'#FBEAD5',disc:'#ED9316',s1a:'.85',s2a:'.66',s3a:'.8'},
   dark:{bg:'#241705',sheet:'#3B2409',soft:'#753405',ink:'#FBE6CF',act2:'#ED9316',wall:'#3B2409',wall2:'#241705',pick:'#ED9316',onpick:'#241705',s1a:'.42'}},
  {id:'matcha', name:'Coffee and Matcha', face:'almendra', act:'#7A4623', hi:'#C89A6A', ground:'#F1EADA', surface:'#CFDDA8', deep:'#475020',
   dots:['#112006','#475020','#7A4623','#C89A6A','#CFDDA8','#F1EADA'],

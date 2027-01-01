@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { useRef } from "react";
+import { useSwing } from "@/lib/hooks/use-swing";
 import { Logo } from "@/components/shared/logo";
 
 const TOOLS = [
@@ -78,10 +80,12 @@ const LINKS: [string, [string, string][]][] = [
 ];
 
 export function SiteFooter() {
+  const rail = useRef<HTMLDivElement>(null);
+  useSwing(rail);
   return (
     <footer id="foot" className="dark">
       <div className="bar7" />
-      <div className="rail2" aria-hidden="true">
+      <div className="rail2" ref={rail} aria-hidden="true">
         {TOOLS.map((tool, i) => (
           <svg key={i} viewBox="-8 0 76 150">
             <path d="M30 0v14" stroke="var(--on2)" strokeWidth="3" fill="none" />
